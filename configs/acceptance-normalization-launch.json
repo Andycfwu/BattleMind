@@ -1,0 +1,100 @@
+{
+  "schema": "bm-normalization-spec-3",
+  "output": "runs/acceptance-normalization-launch-1",
+  "maximum_instances": 12,
+  "maximum_seconds": 300,
+  "phases": {
+    "preflight": 80,
+    "collection": 140,
+    "audit": 65,
+    "cleanup": 15
+  },
+  "instance_seconds": 20,
+  "instance_cleanup_reserve": 4,
+  "port": 8000,
+  "concurrency": 1,
+  "format": "gen1ou",
+  "turn_limit": 2,
+  "policy_seed": 1,
+  "engine_setup_seed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "checkpoint": "runs/reinforce-main/checkpoints/c0.json",
+  "checkpoint_sha256": "f7734489bce5d74ce2dedffd8ab274a8483810a03e09b48a26ea0ebf28d44287",
+  "derived": ".local/pokemon-showdown-acceptance-v2-r5",
+  "build_id": "b2b0a1b1bdc30749a38e3c6ae3beea27ea03387d75dda0afe4e7ba7051d1b19a",
+  "build_manifest_sha256": "41ec777dc02811d55c8b8c3762d24e6e5ee41c488bc3077ad3d2b1fc69d1a813",
+  "order": "each case original then instrumented; no retry; fresh server and clients per instance",
+  "cases": [
+    {
+      "name": "wrap",
+      "kind": "policy",
+      "subject_team": "Dragonite\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Thunderbolt\n- Wrap\n",
+      "other_team": "Chansey\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Rest\n",
+      "sampled": "move:thunderbolt",
+      "normalized": "move wrap",
+      "branch": "locked_move",
+      "semantic_rewrite": true
+    },
+    {
+      "name": "clamp",
+      "kind": "policy",
+      "subject_team": "Cloyster\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Surf\n- Clamp\n",
+      "other_team": "Chansey\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Rest\n",
+      "sampled": "move:surf",
+      "normalized": "move clamp",
+      "branch": "locked_move",
+      "semantic_rewrite": true
+    },
+    {
+      "name": "fight",
+      "kind": "policy",
+      "subject_team": "Rhydon\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Rock Slide\n- Rest\n",
+      "other_team": "Dragonite\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Wrap\n",
+      "sampled": "move:rockslide",
+      "normalized": "move fight",
+      "branch": "gen1_fight",
+      "semantic_rewrite": true
+    },
+    {
+      "name": "struggle",
+      "kind": "policy",
+      "subject_team": "Alakazam\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Psychic\n- Recover\n",
+      "other_team": "Chansey\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Rest\n",
+      "sampled": "engine:struggle",
+      "normalized": "move struggle",
+      "branch": "no_enabled_moves",
+      "semantic_rewrite": false
+    },
+    {
+      "name": "stale",
+      "kind": "protocol_test",
+      "subject_team": "Alakazam\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Psychic\n- Recover\n",
+      "other_team": "Chansey\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Rest\n",
+      "sequence": "choose first move on both sides; await next request; resend subject previous-request choice; expect explicit stale rejection; cleanup"
+    },
+    {
+      "name": "replace_cancel",
+      "kind": "protocol_test",
+      "subject_team": "Alakazam\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Psychic\n- Recover\n",
+      "other_team": "Chansey\nEVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe\n- Rest\n",
+      "sequence": "subject move1, move2, undo, move1 while other waits; other move1; only third choice commits"
+    }
+  ],
+  "stop": "blocking integrity/transport/numerical/cleanup/deadline error stops all later slots; unsupported target assertion is retained as unverified and stops; no retries",
+  "outcomes": "short synthetic probes; intentional forfeit cleanup; zero terminal rewards or performance games",
+  "historical_scan": false,
+  "preparation": {
+    "output": "runs/acceptance-normalization-launch-preparation-1",
+    "maximum_seconds": 120,
+    "maximum_startups": 2,
+    "order": [
+      "original",
+      "instrumented"
+    ],
+    "cleanup_reserve_seconds": 8
+  }
+}
