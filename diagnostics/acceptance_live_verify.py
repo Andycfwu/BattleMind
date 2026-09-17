@@ -320,7 +320,7 @@ def isolation_audit(root):
         'outputs_sha256':snapshot_hash(before),'mutation_scope':'only disposable private acceptance/end copies; no online features read them'}
 
 
-async def collect_phase(root,name):
+async def collect_phase(root,name, *, trajectory_provenance=None):
     budget=Budget(root);budget.active()
     io=DeadlineIO(budget.deadline(name));frozen=check_freeze(root,io);spec=json.loads(io.read_text(root/'specification.json'))
     p=budget.data['phases'][name]
@@ -341,6 +341,8 @@ async def collect_phase(root,name):
         'policies':{side:{'name':agent,'version':make_policy(agent,260911,checkpoint=checkpoint if side=='a' else None).version}
                     for side,agent in (('a','reinforce'),('b','random'))},'code_sha256':frozen['source'],
         'randomness':{'simulator_seed':None,'exact_replay_determinism':False}}
+    if trajectory_provenance is not None:
+        metadata['trajectory_provenance']=trajectory_provenance
     save(path/'run.json',metadata)
     decisions,battles,events,labels=[JsonlWriter(path/n) for n in ('decisions.jsonl','battles.jsonl','events.jsonl','privileged/labels.jsonl')]
     audit=JsonlWriter(path/'match-audits.jsonl');rows=[];failure=None

@@ -23,6 +23,26 @@ final results** than the fresh control or initialization. The
 `runs/actor-step-acceptance` retain both arms, all 12 updates, selection and audits.
 Its allocation is consumed; no further training is authorized by these commands.
 
+The opt-in [request-bound trajectory eligibility rule](docs/TRAJECTORY-ELIGIBILITY.md)
+preserves the legacy default. Its [single functional check](docs/TRAJECTORY-ELIGIBILITY-RESULTS.md)
+completed 24 natural games: 22 legacy-eligible versus 24 acceptance-verified
+episodes, constructed only as diagnostic trajectories. No model update occurred;
+historical exclusions remain unchanged. The verification allocation is consumed.
+
+The separately authorized [eligibility learning comparison](docs/ELIGIBILITY-COMPARISON-RESULTS.md)
+stopped **before requesting any games**. Runtime/model readiness passed, but its
+new orchestrator failed to create the batch-manifest directory. The single attempt
+is preserved in `runs/eligibility-comparison-1`; no update or final comparison
+occurred, and it was not retried. Its 499 passing offline tests missed this startup
+path. The [frozen specification](docs/ELIGIBILITY-COMPARISON.md) is historical,
+not permission to resume the consumed attempt.
+
+The [startup repair](docs/ELIGIBILITY-STARTUP-REPAIR.md) now passes the actual
+startup path offline, including write-failure accounting; 523 offline tests pass.
+The [same-budget replacement](docs/ELIGIBILITY-COMPARISON-REPLACEMENT.md) is
+prepared but **not executed**. No server, battle or training run was started
+during this repair; future collection requires separate authorization.
+
 ## Watch a battle
 
 This retained workspace already has the verified demonstration bundle:

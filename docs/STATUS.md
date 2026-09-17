@@ -1,4 +1,67 @@
-# BattleMind — controlled actor-step experiment completed, benefit inconclusive
+# BattleMind — eligibility startup repaired offline; replacement not executed
+
+2026-09-17: the missing `batches/` directory is now created exclusively inside
+guarded preflight, before server preparation. The real main/worker/training-startup
+path reaches its first manifest under offline substitutes. Directory, permission,
+partial-write and existing-output failures stop without collection or updates;
+stopped ledgers remain immutable. **35 focused tests and 523 offline tests passed;
+14 integrations were excluded.** No servers, games, training runs or checkpoint
+updates occurred. Existing numerical unit tests use synthetic in-memory inputs.
+
+Scientific functions/configuration and strict model compatibility remain unchanged.
+All 106 files from the failed attempt remain byte-identical. A same-design,
+same-budget 2,088-game/3,600-second replacement is prepared at the fresh proposed
+path `runs/eligibility-comparison-replacement-1`, but that output/ledger does not
+exist. Execution requires separate authorization; no retry was performed.
+
+[Repair evidence and limitations](ELIGIBILITY-STARTUP-REPAIR.md) ·
+[Proposed replacement](ELIGIBILITY-COMPARISON-REPLACEMENT.md).
+
+The prior failed-attempt status follows unchanged as historical context.
+
+# Historical: eligibility learning comparison stopped before collection
+
+2026-09-16: the single authorized comparison was frozen and attempted, but
+requested **zero of 2,088 planned games**. Model/runtime/engine preflight passed.
+The training worker then raised `FileNotFoundError` when writing its first batch
+manifest because the new orchestrator had not created `batches/`. This is an
+implementation error, not an observed problem with either eligibility rule.
+
+No trajectory, update, selected checkpoint or final result was produced. The
+attempt used 15.076797s process time and is closed with no remaining listener or
+owned server process. All 4,137 required inputs and 78 frozen source files match
+their hashes. The 499 passing offline tests (14 integrations deselected) missed
+fresh training-phase directory initialization. No extra test games ran.
+
+[Results, commands, hashes and failure](ELIGIBILITY-COMPARISON-RESULTS.md) ·
+[Frozen specification](ELIGIBILITY-COMPARISON.md) ·
+[Consumed ledger](../runs/eligibility-comparison-1/ledger.json).
+
+Do not resume or retry this allocation. The one recommended next action is a
+narrow offline startup repair/regression test; it was not executed after the
+stop. Any later live attempt needs separate authorization. Historical conclusions
+and incomplete V6 acceptance remain unchanged. The prior status follows as
+historical context.
+
+# Historical: opt-in trajectory eligibility verified without training
+
+2026-09-16: `acceptance-v1` is implemented as an explicit trajectory-builder
+option; the legacy default remains unchanged. The one fresh 24-game verification
+completed all games and 1,804 decision-linkage checks in 49.387s. It built 24
+diagnostic trajectories (860 learner decisions), versus 22 under the legacy
+rule: two fresh episodes had certified fight/Clamp semantic rewrites. All policy
+parameters/checkpoints stayed unchanged; zero training updates or actual training
+episodes. Caps, failures, invalid actions and remaining listeners were zero.
+
+[Design](TRAJECTORY-ELIGIBILITY.md) · [frozen specification](TRAJECTORY-ELIGIBILITY-VERIFICATION.md)
+· [results, commands, hashes and limits](TRAJECTORY-ELIGIBILITY-RESULTS.md).
+488 offline tests passed; 14 integrations were excluded. All 636 inspected
+historical files remain unchanged. This allocation is consumed. A separately
+authorized controlled eligibility learning comparison is now justified; it was
+not started. Historical unknowns, exclusions and incomplete V6 acceptance
+remain intact. The earlier research status below is preserved as historical context.
+
+## Controlled actor-step experiment completed, benefit inconclusive
 
 The one authorized actor-step contrast completed **2,088 requested/completed games**:
 864 training, 360 fresh selection and 864 final. Both conditions made six real

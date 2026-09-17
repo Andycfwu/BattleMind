@@ -63,8 +63,15 @@ def audit_run(path: Path) -> dict:
     return {**base,'reinforce_decisions':count}
 
 
-def trajectories(path: Path, checkpoint: Checkpoint, phase: str) -> tuple[list[Episode], list[dict]]:
+def trajectories(path: Path, checkpoint: Checkpoint, phase: str, *,
+                 eligibility_rule: str = 'legacy-v1', acceptance=None,
+                 dry_run: bool = False) -> tuple[list[Episode], list[dict]]:
     """Join terminal targets only after play. Exclude entire unknown-commitment episodes."""
+    if eligibility_rule == 'acceptance-v1':
+        from .trajectory_eligibility import acceptance_trajectories
+        return acceptance_trajectories(path, checkpoint, phase, acceptance, dry_run=dry_run)
+    if eligibility_rule != 'legacy-v1' or acceptance is not None or dry_run:
+        raise ValueError('Unknown eligibility rule or options incompatible with legacy-v1')
     meta=json.loads((path/'run.json').read_text())
     if meta['policies']['a']['name']!='reinforce' or meta['reinforce_checkpoints']['a']['sha256']!=checkpoint.sha256:
         raise ValueError('Trajectories are not from the frozen learner')

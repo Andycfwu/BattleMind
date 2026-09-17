@@ -1,0 +1,87 @@
+{
+  "schema": "eligibility-comparison-spec-1",
+  "document": "docs/ELIGIBILITY-COMPARISON-REPLACEMENT.md",
+  "maximum_games": 2088,
+  "maximum_seconds": 3600,
+  "offline_reserve_seconds": 120,
+  "cleanup_seconds": 20,
+  "games": {
+    "training": 864,
+    "selection": 360,
+    "final": 864
+  },
+  "seconds": {
+    "preflight": 100,
+    "training": 1250,
+    "selection": 500,
+    "final": 1250,
+    "reporting": 360
+  },
+  "actor_multiplier": 1,
+  "actor_lr": 30.0,
+  "value_lr": 0.1,
+  "updates": 6,
+  "candidates": [
+    0,
+    3,
+    6
+  ],
+  "concurrency": 1,
+  "host": "127.0.0.1",
+  "turn_cap": 300,
+  "timeout": 60,
+  "run_timeout": 300,
+  "training_panel": [
+    "v2",
+    "v5",
+    "historical-c6"
+  ],
+  "selection_panel": [
+    "v2",
+    "v5",
+    "historical-c6"
+  ],
+  "final_panel": [
+    "random",
+    "max",
+    "v2",
+    "v5",
+    "historical-c0",
+    "historical-c6"
+  ],
+  "eligibility": {
+    "legacy": "legacy-v1",
+    "acceptance": "acceptance-v1"
+  },
+  "resume": false,
+  "retries": false,
+  "synthetic_setup": false,
+  "teams": [
+    "configs/teams/ou-v1-a.txt",
+    "configs/teams/ou-v1-b.txt",
+    "configs/teams/ou-v2-c.txt",
+    "configs/teams/ou-v2-d.txt"
+  ],
+  "initial": {
+    "path": "runs/reinforce-main/checkpoints/c0.json",
+    "sha256": "f7734489bce5d74ce2dedffd8ab274a8483810a03e09b48a26ea0ebf28d44287"
+  },
+  "historical_c6": {
+    "path": "runs/reinforce-main/checkpoints/c6.json",
+    "sha256": "597d456a01f009e4638f537d56b950983b4b2de7893f585418de1a567c51bff4"
+  },
+  "seed": 294000,
+  "bootstrap_seed": 324000,
+  "bootstrap_resamples": 1000,
+  "selection_offsets": [
+    0,
+    8,
+    20
+  ],
+  "replacement_of": {
+    "output": "runs/eligibility-comparison-1",
+    "freeze_sha256": "66365f57fe08cef385f3635fb286dbf92f53a76774a3b18855a467224399b319",
+    "ledger_sha256": "d11bb5bc87b3a601ed3ef3f421307620624211b60d53596fa42316effcce3864",
+    "specification_sha256": "16c7912c5daded5a01a633d18311d819563aa40df248e724c241888762c0a8fa"
+  }
+}

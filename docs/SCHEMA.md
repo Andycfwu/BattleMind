@@ -371,6 +371,25 @@ rates and unknown-outcome sensitivity bounds; those bounds are not imputed rewar
 
 See [REINFORCE.md](REINFORCE.md) and [REINFORCE-EXPERIMENT.md](REINFORCE-EXPERIMENT.md).
 
+### Opt-in acceptance-backed trajectories
+
+`trajectories(..., eligibility_rule="acceptance-v1", acceptance=...)` adds the
+post-match `bm-trajectory-eligibility-1` decision. Default `legacy-v1` and its
+targets are unchanged. The new decision separates whole-episode admission,
+request/attempt/acceptance/commitment linkage, natural outcome, and actual training
+provenance, with machine reasons, mapping categories and artifact hashes.
+It keeps the sampled semantic ID's probability. Legacy opponent labels and their
+unknown suffixes remain unchanged even when a new trajectory is certified.
+
+`bm-rollout-provenance-1` is orchestration metadata in the run manifest: phase,
+purpose, frozen checkpoint/specification identities, and synthetic-setup flag.
+Actual training construction requires explicit matching on-policy training
+provenance; no evaluation/selection/verification conversion via a phase argument.
+Dry-run construction always emits `diagnostic_dry_run`, which the existing
+optimizer rejects. No evidence or terminal target enters observer features.
+Malformed/unsupported evidence never falls back to another rule. See
+[design](TRAJECTORY-ELIGIBILITY.md) and [actual verification](TRAJECTORY-ELIGIBILITY-RESULTS.md).
+
 ### Shared terminal accounting
 
 Only compatible terminal outcomes from **both** players without any earlier failure count as `completed`. Completed outcomes are A win, B win, or draw. Win rate uses all completed games as denominator, with draws contributing no win. Truncations, timeouts, crashes, cancellations, and not-started scheduled games are separate. The run aborts after a crash/timeout/cancellation; remaining schedule rows stay `not_started`. Caps can continue to the next scheduled match.

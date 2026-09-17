@@ -1,0 +1,235 @@
+{
+  "maximum_games": 24,
+  "maximum_wall_seconds": 420,
+  "phase_seconds": {
+    "preflight": 100,
+    "instrumented": 240,
+    "reporting": 60
+  },
+  "cleanup_seconds": 20,
+  "concurrency": 1,
+  "host": "127.0.0.1",
+  "turn_cap": 300,
+  "game_timeout_seconds": 60,
+  "policy_seed": 260911,
+  "format": "gen1ou",
+  "training_updates": false,
+  "retries": false,
+  "resume": false,
+  "borrow_allocations": false,
+  "policies": [
+    "reinforce-original-c0",
+    "random"
+  ],
+  "teams": [
+    "configs/teams/ou-v1-a.txt",
+    "configs/teams/ou-v1-b.txt",
+    "configs/teams/ou-v2-c.txt",
+    "configs/teams/ou-v2-d.txt"
+  ],
+  "checkpoint": "runs/reinforce-main/checkpoints/c0.json",
+  "checkpoint_sha256": "f7734489bce5d74ce2dedffd8ab274a8483810a03e09b48a26ea0ebf28d44287",
+  "derived": ".local/pokemon-showdown-acceptance-v2-r5",
+  "instrumented_build_id": "b2b0a1b1bdc30749a38e3c6ae3beea27ea03387d75dda0afe4e7ba7051d1b19a",
+  "schema": "bm-eligibility-verification-spec-1",
+  "output": "runs/trajectory-eligibility-verification-1",
+  "rule": "acceptance-v1",
+  "dry_run": true,
+  "synthetic_setup": false,
+  "phase": "diagnostic_verification",
+  "purpose": "eligibility_boundary_check",
+  "schedule": [
+    {
+      "match": 0,
+      "team_indices": {
+        "a": 0,
+        "b": 1
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 1,
+      "team_indices": {
+        "a": 1,
+        "b": 0
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 2,
+      "team_indices": {
+        "a": 0,
+        "b": 1
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 3,
+      "team_indices": {
+        "a": 1,
+        "b": 0
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 4,
+      "team_indices": {
+        "a": 0,
+        "b": 2
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 5,
+      "team_indices": {
+        "a": 2,
+        "b": 0
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 6,
+      "team_indices": {
+        "a": 0,
+        "b": 2
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 7,
+      "team_indices": {
+        "a": 2,
+        "b": 0
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 8,
+      "team_indices": {
+        "a": 0,
+        "b": 3
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 9,
+      "team_indices": {
+        "a": 3,
+        "b": 0
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 10,
+      "team_indices": {
+        "a": 0,
+        "b": 3
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 11,
+      "team_indices": {
+        "a": 3,
+        "b": 0
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 12,
+      "team_indices": {
+        "a": 1,
+        "b": 2
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 13,
+      "team_indices": {
+        "a": 2,
+        "b": 1
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 14,
+      "team_indices": {
+        "a": 1,
+        "b": 2
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 15,
+      "team_indices": {
+        "a": 2,
+        "b": 1
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 16,
+      "team_indices": {
+        "a": 1,
+        "b": 3
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 17,
+      "team_indices": {
+        "a": 3,
+        "b": 1
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 18,
+      "team_indices": {
+        "a": 1,
+        "b": 3
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 19,
+      "team_indices": {
+        "a": 3,
+        "b": 1
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 20,
+      "team_indices": {
+        "a": 2,
+        "b": 3
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 21,
+      "team_indices": {
+        "a": 3,
+        "b": 2
+      },
+      "challenger": "a"
+    },
+    {
+      "match": 22,
+      "team_indices": {
+        "a": 2,
+        "b": 3
+      },
+      "challenger": "b"
+    },
+    {
+      "match": 23,
+      "team_indices": {
+        "a": 3,
+        "b": 2
+      },
+      "challenger": "b"
+    }
+  ]
+}
