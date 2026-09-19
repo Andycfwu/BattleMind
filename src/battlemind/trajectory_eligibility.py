@@ -7,6 +7,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -18,6 +19,9 @@ from .reinforce import ReinforceAgent, distribution, load_checkpoint
 from .runner import policy_seed
 from .reporting import known_gen1_warning
 from .schema import snapshot_from_dict
+
+if TYPE_CHECKING:
+    from .terminal_evidence import TerminalEvidence
 
 RULE = 'acceptance-v1'
 SCHEMA = 'bm-trajectory-eligibility-1'
@@ -45,6 +49,13 @@ class EligibilityDecision:
     normalization_categories: tuple[str, ...]
     artifacts: tuple[tuple[str, str], ...]
     details: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class TerminalEligibilityDecision(EligibilityDecision):
+    """Opt-in report extension; historical v1 JSON shape stays unchanged."""
+    terminal_contract: str
+    terminal_evidence: 'TerminalEvidence | None'
 
 
 def read(path):
@@ -152,12 +163,18 @@ def provenance(meta, checkpoint):
     return True, 'explicit_on_policy_training_rollout'
 
 
-def assess_episode(path, meta, checkpoint, battle, records, events, evidence):
+def assess_episode(path, meta, checkpoint, battle, records, events, evidence, *,
+                   terminal_contract='legacy-terminal-v1'):
+    from .terminal_evidence import LEGACY, check_contract, validate_terminal
+    check_contract(terminal_contract)
+    terminal_result = None
     reasons = []; details = []; hashes = {}; categories = []; linked = False; natural = False
     def identified(p):
         hashes[str(p.resolve())] = sha256(p)
         return p
     training, provenance_reason = provenance(meta, checkpoint)
+    if terminal_contract != LEGACY and training and meta.get('terminal_contract') != terminal_contract:
+        training, provenance_reason = False, 'terminal_contract_not_frozen'
     end = None
     try:
         for name in ('run.json', 'decisions.jsonl', 'battles.jsonl', 'events.jsonl'):
@@ -216,14 +233,29 @@ def assess_episode(path, meta, checkpoint, battle, records, events, evidence):
             raise ValueError('Official outcome hash mismatch')
         if end is None:
             end = read(end_path)
-        natural_reward(battle, end, events)
+        if terminal_contract == LEGACY:
+            natural_reward(battle, end, events)
+        else:
+            # Identity comes from the same supported manifest/session used for
+            # acceptance. A terminal check alone never substitutes for linkage.
+            if evidence is None or sha256(evidence.build_manifest) != BUILD_MANIFEST:
+                raise ValueError('Missing supported terminal engine build')
+            session = read(evidence.directory / 'session.json')
+            if session['build_manifest_sha256'] != BUILD_MANIFEST:
+                raise ValueError('Terminal engine manifest mismatch')
+            terminal_result = validate_terminal(battle, end, events,
+                contract=terminal_contract, engine_build=session['build'])
         if meta.get('trajectory_provenance', {}).get('synthetic_setup') is True:
             raise ValueError('synthetic_probe')
         natural = True
     except (ValueError, KeyError, TypeError, OSError, IndexError, AttributeError) as exc:
         reasons.append('natural_outcome_unverified'); details.append(str(exc))
-    return EligibilityDecision(SCHEMA, RULE, 'excluded' if reasons else 'accepted', tuple(reasons), linked,
+    fields = (SCHEMA, RULE, 'excluded' if reasons else 'accepted', tuple(reasons), linked,
         natural, training and not reasons, provenance_reason, tuple(categories), tuple(sorted(hashes.items())), tuple(details))
+    if terminal_contract != LEGACY:
+        return TerminalEligibilityDecision('bm-trajectory-eligibility-2', *fields[1:],
+            terminal_contract, terminal_result)
+    return EligibilityDecision(*fields)
 
 
 def read_request_wait(raw):
@@ -231,9 +263,14 @@ def read_request_wait(raw):
     return bool(req.get('wait') or req.get('teamPreview'))
 
 
-def acceptance_trajectories(path, checkpoint, phase, evidence, *, dry_run=False):
+def acceptance_trajectories(path, checkpoint, phase, evidence, *, dry_run=False,
+                            terminal_contract='legacy-terminal-v1'):
     from .reinforce_training import Episode, Step
+    from .terminal_evidence import LEGACY, check_contract
+    check_contract(terminal_contract)
     meta = read(path / 'run.json')
+    if not dry_run and terminal_contract != LEGACY and meta.get('terminal_contract') != terminal_contract:
+        raise ValueError('Terminal contract was not frozen in rollout metadata')
     suitable, reason = provenance(meta, checkpoint)
     if not dry_run and (phase != 'training' or not suitable):
         raise ValueError('Acceptance-backed training blocked by provenance: ' + reason)
@@ -248,7 +285,8 @@ def acceptance_trajectories(path, checkpoint, phase, evidence, *, dry_run=False)
     for battle in battles:
         own = [r for r in decisions if r['match'] == battle['match'] and r['player'] == 'a']
         own_events = [e for e in events if e.get('match') == battle['match'] or 'match' not in e]
-        verdict = assess_episode(path, meta, checkpoint, battle, own, own_events, evidence)
+        verdict = assess_episode(path, meta, checkpoint, battle, own, own_events, evidence,
+                                 terminal_contract=terminal_contract)
         reward = {'a': 1., 'b': -1., 'draw': 0.}[battle['winner']] if verdict.status == 'accepted' else None
         key = f'{run_hash}:{battle["match"]}'
         targets.append({'battle_key': key, 'phase': emitted_phase, 'recorded_phase': meta.get('trajectory_provenance', {}).get('phase'),

@@ -1,4 +1,27 @@
-# BattleMind — eligibility startup repaired offline; replacement not executed
+# BattleMind — eligibility replacement stopped during training
+
+2026-09-17: the one authorized replacement requested 507 games and recorded 507
+terminal rows, then stopped on `terminal_identity_mismatch`: an official Endless
+Battle Clause draw had client/public turn 32 and internal engine turn 33. The
+frozen rule remains unchanged. 506 outcomes pass that check; the incomplete
+legacy batch's three games were not used. **Selection and final requested zero.**
+
+Legacy made three updates using 197 episodes; acceptance made four using 288.
+Both rules were audited on 504 complete-batch episodes: 457 legacy-eligible
+versus 504 acceptance-eligible, adding 47 episodes/2,088 decisions. First mismatch
+categories were 27 Wrap, 12 Clamp and eight fight normalizations. Only acceptance's
+own 28 additional episodes entered its updates. There is no final-performance
+evidence and no selected checkpoint.
+
+The partial audit verified all seven actual updates, 38,575 decisions' sampling
+evidence and 507 disjoint identities. Source/input hashes are unchanged, cleanup
+passed, and no retry occurred. The consumed attempt remains **incomplete**.
+
+[Results, exclusions, resources, hashes and exact blocker](ELIGIBILITY-COMPARISON-REPLACEMENT-RESULTS.md).
+No eligibility repair or subsequent experiment was executed. Historical context
+below remains preserved, including both incomplete V6 attempts.
+
+# Historical: eligibility startup repaired offline; replacement not executed
 
 2026-09-17: the missing `batches/` directory is now created exclusively inside
 guarded preflight, before server preparation. The real main/worker/training-startup

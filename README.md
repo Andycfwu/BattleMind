@@ -43,6 +43,14 @@ The [same-budget replacement](docs/ELIGIBILITY-COMPARISON-REPLACEMENT.md) is
 prepared but **not executed**. No server, battle or training run was started
 during this repair; future collection requires separate authorization.
 
+The subsequently authorized [single replacement](docs/ELIGIBILITY-COMPARISON-REPLACEMENT-RESULTS.md)
+stopped during training after **507 terminal games and seven updates**, when an
+Endless Battle Clause draw failed the frozen turn-equality check. Selection and
+final evaluation requested zero games. Acceptance-v1 admitted 47 additional
+episodes when both rules were audited on the same 504 complete-batch records;
+this establishes retention, **not better battle performance**. The attempt is
+consumed and was not retried; its historical exclusions and failure remain intact.
+
 ## Watch a battle
 
 This retained workspace already has the verified demonstration bundle:

@@ -32,7 +32,7 @@ from battlemind.reinforce_training import audit_run, trajectories
 from battlemind.reinforce_experiment import selection_score
 from battlemind.reporting import JsonlWriter, known_gen1_warning, summarize
 from battlemind.schema import snapshot_from_dict
-from battlemind.trajectory_eligibility import AcceptanceEvidence, PROVENANCE, natural_reward
+from battlemind.trajectory_eligibility import AcceptanceEvidence, PROVENANCE, natural_reward, BUILD, BUILD_MANIFEST
 from diagnostics.acceptance_live_verify import recorded_factories, save
 from diagnostics.acceptance_preflight import DeadlineIO, required_inputs, supervise
 from diagnostics.acceptance_readiness import operational_preflight, listeners
@@ -233,7 +233,9 @@ def child_environment(env):
 def evidence_for(root,path):return AcceptanceEvidence(path/'privileged/acceptance',root/'inputs/acceptance-build.json')
 
 
-def replay_game(path,row,config,counts,models,private):
+def replay_game(path,row,config,counts,models,private,*,terminal_contract='legacy-terminal-v1'):
+    from battlemind.terminal_evidence import LEGACY, check_contract, validate_terminal
+    check_contract(terminal_contract)
     room=row['battle_tags'][0];session=read(private/'session.json');index=row['match'];count=0
     for side in ('a','b'):
         policy=make_policy(getattr(config,'agent_'+side),runner.policy_seed(config.seed,index,side),counts,models.get(side))
@@ -252,13 +254,26 @@ def replay_game(path,row,config,counts,models,private):
         session=session['session'],build=session['build'],engine_record=path/row['engine_record']['path'],engine_sha256=row['engine_record']['sha256'])
     if report['integrity']!='valid' or len(report['attempts'])!=count:raise ValueError('Recording integrity failure: '+str(report.get('reason')))
     events=[e for e in read_jsonl(path/'events.jsonl') if e.get('match')==index]
+    if terminal_contract != LEGACY:
+        events += [e for e in read_jsonl(path/'events.jsonl') if 'match' not in e]
     if row['status'] not in ('completed','truncated') or row['invalid_actions']:raise ValueError('Blocking outcome')
     if any(e['kind']=='client_log' and not known_gen1_warning(e) for e in events):raise ValueError('Unexpected warning/error')
     if row['status']=='completed':
-        natural_reward(row,read(path/row['engine_record']['path']),events)
+        if terminal_contract == LEGACY:
+            natural_reward(row,read(path/row['engine_record']['path']),events)
+        else:
+            # Shared post-battle gate, independent of the comparison arm. The
+            # historical collector never opts in; a future spec must do so.
+            if session['build'] != BUILD or session['build_manifest_sha256'] != BUILD_MANIFEST:
+                raise ValueError('Unsupported terminal engine identity')
+            report['terminal_evidence']=asdict(validate_terminal(row,read(path/row['engine_record']['path']),events,
+                contract=terminal_contract,engine_build=session['build']))
         if any(a['status']!='committed' for a in report['attempts']):raise ValueError('Uncommitted completed decision')
     save(path/f'privileged/{index:03d}-acceptance-report.json',report)
-    return dict(match=index,replayed_decisions=count,integrity='valid',status_counts=report['counts'])
+    result=dict(match=index,replayed_decisions=count,integrity='valid',status_counts=report['counts'])
+    if terminal_contract != LEGACY:
+        result['terminal_evidence']=report.get('terminal_evidence')
+    return result
 
 
 async def collect_cell(root,index,io):

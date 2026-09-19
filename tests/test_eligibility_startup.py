@@ -257,6 +257,34 @@ def test_scientific_functions_equal_failed_freeze():
 
     before, after = functions(frozen), functions(Path(exp.__file__))
     for name in ('schedule', 'validate_spec', 'Ledger', 'candidate', 'opponent', 'frozen',
-                 'child_environment', 'evidence_for', 'replay_game', 'collect_cell',
+                 'child_environment', 'evidence_for', 'collect_cell',
                  'dual_trajectories', 'batch_update', 'choose', 'collection', 'run_worker'):
         assert before[name] == after[name], name
+
+    # The terminal-repair extension is opt-in. Specialize only its explicit
+    # version branches to legacy and require the entire old caller AST, rather
+    # than exempting policy replay, acceptance or output behavior from this test.
+    class LegacyReplay(ast.NodeTransformer):
+        def visit_If(self, node):
+            test = ast.unparse(node.test)
+            if test == 'terminal_contract == LEGACY':
+                return [self.visit(n) for n in node.body]
+            if test == 'terminal_contract != LEGACY':
+                return [self.visit(n) for n in node.orelse]
+            return self.generic_visit(node)
+
+    def parsed(path):
+        return next(n for n in ast.parse(path.read_text()).body
+                    if isinstance(n, ast.FunctionDef) and n.name == 'replay_game')
+    old, new = parsed(frozen), parsed(Path(exp.__file__))
+    assert [n.arg for n in new.args.kwonlyargs] == ['terminal_contract']
+    assert ast.literal_eval(new.args.kw_defaults[0]) == 'legacy-terminal-v1'
+    new.args.kwonlyargs = []; new.args.kw_defaults = []
+    assert isinstance(new.body[0], ast.ImportFrom) and new.body[0].module == 'battlemind.terminal_evidence'
+    assert ast.unparse(new.body[1]) == 'check_contract(terminal_contract)'
+    new.body = new.body[2:]
+    new = LegacyReplay().visit(new)
+    assert isinstance(new.body[-2], ast.Assign) and ast.unparse(new.body[-2].targets[0]) == 'result'
+    assert ast.unparse(new.body[-1]) == 'return result'
+    new.body[-2:] = [ast.Return(value=new.body[-2].value)]
+    assert ast.dump(old, include_attributes=False) == ast.dump(new, include_attributes=False)
