@@ -5,7 +5,7 @@ import argparse
 import asyncio
 from collections import Counter
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 import json
 import os
 from pathlib import Path
@@ -276,8 +276,17 @@ def replay_game(path,row,config,counts,models,private,*,terminal_contract='legac
     return result
 
 
-async def collect_cell(root,index,io):
-    ledger=Ledger(root);entry=ledger.data['cells'][index];phase=entry['phase'];f=frozen(root,io);c=f['configuration']
+@dataclass(frozen=True)
+class CollectionContext:
+    ledger: object
+    experiment: str
+    terminal_contract: str
+    match_indices: tuple[int, ...] | None = None
+
+
+async def collect_cell(root,index,io,*,context=None):
+    ledger=Ledger(root) if context is None else context.ledger
+    entry=ledger.data['cells'][index];phase=entry['phase'];f=frozen(root,io);c=f['configuration']
     ledger.reserve(index);path=root/entry['path'];path.mkdir(parents=True,exist_ok=False)
     (path/'privileged/attempts').mkdir(parents=True)
     env=recording_environment(DERIVED,path/'privileged/acceptance',io=io)
@@ -303,6 +312,9 @@ async def collect_cell(root,index,io):
         trajectory_provenance=dict(schema=PROVENANCE,phase=phase,purpose='on_policy_rollout' if phase=='training' else 'frozen_evaluation',
             checkpoint_sha256=models['a'].sha256,specification_sha256=f['inputs']['specification.json'],frozen_rollout=True,synthetic_setup=False,
             experiment='eligibility-comparison-1',arm=entry['arm']),randomness=dict(simulator_seed=None,exact_replay_determinism=False))
+    if context is not None:
+        metadata['trajectory_provenance']['experiment']=context.experiment
+        metadata['terminal_contract']=context.terminal_contract
     save(path/'run.json',metadata)
     before={str(p):io.hash(p) for p in [parent,*([opp_path] if opp_path else [])]}
     decisions,battles,events,labels=[JsonlWriter(path/n) for n in ('decisions.jsonl','battles.jsonl','events.jsonl','privileged/labels.jsonl')]
@@ -326,14 +338,20 @@ async def collect_cell(root,index,io):
                 pid=server.process.pid;owned.add(pid)
                 deadline=min(started+config.run_timeout,io.until)-6
                 session=read(path/'privileged/acceptance/session.json')
-                for match in range(entry['games']):
+                matches=range(entry['games']) if context is None or context.match_indices is None else context.match_indices
+                if len(matches)!=entry['games'] or len(set(matches))!=len(matches):raise ValueError('Invalid explicit match schedule')
+                for request_number,match in enumerate(matches):
                     io.check('next match')
                     if time.monotonic()+66>deadline:raise ValueError('Per-run conservative game reservation exhausted')
-                    ledger.request(index,match)
+                    ledger.request(index,request_number)
                     with recorded_factories(path/'privileged/acceptance',session['session'],session['build']):
                         row=await runner.play_match(config,match,decisions,events,deadline,path,path/'privileged/engine',labels,counts,models)
                     outcomes.append(row);battles.write(row)
-                    auditlog.write(replay_game(path,row,config,counts,models,path/'privileged/acceptance'))
+                    if context is None:
+                        auditlog.write(replay_game(path,row,config,counts,models,path/'privileged/acceptance'))
+                    else:
+                        auditlog.write(replay_game(path,row,config,counts,models,path/'privileged/acceptance',
+                            terminal_contract=context.terminal_contract))
                     if 'CRASH:' in (path/'server.log').read_text():raise ValueError('Server crash')
     except BaseException as exc:
         failure=f'{type(exc).__name__}: {exc}';events.write(dict(kind='experiment_failure',message=failure))

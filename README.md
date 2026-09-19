@@ -51,6 +51,12 @@ episodes when both rules were audited on the same 504 complete-batch records;
 this establishes retention, **not better battle performance**. The attempt is
 consumed and was not retried; its historical exclusions and failure remain intact.
 
+The subsequent [terminal-v2 lifecycle smoke](docs/ELIGIBILITY-TERMINAL-SMOKE-RESULTS.md)
+passed 81 focused offline tests but stopped during preflight: insufficient remaining
+startup/cleanup reserve. **Zero servers, games and experiment updates occurred.**
+The single attempt is consumed; live lifecycle and targeted terminal coverage
+remain unverified. No full comparison or retry was run.
+
 ## Watch a battle
 
 This retained workspace already has the verified demonstration bundle:

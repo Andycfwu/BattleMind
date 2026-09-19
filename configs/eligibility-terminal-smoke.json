@@ -1,0 +1,77 @@
+{
+  "schema": "eligibility-terminal-smoke-spec-1",
+  "experiment": "eligibility-terminal-smoke-1",
+  "document": "docs/ELIGIBILITY-TERMINAL-SMOKE.md",
+  "maximum_games": 48,
+  "planned_games": 45,
+  "maximum_seconds": 600,
+  "seconds": {
+    "offline": 20,
+    "preflight": 90,
+    "training": 150,
+    "selection": 120,
+    "final": 120,
+    "diagnostic": 30,
+    "reporting": 50,
+    "cleanup": 20
+  },
+  "games": {
+    "training": 24,
+    "selection": 8,
+    "final": 12,
+    "diagnostic": 1
+  },
+  "terminal_contract": "public-terminal-v2",
+  "seed": 319000,
+  "selection_opponent": "v2",
+  "final_opponent": "v2",
+  "training_offsets": [
+    0,
+    4,
+    8
+  ],
+  "selection_match_indices": [
+    0,
+    2
+  ],
+  "selection_offset": 12,
+  "final_offset": 12,
+  "selection_rule": "most completed, mean completed R, earliest c0/c1",
+  "fixture": "configs/fixtures/terminal-smoke-alakazam.txt",
+  "setup": "diagnostics/terminal_smoke_setup.cjs",
+  "diagnostic_timeout": 10,
+  "diagnostic_turn_cap": 2,
+  "resume": false,
+  "retries": false,
+  "initial": {
+    "path": "runs/reinforce-main/checkpoints/c0.json",
+    "sha256": "f7734489bce5d74ce2dedffd8ab274a8483810a03e09b48a26ea0ebf28d44287"
+  },
+  "historical_c6": {
+    "path": "runs/reinforce-main/checkpoints/c6.json",
+    "sha256": "597d456a01f009e4638f537d56b950983b4b2de7893f585418de1a567c51bff4"
+  },
+  "teams": [
+    "configs/teams/ou-v1-a.txt",
+    "configs/teams/ou-v1-b.txt",
+    "configs/teams/ou-v2-c.txt",
+    "configs/teams/ou-v2-d.txt"
+  ],
+  "actor_multiplier": 1,
+  "actor_lr": 30.0,
+  "value_lr": 0.1,
+  "concurrency": 1,
+  "host": "127.0.0.1",
+  "turn_cap": 300,
+  "timeout": 60,
+  "run_timeout": 300,
+  "training_panel": [
+    "v2",
+    "v5",
+    "historical-c6"
+  ],
+  "eligibility": {
+    "legacy": "legacy-v1",
+    "acceptance": "acceptance-v1"
+  }
+}

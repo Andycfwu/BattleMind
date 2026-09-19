@@ -257,7 +257,7 @@ def test_scientific_functions_equal_failed_freeze():
 
     before, after = functions(frozen), functions(Path(exp.__file__))
     for name in ('schedule', 'validate_spec', 'Ledger', 'candidate', 'opponent', 'frozen',
-                 'child_environment', 'evidence_for', 'collect_cell',
+                 'child_environment', 'evidence_for',
                  'dual_trajectories', 'batch_update', 'choose', 'collection', 'run_worker'):
         assert before[name] == after[name], name
 
@@ -288,3 +288,34 @@ def test_scientific_functions_equal_failed_freeze():
     assert ast.unparse(new.body[-1]) == 'return result'
     new.body[-2:] = [ast.Return(value=new.body[-2].value)]
     assert ast.dump(old, include_attributes=False) == ast.dump(new, include_attributes=False)
+
+    # The smoke reuses collection through an explicit context; specializing its
+    # default must preserve the entire historical collection body.
+    def collect(path):
+        return next(n for n in ast.parse(path.read_text()).body
+                    if isinstance(n, ast.AsyncFunctionDef) and n.name == 'collect_cell')
+    class LegacyCollect(ast.NodeTransformer):
+        def visit_If(self,node):
+            condition=ast.unparse(node.test)
+            if condition=='context is None':return [self.visit(n) for n in node.body]
+            if condition=='context is not None':return []
+            if condition=="len(matches) != entry['games'] or len(set(matches)) != len(matches)":return []
+            return self.generic_visit(node)
+        def visit_Assign(self,node):
+            target=ast.unparse(node.targets[0])
+            if target=='ledger':node.value=ast.parse('Ledger(root)',mode='eval').body
+            if target=='matches':return []
+            return self.generic_visit(node)
+        def visit_For(self,node):
+            if ast.unparse(node.target)=='(request_number, match)':
+                node.target=ast.Name(id='match',ctx=ast.Store())
+                node.iter=ast.parse("range(entry['games'])",mode='eval').body
+            return self.generic_visit(node)
+        def visit_Name(self,node):
+            if node.id=='request_number':node.id='match'
+            return node
+    old,new=collect(frozen),collect(Path(exp.__file__))
+    assert [a.arg for a in new.args.kwonlyargs]==['context'] and ast.literal_eval(new.args.kw_defaults[0]) is None
+    new.args.kwonlyargs=[];new.args.kw_defaults=[]
+    new=LegacyCollect().visit(new)
+    assert ast.dump(old,include_attributes=False)==ast.dump(new,include_attributes=False)

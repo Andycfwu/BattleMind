@@ -11,7 +11,7 @@ from diagnostics.acceptance_readiness import save
 
 
 def scenario_environment(base, setup, engine, output, name):
-    if name not in ('wrap', 'clamp', 'fight', 'struggle', 'stale', 'replace_cancel'):
+    if name not in ('wrap', 'clamp', 'fight', 'struggle', 'stale', 'replace_cancel', 'terminal_clause'):
         raise ValueError('Unknown scenario')
     # NODE_OPTIONS has its own tokenizer, including backslash escaping inside
     # quotes. Windows accepts forward slashes; Python shell quoting is irrelevant.

@@ -1,4 +1,26 @@
-# BattleMind — eligibility replacement stopped during training
+# BattleMind — terminal-v2 smoke stopped before startup
+
+2026-09-19: the single authorized functional smoke passed **81 focused offline
+tests**, then stopped in preflight with `Insufficient startup/cleanup reservation`.
+Mandatory preparation used about 57s of a 90s allocation, leaving less than the
+unchanged 35s startup guard after the worker margin. **Zero servers, games,
+scenarios and experiment optimizer updates occurred.** The stopped attempt took
+64.671491s with zero deadline overruns and no remaining listener or Showdown process.
+
+The 24 training, eight selection, 12 final and one synthetic diagnostic slots
+were never requested. Live lifecycle and natural clause coverage remain unverified;
+offline orchestration is not acceptance. Required models and team validation
+passed before the guard; preload startup/setup and the complete freeze were not
+reached. No repair/retry or follow-up ran. The full comparison is not ready on
+this evidence; preparation timing remains the specific blocker.
+
+[Smoke specification](ELIGIBILITY-TERMINAL-SMOKE.md) ·
+[Results, exact commands, accounting and limitations](ELIGIBILITY-TERMINAL-SMOKE-RESULTS.md) ·
+[Earlier terminal validation repair](TERMINAL-VALIDATION-REPAIR.md).
+
+Historical outcomes and exclusions below remain unchanged, including incomplete V6.
+
+# Historical: eligibility replacement stopped during training
 
 2026-09-17: the one authorized replacement requested 507 games and recorded 507
 terminal rows, then stopped on `terminal_identity_mismatch`: an official Endless
