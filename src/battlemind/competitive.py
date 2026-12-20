@@ -2,6 +2,7 @@
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
@@ -15,9 +16,12 @@ from .event_scale import DATA, active, rerank
 from .schema import DecisionSnapshot, snapshot_from_dict
 from .adapter import resolve_action
 
+if TYPE_CHECKING:
+    from .projection import Guidance
+
 EVENT_HASH = "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432"
 NAMES = ("neural-3b", "neural-count", "neural-history")
-GUIDED = ("neural-tactical",)
+GUIDED = ("neural-tactical","neural-value")
 
 
 def checked(path, digest):
@@ -50,6 +54,7 @@ class Models:
     events: dict
     history: tuple
     counts: torch.Tensor | None
+    guidance: "Guidance | None" = None
 
 
 def load_models(names):
@@ -96,7 +101,13 @@ def load_models(names):
     if set(names).intersection(GUIDED):
         from .tactics import VERSION
         provenance.update(tactics=VERSION, neutral_level=100, interpretation="legal preference weights")
-    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts), provenance
+    guidance = None
+    if set(names).intersection(GUIDED[1:]):
+        from .projection import PREDICTOR_SHA256, VALUE_SHA256, VERSION, load
+        guidance = load()
+        provenance.update(projection=VERSION, value_sha256=VALUE_SHA256,
+                          switch_predictor_sha256=PREDICTOR_SHA256)
+    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance), provenance
 
 
 @dataclass(frozen=True)

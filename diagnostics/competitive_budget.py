@@ -83,16 +83,17 @@ def stop(proc: subprocess.Popen) -> None:
         pass
 
 
-def reconcile(directory: Path, entry: dict) -> None:
-    calls = directory / "requests.jsonl"
-    lines = calls.read_text().splitlines() if calls.exists() else []
+def reconcile(directory: Path, entry: dict, *, prior: Path | None = None) -> None:
+    directories = (directory,) if prior is None else (prior, directory)
+    lines = [line for d in directories if (d/"requests.jsonl").exists()
+             for line in (d/"requests.jsonl").read_text().splitlines()]
     entry.update(requested=len(lines), never_started=entry["reserved"]-len(lines))
     requests = {(r["cell"], r["match"]) for r in map(json.loads, lines)}
     if len(requests) != len(lines) or len(requests) > entry["reserved"]:
         raise ValueError("Duplicate or over-budget dispatch")
     rows, audited, quarantine = {}, set(), set()
     pre_dispatch = 0
-    for path in directory.glob("*/battles.jsonl"):
+    for path in (p for d in directories for p in d.glob("*/battles.jsonl")):
         cell = path.parent.name
         for row in map(json.loads, path.read_text().splitlines()):
             key = cell, row["match"]
@@ -110,6 +111,8 @@ def reconcile(directory: Path, entry: dict) -> None:
             rows[key] = row
         # A later failure may prevent metrics.json even after verified cells.
         audit = directory / f"{cell}.json"
+        if not audit.exists() and prior is not None:
+            audit = prior / f"{cell}.json"
         if audit.is_file():
             result = json.loads(audit.read_bytes())["audit"]["competition"]
             excluded = {(cell, i) for i in result["excluded_clause_turn_mismatch"]}
@@ -151,11 +154,19 @@ def supervise(phase: str, name: str, limit: int, args: list[str]) -> None:
         if args or not entry["planned"] or (OUT/phase).exists():
             raise ValueError("Consumed or invalid phase")
         args = ["-m", "battlemind.comparison", phase]
+    elif name == "balance":
+        if (args or phase != "4b" or limit > 1200 or (OUT/"4b-balance").exists()
+                or data["jobs"]["4b-collect"]["state"] != "failed"
+                or entry["requested"] != 432 or entry["never_started"] != 144):
+            raise ValueError("Only the six unrequested 4B cells are permitted")
+        args = ["-m", "battlemind.comparison", "4b", "--balance"]
     elif not args:
         raise ValueError("Missing offline command")
     log = OUT / "jobs" / (key + ".txt")
     job = data["jobs"][key] = dict(command=args, limit=limit, state="running",
                                     supervisor=digest(Path(__file__)), phase=phase)
+    if name == "balance":
+        job["prior_counts"] = dict(entry)
     save(data)
     reserve = SPEC["reserves"]
     deadline = start + limit - reserve["shutdown_seconds"]
@@ -201,9 +212,12 @@ def supervise(phase: str, name: str, limit: int, args: list[str]) -> None:
         if proc is not None and proc.poll() is None:
             stop(proc)
         accounting_error = None
-        if name == "collect":
+        if name in ("collect","balance"):
             try:
-                reconcile(OUT/phase, entry)
+                if name == "balance":
+                    reconcile(OUT/"4b-balance", entry, prior=OUT/"4b")
+                else:
+                    reconcile(OUT/phase, entry)
             except Exception as exc:
                 # Preserve the stopped job and its elapsed time even on torn journals.
                 job.update(state="failed", accounting_error=repr(exc))

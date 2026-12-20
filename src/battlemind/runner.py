@@ -33,7 +33,7 @@ from .schema import snapshot_from_dict
 
 
 # Keep optional Torch out of historical clients and their frozen policy registry.
-NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history", "neural-tactical")
+NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history", "neural-tactical", "neural-value")
 
 
 def make_policy(name, seed, counts=None, checkpoint=None):
@@ -110,10 +110,13 @@ class MatchState:
     tags: set[str] = field(default_factory=set)
     results: dict[str, str] = field(default_factory=dict)
     spectator: object | None = None
+    after_cap_failure: str | None = None
 
     def fail(self, reason: str, detail: str) -> None:
         if self.reason is None:
             self.reason, self.detail = reason, detail
+        elif self.reason == "truncated" and reason == "crash" and self.after_cap_failure is None:
+            self.after_cap_failure = detail
 
 
 class ErrorRecorder(logging.Handler):
@@ -229,15 +232,33 @@ class LocalPlayer(Player):
                                     "kind": "terminal", "result": result, "turn": battle.turn})
 
 
+async def _drain_cap(players: list[LocalPlayer]) -> None:
+    # poke-env 0.16.1 runs the terminal callback *before* sending /leave.
+    # Keep both sockets open through those handlers, even after a forfeit.
+    async with asyncio.timeout(2):
+        while any(p.side not in p.state.results for p in players):
+            await asyncio.sleep(.01)
+        pending = [t for p in players for t in p.ps_client._active_tasks]
+        await asyncio.gather(*pending)
+
+
 async def close_players(players: list[LocalPlayer], *, cleanup_errors: list[str] | None = None) -> None:
+    capped = cleanup_errors is not None and any(p.state.reason == "truncated" for p in players)
+    sent = False
     for player in players:
         for battle in player.battles.values():
-            if not battle.finished:
+            if not battle.finished and not (capped and sent):
                 try:
                     await asyncio.wait_for(player.ps_client.send_message("/forfeit", battle.battle_tag), 2)
+                    sent = True
                 except (OSError, TimeoutError) as exc:
                     if cleanup_errors is not None:
                         cleanup_errors.append(f"Forfeit send failed: {exc!r}")
+    if capped and sent:
+        try:
+            await _drain_cap(players)
+        except Exception as exc:
+            cleanup_errors.append(f"Cap cleanup incomplete: {exc!r}")
     for player in players:
         if hasattr(player.ps_client, "websocket"):
             await asyncio.wait_for(player.ps_client.stop_listening(), 3)
@@ -310,6 +331,8 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
             state.fail("crash", f"Cleanup error: {exc}")
             if on_request is not None:
                 cleanup_errors.append(repr(exc))
+        if on_request is not None and state.after_cap_failure and not cleanup_errors:
+            cleanup_errors.append(state.after_cap_failure)
         for message in cleanup_errors:
             # Preserve a cap or earlier failure while making failed cleanup fatal
             # to the comparison, even before the post-cell audit.

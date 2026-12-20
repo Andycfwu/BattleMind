@@ -79,6 +79,8 @@ def sources(phase: str) -> dict:
     files = ["diagnostics/competitive_budget.py", "docs/COMPETITIVE-RESEARCH.md"]
     if phase != "3e":
         files.append(f"docs/COMPETITIVE-{phase.upper()}-PLAN.md")
+    if phase == "4b":
+        files.append("docs/COMPETITIVE-4B-CLEANUP.md")
     return {**source_manifest(), **{f:sha256(ROOT/f) for f in files}}
 
 
@@ -88,7 +90,7 @@ def inventory(path: Path) -> dict:
 
 
 def verify_cell(path: Path, config: RunConfig, source: dict, vocab: set[str],
-                pack: str, cycle: int) -> tuple[list,dict]:
+                pack: str, cycle: int, *, known_close=None) -> tuple[list,dict]:
     meta = json.loads((path/"run.json").read_bytes())
     if meta["config"] != json.loads(json.dumps(asdict(config))) or meta["code_sha256"] != source:
         raise ValueError("Changed settings")
@@ -108,6 +110,8 @@ def verify_cell(path: Path, config: RunConfig, source: dict, vocab: set[str],
     from .reporting import known_gen1_warning
     events = read_jsonl(path/"events.jsonl")
     for event in events:
+        if known_close is not None and event["kind"] == "adapter_exception" and known_close(path,event):
+            continue
         if (event["kind"] not in {"submitted", "terminal", "client_log"}
                 or event.get("match") not in range(config.battles)
                 or event.get("player") not in {"a", "b"}
@@ -157,14 +161,16 @@ def check_partition(games: list[dict], prior: list[dict]) -> None:
             raise ValueError(f"Overlapping {field} identity")
 
 
-async def collect(phase: str) -> None:
-    job = phase+"-collect"
+async def collect(phase: str, *, balance: bool = False) -> None:
+    if balance and phase != "4b":
+        raise ValueError("No other phase allows a development repair")
+    job = phase+("-balance" if balance else "-collect")
     ledger = json.loads((HOME/"ledger.json").read_bytes())
     if (os.environ.get("BM_COMPARE_JOB") != job or ledger["jobs"][job]["state"] != "running"
             or ledger["plan"] != sha256(PLAN) or not (HOME/"supervisor.lock").exists()):
         raise ValueError("Use the single-use budget supervisor")
     spec = BUDGET["phases"][phase]
-    output = HOME/phase
+    output = HOME/("4b-balance" if balance else phase)
     output.mkdir(exist_ok=False)
     start = time.monotonic()
     deadline = float(os.environ["BM_COMPARE_DEADLINE"])
@@ -183,10 +189,20 @@ async def collect(phase: str) -> None:
         if sha256(p) != json.loads((p.parent/"hashes.json").read_bytes())[p.name]:
             raise ValueError("Earlier phase game index changed")
         prior.extend(json.loads(p.read_bytes()))
-    write(output/"freeze.json", dict(phase=phase, budget=BUDGET, inputs=pinned, source=frozen,
+    extra = {}
+    if balance:
+        from .balance_4b import recover, check_original, INVENTORY, STOPPED
+        extra = dict(prior_inventory=INVENTORY, stopped_ledger=STOPPED, prior_requests=432)
+    write(output/"freeze.json", dict(phase=phase, budget=BUDGET, inputs=pinned, source=frozen, **extra,
             environment=environment, configs={k:asdict(c) for k,_,_,c in configs}, prior_games=len(prior)))
     games, requested = [], 0
     try:
+        if balance:
+            games, configs = recover(HOME,configs,frozen,pinned,vocab,source,output)
+            check_partition(games,prior)
+            requested = len(games)
+            if requested != ledger["phases"][phase]["requested"]:
+                raise ValueError("Changed prior allocation")
         with (output/"requests.jsonl").open("x", encoding="utf8") as calls:
             for name, pack, cycle, config in configs:
                 if time.monotonic()+150 > latest:
@@ -216,6 +232,8 @@ async def collect(phase: str) -> None:
                 print("Audited", name, len(games), flush=True)
         if sources(phase) != frozen or inputs(spec)[0] != pinned:
             raise ValueError("Freeze mismatch")
+        if balance:
+            check_original(HOME/"4b", inventory)
         write(output/"games.json", games)
         write(output/"metrics.json", metrics(games, spec, BUDGET["bootstrap"]))
         write(output/"closure.json", dict(status="audited", requested=requested, cleanup=True,
@@ -234,4 +252,6 @@ async def collect(phase: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=["3e","4a","4b","4c","final"])
-    asyncio.run(collect(parser.parse_args().phase))
+    parser.add_argument("--balance", action="store_true")
+    args = parser.parse_args()
+    asyncio.run(collect(args.phase,balance=args.balance))

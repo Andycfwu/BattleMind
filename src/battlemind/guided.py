@@ -6,6 +6,7 @@ import numpy as np
 
 from .schema import DecisionSnapshot
 from .tactics import Tactic, candidates, rerank
+from .projection import Projection, project
 
 
 @dataclass(frozen=True)
@@ -17,6 +18,11 @@ class GuidedDecision:
     tactics: dict[str,Tactic]
     tactical_scores: dict[str,float]
     scores: dict[str,float]
+
+
+@dataclass(frozen=True)
+class ValueDecision(GuidedDecision):
+    projection: Projection | None
 
 
 def normalize(scores: dict[str,float]) -> dict[str,float]:
@@ -36,6 +42,14 @@ def decide(obs: DecisionSnapshot, base, name: str, models) -> GuidedDecision:
     if list(scores) != list(base.base):
         raise ValueError("Changed legal action order")
     final = scores
+    if name != "neural-tactical":
+        if models.guidance is None:
+            raise ValueError("Missing frozen value guidance")
+        projection = project(obs,options,models.guidance)
+        if projection:
+            final = {k:v+projection.adjustment[k] for k,v in scores.items()}
+        return ValueDecision(max(final,key=final.get),name,base.base,normalize(final),
+                             {t.action:t for t in options},scores,final,projection)
     weights = normalize(final)
     return GuidedDecision(max(final,key=final.get),name,base.base,weights,
                           {t.action:t for t in options},scores,final)

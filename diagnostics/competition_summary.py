@@ -14,7 +14,10 @@ def read(path: Path):
 
 
 def assess(phase: str) -> None:
-    directory = HOME/phase
+    directory = HOME/("4b-balance" if phase=="4b" else phase)
+    if phase == "4b":
+        from battlemind.balance_4b import check_original
+        check_original(HOME/"4b",inventory)
     frozen = read(directory/"freeze.json")
     digest = read(directory/"hashes.json")
     if inventory(directory) != digest:
@@ -25,7 +28,7 @@ def assess(phase: str) -> None:
     if observed != metrics(games, BUDGET["phases"][phase], BUDGET["bootstrap"]):
         raise ValueError("Failed to reproduce metrics")
     ledger = read(HOME/"ledger.json")
-    job = ledger["jobs"][phase+"-collect"]
+    job = ledger["jobs"]["4b-balance" if phase=="4b" else phase+"-collect"]
     if ledger["phases"][phase]["requested"] != len(games) or job["state"] != "ok":
         raise ValueError("Collection not closed")
     print(phase, len(digest), "files", len(games), "requests", "metrics",digest["metrics.json"],
@@ -37,8 +40,11 @@ def assess(phase: str) -> None:
           sum(c["audit"]["neural_decisions"] for c in cells),
           sum(c["summary"]["labels"]["unknown_intended_choices"] for c in cells),
           sum(c["audit"]["competition"]["verified_terminals"] for c in cells))
-    print("Game data MiB",round(sum(p.stat().st_size for p in directory.rglob("*") if p.is_file())/2**20,2))
-    print("Resources", {k:job[k] for k in ("seconds","sampled_cpu_seconds","peak_tree_rss")})
+    directories = [directory] + ([HOME/"4b"] if phase == "4b" else [])
+    print("Game data MiB",round(sum(p.stat().st_size for d in directories
+                                    for p in d.rglob("*") if p.is_file())/2**20,2))
+    for name in ([phase+"-collect","4b-balance"] if phase=="4b" else [phase+"-collect"]):
+        print(name, {k:ledger["jobs"][name][k] for k in ("state","seconds","sampled_cpu_seconds","peak_tree_rss")})
     for arm, panel in observed["agents"].items():
         print(arm, "W/L/D, score, Wilson CI, mean turns, ms")
         tactics = Counter()

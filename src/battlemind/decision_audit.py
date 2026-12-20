@@ -31,6 +31,18 @@ def review(rows: list[dict]) -> dict:
         counts["tactical_changes"] += int(tactical != base)
         counts["chosen_vs_tactical"] += int(chosen != tactical)
         counts["chosen_vs_3b"] += int(chosen != base)
+        if (plan := info.get("projection")) is not None:
+            counts["value_menus"] += 1
+            values = {k:v+plan["adjustment"][k] for k,v in scores.items()}
+            after = max(values,key=values.get)
+            counts["value_changed"] += int(after != tactical)
+            counts["value_action_estimates"] += len(values)
+            counts["positive_mass"] += sum(p > 0 for p in plan["supported_mass"].values())
+            counts["value_bound"] += sum(abs(a) >= .24 for a in plan["adjustment"].values())
+            if after != tactical and "value" not in examples:
+                examples["value"] = dict(decision=row["decision_id"], tactical=tactical,
+                    value=after, chosen=chosen, switch_proxy=plan["switch_proxy"],
+                    before=scores, adjustment=plan["adjustment"])
         for action in options:
             counts["damage_profiles"] += int(action.damage is not None)
             counts["reduced_reliability"] += int(action.reliability < 1)
