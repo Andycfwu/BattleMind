@@ -17,17 +17,17 @@ BattleMind now has 60 distinct local Gen 1 OU rosters across the project. Twelve
 | [5. Neural-guided search](PHASE-5-STATUS.md) | Learn outcome values and reply distributions, then simulate alternatives | Isolate hidden-state samples in the official engine and measure transfer | 2,304 final slots. Tree vs tactics +3.32 points [−1.34, +8.14]. Search cost 26.08 ms p95. |
 | [6. Calibrated, adaptive search](PHASE-6-STATUS.md) | Predict eight replies using earlier public turns. Test calibration, uncertainty and downside costs | Vary simulation work per request, stream recorded explanations and audit a new 3,456-slot comparison | [Eight-way loss fell 16.0% and p95 fell 47.6%](phase6/comparisons.svg). Switch Brier trailed frequency. Battle gains remain inconclusive. |
 
-## Phase 7 proposal | Can the player recognize when to switch?
+## Phase 7 | Can the player recognize when its opponent will switch?
 
-**Pending review.** Phase 6 forecast 9.47% switches against two reserved local bots and observed 3.40% after game weighting. The aggressive reference made no eligible voluntary switches. The 1,398 switch examples came from a single opponent. Switch estimates beat the frequency control on that one opponent and lost to it on the pooled reserved panel. Treat this as a failure of transfer that deserves a focused test. The Phase 6 test set is now historical evidence.
+**[7A and 7B complete](PHASE-7-STATUS.md). 7C on hold.** Phase 6 forecast 9.47% switches against two reserved bots and observed 3.40%. All 1,398 switch examples came from one opponent. Phase 7 measures a different mixture of familiar opponents. Its five-reference panel had a 6.11% switch rate. Keep the earlier result as historical evidence of a transfer problem.
 
-| Step | ML · six sessions | Systems · four sessions | Decision to make |
+| Step | ML · six sessions | Systems · four sessions | Evidence and decision |
 |---|---|---|---|
-| 7A. Isolate the error | 2. Measure move-versus-switch calibration by early turn, exposure and switch opportunity on development data | 1. Freeze a reference panel spanning several voluntary switching rates. Keep public evidence separate from private target eligibility | If only one style supplies switches, improve the test population before comparing models. |
-| 7B. Test a separate probability | 2. Predict move vs switch separately, then rank the legal response families conditional on that event. Compare against fixed frequency, calibrated base and the Phase 6 blend | 1. Record and reproduce both probabilities and the resulting eight-way distribution on identical snapshots | Require lower switch Brier than frequency and the blend, retained eight-way quality and enough changed choices to justify a live comparison. |
-| 7C. Test the playing effect | 2. Freeze the winning development forecast. Vary only the forecast in the same planner and compare with tactics on a new balanced schedule | 2. Use a single bounded ledger, keep all caps, and expose the forecast breakdown and latency in the replay | Require a positive paired lower limit for a strength claim and report p95, invalid actions and failure rates. Retain the simpler player if the gain is unclear. |
+| 7A. Isolate the error | 2. Compare timing, exposed attacks and public bench opportunities | 1. Verify 360 fresh games, preserve exclusions and check five fixed references | Four styles supplied 475 switches. The model still overpredicts Tempo and underpredicts Moderate. |
+| 7B. Estimate switch probability | 2. Fit a binary network and compare with state-only, frequency, calibrated base and Phase 6 | 1. Reproduce joint forecasts and compare legal choices on frozen snapshots | Brier fell 9.16% versus the blend, but only 0.625% of replay choices changed. The [predeclared criteria](PHASE-7-PLAN.md) held back 7C. |
+| 7C. Test the playing effect **(held)** | 2. Investigate how to represent move and switch outcomes under a fixed compute budget before investing in more matches | 2. Require an independent replay check before any new balanced ledger and live comparison | Compare action ranking with a higher-sample reference. Preserve latency, legality and failure checks. Require a positive paired lower limit versus the controls for a strength claim. |
 
-Separately preserve the turn-cap example as a regression case for future tactical work. It was gated out of search. Changing tactics during the forecast comparison would obscure what produced the result.
+[Post-hoc diagnosis](phase7/attribution.json) found that 53% of the Brier gain came from bypassed requests. On 1,205 searched requests in the replay sample, 190 reply histograms and 151 action score vectors changed, producing 18 changed choices. Test whether the sampling rule adequately represents small branches before training a larger network. Keep the original Phase 6 turn cap as a [separate tactical regression](../tests/test_phase7_switching.py).
 
 ## What earns a change of default
 

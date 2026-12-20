@@ -1,0 +1,27 @@
+{
+  "version": "gen1-switch-forecast-1",
+  "directory": "runs/switch-7-1",
+  "limits": {"games":360,"seconds":2700,"concurrency":1,"bytes":3221225472,"shutdown":30,"report":90},
+  "phases": {
+    "learn": {"seconds":600,"games":0},
+    "panel": {"seconds":1200,"games":360,"seed":7100,"cycles":1,
+      "agents":["neural-tactical"],"packs":["dev1","dev2","dev3"],
+      "opponents":["tempo","pivot","gen1-heuristic","learned-score","switch-moderate"]},
+    "review": {"seconds":900,"games":0}
+  },
+  "learning": {"seeds":[71,72,73],"epochs":16,"batch":512,"learning_rate":0.002,
+    "weight_decay":0.001,"norm":1.0,"temperatures":[0.75,0.875,1.0,1.125,1.25,1.5],
+    "biases":[-0.75,-0.5,-0.25,0.0,0.25,0.5,0.75]},
+  "probe": {"per_game":8,"seed":7200,"repeat_every":31},
+  "bootstrap": {"draws":5000,"seed":7300},
+  "gate": {"min_sources":3,"min_switches":30,"min_completed":0.99,
+    "max_log_loss_increase":0.005,"min_changes":20,"min_change_rate":0.01,"min_changed_sources":2},
+  "previous": {
+    "learn/hashes.json":"4d531b6fc251a04b159cb1e67fe9b621e1fee02c7c1c3d42a43216e3a4c690f8",
+    "development/hashes.json":"42a97c135e4f8550a9f87ee2c68002e32973848ef9456db224e3057c50bc649b",
+    "checks/qualified.json":"b93948e6bd559e2b65573bc04abd4adbb60c33c42e7c89c7023de13844ad0fd7",
+    "balance/ledger.json":"7de8c122fd1fc8284c0c7c4a3ea6d65a6b0b5dbe5f67862f8280c4909799c7f3",
+    "balance/untouched/hashes.json":"2386b810ee1c20f08edaf3e6a83342c44b14300b87ef0fd616159926aa91d7ba",
+    "balance/untouched/freeze.json":"bd433833d304dc9e412af5d4249b9553ee1ad9cb6390bc368a5e85a460be2ed4"
+  }
+}

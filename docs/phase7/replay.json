@@ -1,0 +1,78 @@
+{
+  "repeats": 186,
+  "requests": 2880,
+  "searched": 1205,
+  "changes": 18,
+  "sample_histogram_changes": 190,
+  "old_nodes": 7350,
+  "new_nodes": 7350,
+  "matched_forecasts": 1049,
+  "gates": {
+    "possible-lock": 171,
+    "searched": 1205,
+    "forced": 293,
+    "engine": 120,
+    "clear-tactical-margin": 470,
+    "stages-or-volatile": 167,
+    "disabled-response": 245,
+    "singleton": 206,
+    "unsupported-moves": 2,
+    "uncertain": 1
+  },
+  "games": 360,
+  "by_reference": {
+    "tempo": {
+      "requests": 576,
+      "changes": 7,
+      "searched": 250,
+      "sample_histogram_changes": 45,
+      "old_nodes": 1530,
+      "new_nodes": 1530
+    },
+    "pivot": {
+      "requests": 576,
+      "changes": 3,
+      "searched": 239,
+      "sample_histogram_changes": 34,
+      "old_nodes": 1459,
+      "new_nodes": 1459
+    },
+    "gen1-heuristic": {
+      "requests": 576,
+      "changes": 4,
+      "searched": 229,
+      "sample_histogram_changes": 40,
+      "old_nodes": 1346,
+      "new_nodes": 1346
+    },
+    "learned-score": {
+      "requests": 576,
+      "changes": 1,
+      "searched": 227,
+      "sample_histogram_changes": 26,
+      "old_nodes": 1338,
+      "new_nodes": 1338
+    },
+    "switch-moderate": {
+      "requests": 576,
+      "changes": 3,
+      "searched": 260,
+      "sample_histogram_changes": 45,
+      "old_nodes": 1677,
+      "new_nodes": 1677
+    }
+  },
+  "ms": {
+    "adaptive": {
+      "p50": 1.9682,
+      "p95": 15.11671,
+      "p99": 27.748369000000004
+    },
+    "public": {
+      "p50": 1.9373,
+      "p95": 15.893084999999987,
+      "p99": 28.299657000000003
+    }
+  },
+  "worker_closed": true
+}

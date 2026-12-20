@@ -1,0 +1,106 @@
+{
+  "post_hoc": true,
+  "ledger": "da5881e38c8a5cafebf8496bb2cb3546eeaccf5bdede4f796ae8cbe03d153fd5",
+  "movement": {
+    "replies": 1205,
+    "sampled": 190,
+    "scores": 151,
+    "choice": 18,
+    "changed_switch_count": 93,
+    "same_histogram_new_scores": 0,
+    "same_switch_count_new_choice": 8,
+    "kinds": {
+      "move_to_move": 14,
+      "switch_to_move": 1,
+      "move_to_switch": 3
+    },
+    "games": 17
+  },
+  "total_requests": 14383,
+  "gates": {
+    "clear-tactical-margin": 2175,
+    "search": 6037,
+    "forced": 1233,
+    "disabled-response": 1323,
+    "possible-lock": 650,
+    "singleton": 1036,
+    "engine": 648,
+    "stages-or-volatile": 1242,
+    "unsupported-moves": 23,
+    "uncertain": 16
+  },
+  "scores": {
+    "all": {
+      "rows": 9361,
+      "games": 360,
+      "switches": 475,
+      "mass": 1.0,
+      "old": 0.044720929983456004,
+      "new": 0.04062390442667174,
+      "contribution": -0.004097025556784307
+    },
+    "direct": {
+      "rows": 4419,
+      "games": 360,
+      "switches": 247,
+      "mass": 0.4511913282954585,
+      "old": 0.050109386035692476,
+      "new": 0.04488181299949295,
+      "contribution": -0.0021815352821439346
+    },
+    "direct/clear-tactical-margin": {
+      "rows": 1867,
+      "games": 359,
+      "switches": 150,
+      "mass": 0.22438310980063347,
+      "old": 0.05993569807671352,
+      "new": 0.05598907567965687,
+      "contribution": -0.0009087049583394579
+    },
+    "search": {
+      "rows": 4942,
+      "games": 360,
+      "switches": 228,
+      "mass": 0.5488086717045416,
+      "old": 0.0420318448537164,
+      "new": 0.03840511629126307,
+      "contribution": -0.0019154902746403725
+    },
+    "direct/possible-lock": {
+      "rows": 432,
+      "games": 249,
+      "switches": 7,
+      "mass": 0.055546417047880145,
+      "old": 0.013927230598221041,
+      "new": 0.011864256886104353,
+      "contribution": -0.00011943404823766498
+    },
+    "direct/singleton": {
+      "rows": 561,
+      "games": 225,
+      "switches": 19,
+      "mass": 0.05303470674274735,
+      "old": 0.042302114085750894,
+      "new": 0.037382050140099314,
+      "contribution": -0.00019406670971681755
+    },
+    "direct/stages-or-volatile": {
+      "rows": 1067,
+      "games": 142,
+      "switches": 39,
+      "mass": 0.07165693156435067,
+      "old": 0.06264148921902953,
+      "new": 0.05218844239394546,
+      "contribution": -0.0006784684479715557
+    },
+    "direct/engine": {
+      "rows": 492,
+      "games": 212,
+      "switches": 32,
+      "mass": 0.04657016313984683,
+      "old": 0.08485293595968368,
+      "new": 0.07592773668406465,
+      "contribution": -0.0002808611178784379
+    }
+  }
+}

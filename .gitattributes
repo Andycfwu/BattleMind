@@ -1,2 +1,8 @@
 # The portable Phase 6 replay is verified byte-for-byte on Windows and Unix.
 docs/phase6/* text eol=lf
+# Portable Phase 7 forecasts and the sources pinned by the new switch checkpoint.
+docs/phase7/* text eol=lf
+docs/PHASE-7-PLAN.md text eol=lf
+configs/phase7.json text eol=lf
+src/battlemind/planning/switching.py text eol=lf
+diagnostics/phase7_*.py text eol=lf

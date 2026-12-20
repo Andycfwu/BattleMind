@@ -4,6 +4,30 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
+## Phase 7 | When does the opponent switch?
+
+BattleMind now estimates the chance of switching separately from which reply
+the opponent might choose. On 9,361 verified decisions from **360 fresh local
+games**, the new network reduced switch Brier error **9.16% versus Phase 6**.
+The extra public features helped. A network trained without them trailed Phase 6.
+
+Only **18 of 2,880** decisions changed when both forecasts were replayed through
+the same planner. That fell short of the 1% requirement for a new playing
+comparison. The tactical player remains the practical default. The new model
+has no measured win rate.
+
+[Results and a changed choice](docs/PHASE-7-STATUS.md) ·
+[Model walkthrough](docs/PHASE-7-METHOD.md) ·
+[Reproduce the comparison](docs/PHASE-7-REPRODUCIBILITY.md) ·
+[60/40 roadmap](docs/ML-SYSTEMS-ROADMAP.md)
+
+Recompute the paired intervals from the small aggregate files with NumPy.
+This command works offline without checkpoints or a server.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B -m diagnostics.phase7_results
+~~~
+
 ## Phase 6 | Predict the next move, spend less time searching
 
 BattleMind now reads up to 12 earlier public turns with a small recurrent network.
