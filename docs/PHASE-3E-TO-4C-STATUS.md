@@ -15,7 +15,7 @@ Phase 3D.1 was verified and pushed as `b620d7d`. All 95 inventory hashes, 12 ter
 | 3E | 288 | 2,400 | [288 verified](COMPETITIVE-3E-RESULTS.md), 315.72 s including checks. History +7.29 points, inconclusive |
 | 4A | 384 | 3,600 | [384 verified](COMPETITIVE-4A-RESULTS.md), 377.16 s. Tactics +21.88 points, 1,264 neutral profile checks passed |
 | 4B | 576 | 3,600 | [575 scored, one cap](COMPETITIVE-4B-RESULTS.md), 885.43 s including [shutdown repair](COMPETITIVE-4B-CLEANUP.md). Value +1.30 points over tactics, inconclusive |
-| 4C | 576 | 3,600 | Reserved |
+| 4C | 576 | 3,600 | [576 verified](COMPETITIVE-4C-RESULTS.md), 723.18 s. Conditional log loss improved .066 on public windows. Only 9/15,428 different choices vs species frequency. Score −7.55 points, inconclusive |
 | Final | 960 | 6,000 | Reserved for 480 games per arm |
 | Checks and contingency | 0 | 2,400 | No live checks planned outside the experiments |
 
@@ -23,4 +23,4 @@ Development comparisons use the same references and packs. All experiments measu
 
 ## Recovery notes
 
-3E pushed at `7c6a553`, 4A at `4d8a8d5`. The first 4B job stopped on a normal close after a cap. The separate, single-use `4b-balance` job rechecked the 432 prior games, used only the 144 untouched slots and closed. Preserve both inventories and `stopped-4b.json`. Never retry a consumed job. The read-only [transfer measurement](../diagnostics/value_transfer.py) completed for 3E, 4A and 4B. Phase 4C will use the retained human prefix. Keep generated files ignored. Do not stage unrelated preparation or README/STATUS edits.
+3E pushed at `7c6a553`, 4A at `4d8a8d5`, 4B at `cf051c0`. The first 4B job stopped on a normal close after a cap. The separate, single-use `4b-balance` job rechecked the 432 prior games, used only the 144 untouched slots and closed. Preserve both inventories and `stopped-4b.json`. Never retry a consumed job. The read-only [transfer measurement](../diagnostics/value_transfer.py) completed for 3E, 4A and 4B. Phase 4C uses the retained human prefix. Keep generated files ignored. Do not stage unrelated preparation or README/STATUS edits.

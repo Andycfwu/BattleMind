@@ -17,11 +17,12 @@ from .schema import DecisionSnapshot, snapshot_from_dict
 from .adapter import resolve_action
 
 if TYPE_CHECKING:
+    from .move_belief import Table
     from .projection import Guidance
 
 EVENT_HASH = "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432"
 NAMES = ("neural-3b", "neural-count", "neural-history")
-GUIDED = ("neural-tactical","neural-value")
+GUIDED = ("neural-tactical","neural-value","neural-frequency","neural-belief")
 
 
 def checked(path, digest):
@@ -55,6 +56,7 @@ class Models:
     history: tuple
     counts: torch.Tensor | None
     guidance: "Guidance | None" = None
+    beliefs: "Table | None" = None
 
 
 def load_models(names):
@@ -107,7 +109,12 @@ def load_models(names):
         guidance = load()
         provenance.update(projection=VERSION, value_sha256=VALUE_SHA256,
                           switch_predictor_sha256=PREDICTOR_SHA256)
-    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance), provenance
+    beliefs = None
+    if set(names).intersection(GUIDED[2:]):
+        from .move_belief import CATALOG, FIT, VERSION, load
+        beliefs = load()
+        provenance.update(belief=VERSION, fit_sha256=FIT, support_sha256=CATALOG)
+    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance,beliefs), provenance
 
 
 @dataclass(frozen=True)

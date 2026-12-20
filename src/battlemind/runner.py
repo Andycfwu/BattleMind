@@ -33,7 +33,8 @@ from .schema import snapshot_from_dict
 
 
 # Keep optional Torch out of historical clients and their frozen policy registry.
-NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history", "neural-tactical", "neural-value")
+NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history", "neural-tactical",
+                "neural-value", "neural-frequency", "neural-belief")
 
 
 def make_policy(name, seed, counts=None, checkpoint=None):

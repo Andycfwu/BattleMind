@@ -7,7 +7,7 @@ from .schema import snapshot_from_dict
 from .tactics import candidates, rerank
 
 
-def review(rows: list[dict]) -> dict:
+def review(rows: list[dict], beliefs=None) -> dict:
     counts, examples = Counter(), {}
     for row in rows:
         obs = snapshot_from_dict(row["observation"])
@@ -43,6 +43,29 @@ def review(rows: list[dict]) -> dict:
                 examples["value"] = dict(decision=row["decision_id"], tactical=tactical,
                     value=after, chosen=chosen, switch_proxy=plan["switch_proxy"],
                     before=scores, adjustment=plan["adjustment"])
+            if beliefs is not None:
+                from .move_belief import risk
+                # These alternatives are computed after play. Only one branch ran online.
+                alternatives = {}
+                for mode in ("frequency","conditional"):
+                    r = risk(obs,options,beliefs,mode,plan["switch_proxy"])
+                    adjusted = {k:v+r.adjustment[k] for k,v in values.items()} if r else values
+                    alternatives[mode] = max(adjusted,key=adjusted.get)
+                    if info["route"] == ("neural-belief" if mode=="conditional" else "neural-frequency"):
+                        if (info["value_scores"] != values or info["scores"] != adjusted or
+                                info["belief"] != (asdict(r) if r else None) or chosen != alternatives[mode]):
+                            raise ValueError("Changed hidden risk trace")
+                counts["belief_comparable"] += int(r is not None)
+                counts["belief_modes_differ"] += int(len(set(alternatives.values())) > 1)
+                if "belief" in info:
+                    counts["belief_menus" if info["belief"] else "belief_abstained"] += 1
+                    counts["belief_changed"] += int(chosen != after)
+                    if info["belief"]:
+                        counts["belief_backoff"] += int(info["belief"]["fallback"] is not None)
+                        counts["belief_scores_changed"] += int(info["scores"] != values)
+                    if len(set(alternatives.values())) > 1 and "belief" not in examples:
+                        examples["belief"] = dict(decision=row["decision_id"], value=after,
+                            **alternatives,chosen=chosen,trace=info["belief"])
         for action in options:
             counts["damage_profiles"] += int(action.damage is not None)
             counts["reduced_reliability"] += int(action.reliability < 1)

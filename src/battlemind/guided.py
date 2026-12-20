@@ -7,6 +7,7 @@ import numpy as np
 from .schema import DecisionSnapshot
 from .tactics import Tactic, candidates, rerank
 from .projection import Projection, project
+from .move_belief import Risk, risk
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,12 @@ class GuidedDecision:
 @dataclass(frozen=True)
 class ValueDecision(GuidedDecision):
     projection: Projection | None
+
+
+@dataclass(frozen=True)
+class BeliefDecision(ValueDecision):
+    value_scores: dict[str,float]
+    belief: Risk | None
 
 
 def normalize(scores: dict[str,float]) -> dict[str,float]:
@@ -48,6 +55,14 @@ def decide(obs: DecisionSnapshot, base, name: str, models) -> GuidedDecision:
         projection = project(obs,options,models.guidance)
         if projection:
             final = {k:v+projection.adjustment[k] for k,v in scores.items()}
+        if name in ("neural-frequency","neural-belief"):
+            if models.beliefs is None:
+                raise ValueError("Missing frozen public move counts")
+            mode = "frequency" if name == "neural-frequency" else "conditional"
+            belief = risk(obs,options,models.beliefs,mode,projection.switch_proxy) if projection else None
+            adjusted = {k:v+belief.adjustment[k] for k,v in final.items()} if belief else final
+            return BeliefDecision(max(adjusted,key=adjusted.get),name,base.base,normalize(adjusted),
+                                  {t.action:t for t in options},scores,adjusted,projection,final,belief)
         return ValueDecision(max(final,key=final.get),name,base.base,normalize(final),
                              {t.action:t for t in options},scores,final,projection)
     weights = normalize(final)

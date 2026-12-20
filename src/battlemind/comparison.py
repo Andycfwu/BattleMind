@@ -72,6 +72,23 @@ def inputs(spec: dict) -> tuple[dict, set[str]]:
                        for p,h in oracle["engine_sha256"].items())):
             raise ValueError("Incompatible neutral profile verification")
         provenance["oracle_sha256"] = sha256(HOME/"oracle1.json")
+    if set(GUIDED[2:]).intersection(spec["agents"]):
+        from .move_belief import CATALOG
+        extra = HOME/"oracle-hidden.json"
+        proof = json.loads(extra.read_bytes())
+        catalog = json.loads((HOME/"move-support.json").read_bytes())
+        fit = json.loads((HOME/"moves-fit.json").read_bytes())["source"]
+        if (sha256(extra) != "77716047796a327850d16ca507111d03ee1a6789963f825056c353be6508e9a7"
+                or proof["catalog"] != CATALOG or proof["profile"] != sha256(ROOT/"src/battlemind/damage.py")
+                or proof["verifier"] != sha256(ROOT/"diagnostics/check_hidden_tactics.py")
+                or proof["oracle"] != sha256(ROOT/"diagnostics/tactical_oracle.cjs")
+                or catalog["source"] != sha256(ROOT/"diagnostics/move_support.cjs")
+                or catalog["validator"] != sha256(ROOT/".local/pokemon-showdown/dist/sim/team-validator.js")
+                or fit["extractor"] != sha256(ROOT/"diagnostics/prepare_move_beliefs.py")
+                or fit["archive_parser"] != sha256(ROOT/"src/battlemind/event_archive.py")
+                or fit["public_parser"] != sha256(ROOT/"src/battlemind/public_events.py")):
+            raise ValueError("Incompatible hidden attack evidence")
+        provenance["hidden_checks_sha256"] = sha256(extra)
     return dict(provenance=provenance, references=references), set(models.encoder.entity)
 
 
@@ -81,6 +98,10 @@ def sources(phase: str) -> dict:
         files.append(f"docs/COMPETITIVE-{phase.upper()}-PLAN.md")
     if phase == "4b":
         files.append("docs/COMPETITIVE-4B-CLEANUP.md")
+    if phase in ("4c","final"):
+        files += ["diagnostics/"+name for name in ("build_move_support.py","move_support.cjs",
+                  "prepare_move_beliefs.py","check_hidden_tactics.py","belief_evaluation.py",
+                  "value_transfer.py","competition_summary.py")]
     return {**source_manifest(), **{f:sha256(ROOT/f) for f in files}}
 
 
@@ -150,7 +171,11 @@ def verify_cell(path: Path, config: RunConfig, source: dict, vocab: set[str],
         raise ValueError("Terminal count mismatch")
     result = dict(audit=audit, score=summarize(games), summary=summary)
     from .decision_audit import review
-    result["review"] = review([r for r in rows if r["player"]=="a"])
+    beliefs = None
+    if config.agent_a in GUIDED[2:]:
+        from .move_belief import load
+        beliefs = load()
+    result["review"] = review([r for r in rows if r["player"]=="a"],beliefs)
     return games, result
 
 
