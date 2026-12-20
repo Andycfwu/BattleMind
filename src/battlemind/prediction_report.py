@@ -108,7 +108,7 @@ def evaluate_predictor(dataset: Path, predictor: Path, output: Path, partition: 
     return result
 
 
-def audit_predictions(run: Path) -> dict:
+def audit_predictions(run: Path, *, quarantine_clauses: bool = False) -> dict:
     audit = audit_labels(run)
     metadata = json.loads((run / "run.json").read_text())
     from .runner import NEURAL_NAMES
@@ -122,7 +122,8 @@ def audit_predictions(run: Path) -> dict:
         rows = read_jsonl(run/"decisions.jsonl")
         audit["neural_decisions"] = replay(rows, names, models)
         audit["competition"] = audit_schedule(run, metadata["config"], read_jsonl(run/"battles.jsonl"),
-                                             read_jsonl(run/"events.jsonl"), rows)
+                                             read_jsonl(run/"events.jsonl"), rows,
+                                             quarantine_clauses=quarantine_clauses)
     if not metadata.get("predictor"):
         return {**audit, "prediction_decisions": 0}
     path = run / "predictor.json"

@@ -202,9 +202,11 @@ class LocalPlayer(Player):
 
     def choose_move(self, battle: Battle) -> SingleBattleOrder:
         observation, mapping = snapshot(battle, self.trackers[battle.battle_tag])
+        tick = time.perf_counter_ns()
         action_evaluation = self.policy.act(observation) if hasattr(self.policy, "act") else None
         evaluation = self.policy.evaluate(observation) if hasattr(self.policy, "evaluate") else None
         chosen = action_evaluation.chosen_action if action_evaluation else evaluation.chosen_action if evaluation else self.policy.choose(observation)
+        elapsed = time.perf_counter_ns() - tick
         command = resolve_action(chosen, observation, mapping)
         data = asdict(observation)
         scores = evaluation.scores if evaluation else self.policy.scores(observation) if hasattr(self.policy, "scores") else ()
@@ -214,7 +216,7 @@ class LocalPlayer(Player):
             "player": self.side, "observation": data, "legal_mapping": mapping,
             "chosen_action": chosen, "command": command, "action_scores": [asdict(s) for s in scores],
             **({"prediction_evaluation": asdict(evaluation)} if evaluation else {}),
-            **({"policy_evaluation": asdict(action_evaluation)} if action_evaluation else {}),
+            **({"policy_evaluation": asdict(action_evaluation), "policy_ns": elapsed} if action_evaluation else {}),
             "action_semantics": "local intention; commitment and execution require separate evidence"})
         self.state.decisions += 1
         return SingleBattleOrder(command)
@@ -250,7 +252,7 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
                      counts: CountTable | PredictorBundle | None = None,
                      checkpoints: dict[str, FrozenCheckpoint] | None = None,
                      memory_controller: EncounterController | None = None,
-                     spectator=None) -> dict:
+                     spectator=None, *, on_request=None) -> dict:
     state = MatchState(index, config.turn_cap, decisions, events, spectator=spectator)
     start = time.monotonic()
     assignments, challenger = scheduled_match(index + config.schedule_offset, len(config.teams))
@@ -276,6 +278,8 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
             handlers.append(handler)
             players.append(player)
         first, second = players if challenger == "a" else players[::-1]
+        if on_request is not None:
+            on_request(index)
         battle_task = asyncio.create_task(first.battle_against(second, n_battles=1))
         end = min(start + config.timeout, deadline)
         while not battle_task.done() and not state.reason:
@@ -346,7 +350,8 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
 
 
 async def run(config: RunConfig, output: Path, start_server: bool = False,
-              memory_controller: EncounterController | None = None, spectator=None) -> dict:
+              memory_controller: EncounterController | None = None, spectator=None, *,
+              on_request=None) -> dict:
     config.validate()
     if memory_controller and config.agent_a != "learned-score":
         raise ValueError("Observer memory requires frozen learned-score player a")
@@ -442,7 +447,9 @@ async def run(config: RunConfig, output: Path, start_server: bool = False,
                     abort_reason = "Run deadline reached"
                     break
                 log_root = output / "privileged/engine" if start_server else ROOT / config.showdown / "logs"
-                row = await play_match(config, index, decisions, events, deadline, output, log_root, labels_log, counts, checkpoints, memory_controller, spectator)
+                row = await play_match(config, index, decisions, events, deadline, output, log_root,
+                                       labels_log, counts, checkpoints, memory_controller, spectator,
+                                       **({"on_request": on_request} if on_request is not None else {}))
                 battles.write(row)
                 recorded += 1
                 if spectator is not None:

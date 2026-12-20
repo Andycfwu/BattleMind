@@ -164,15 +164,16 @@ def replay(rows, names, models):
     return count
 
 
-def audit_schedule(run, config, battles, events, rows):
+def audit_schedule(run, config, battles, events, rows, *, quarantine_clauses=False):
     """A planned challenger is not evidence of the observed engine side."""
     from collections import Counter
     from .runner import scheduled_match
-    from .terminal_evidence import validate_terminal
+    from .terminal_evidence import CLAUSE, validate_terminal
 
     if [b["match"] for b in battles] != list(range(config["battles"])):
         raise ValueError("Missing or repeated schedule slot")
     tags, roles = set(), Counter()
+    excluded = []
     for battle in battles:
         i = battle["match"]
         attempts = [r for r in rows if r["match"] == i]
@@ -196,6 +197,18 @@ def audit_schedule(run, config, battles, events, rows):
             raise ValueError("Missing terminal evidence")
         # audit_labels already validated the path, hash and exact label sequence.
         end = json.loads((run/evidence["path"]).read_bytes())
-        validate_terminal(battle, end, [e for e in events if e.get("match") == i])
+        try:
+            validate_terminal(battle, end, [e for e in events if e.get("match") == i])
+        except ValueError as error:
+            # Never promote an unsupported terminal to a verified draw. This option
+            # is exclusive to new descriptive comparisons, never training or legacy audits.
+            if (not quarantine_clauses or str(error) != "terminal_identity_mismatch"
+                    or battle["winner"] != "draw" or battle["battle_tags"] != [end["roomid"]]
+                    or end["turns"] != battle["turns"] + 1 or end["log"].count(CLAUSE) != 1
+                    or end["log"].count("|tie") != 1):
+                raise
+            excluded.append(i)
+            continue
         roles[a] += 1
-    return dict(verified_terminals=sum(roles.values()), observed_a_roles=dict(roles))
+    return dict(verified_terminals=sum(roles.values()), observed_a_roles=dict(roles),
+                **({"excluded_clause_turn_mismatch": excluded} if quarantine_clauses else {}))

@@ -1,0 +1,30 @@
+{
+  "version": "competitive-research-1",
+  "directory": "runs/competitive-3e-4c-1",
+  "limits": {"games": 3600, "seconds": 21600, "gpu_training_seconds": 7200,
+    "persistent_bytes": 10737418240, "external_data_bytes": 2147483648, "concurrency": 1},
+  "reserves": {"shutdown_seconds": 30, "report_seconds": 90, "storage_bytes": 268435456},
+  "phases": {
+    "3e": {"seconds": 2400, "limit": 288, "games": 288, "seed": 3026,
+           "agents": ["neural-3b", "neural-count", "neural-history"], "cycles": 1, "primary": ["neural-history","neural-3b"]},
+    "4a": {"seconds": 3600, "limit": 600, "games": 384, "seed": 4100,
+           "agents": ["neural-3b","neural-tactical"], "cycles": 2, "primary": ["neural-tactical","neural-3b"]},
+    "4b": {"seconds": 3600, "limit": 900, "games": 576, "seed": 4200,
+           "agents": ["neural-3b","neural-tactical","neural-value"], "cycles": 2, "primary": ["neural-value","neural-tactical"]},
+    "4c": {"seconds": 3600, "limit": 600, "games": 576, "seed": 4300,
+           "agents": ["neural-value","neural-frequency","neural-belief"], "cycles": 2, "primary": ["neural-belief","neural-frequency"]},
+    "final": {"seconds": 6000, "limit": 960, "games": 960, "seed": 4900,
+              "agents": ["neural-3b","neural-belief"], "cycles": 5, "primary": ["neural-belief","neural-3b"]},
+    "checks": {"seconds": 2400, "limit": 252, "games": 0}
+  },
+  "references": {
+    "models/v4-supervised.json": "44a403e1771cf15f31987a08d31c7856900f04d3fc2eca2c957a23704f04a252",
+    "runs/v5-acceptance/selected.json": "35c2071bf94364bd8812a196091ab06c0d7c1fa994a6e0a4003c23d2ac8bcd6e",
+    "runs/action-phase3b-1/hashes.json": "eb46e75ca3f57ed03dc04d8e989883d29a7351fe68e6804f851493add7f19b4c",
+    "runs/action-phase3c2-1/hashes.json": "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432",
+    "runs/value-phase2-1/full.json": "eccbd2a9e3bb98a4e6ec2fc6d98e340044ede9c49f12934f4385ff4a7b67f1ea"
+  },
+  "teams": {"original":"configs/milestone2.json", "qualification":"configs/competitive.json"},
+  "opponents": ["gen1-heuristic","learned-score"],
+  "bootstrap": {"draws":10000,"seed":20261220}
+}
