@@ -1,0 +1,41 @@
+Gengar
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Hypnosis
+- Thunderbolt
+- Night Shade
+- Explosion
+
+Chansey
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Thunder Wave
+- Ice Beam
+- Thunderbolt
+- Soft-Boiled
+
+Exeggutor
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Sleep Powder
+- Psychic
+- Double-Edge
+- Explosion
+
+Snorlax
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Earthquake
+- Reflect
+- Rest
+
+Slowbro
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Amnesia
+- Surf
+- Thunder Wave
+- Rest
+
+Tauros
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Hyper Beam
+- Blizzard
+- Earthquake

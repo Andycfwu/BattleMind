@@ -1,0 +1,41 @@
+Starmie
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Thunder Wave
+- Surf
+- Thunderbolt
+- Recover
+
+Alakazam
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Psychic
+- Thunder Wave
+- Seismic Toss
+- Recover
+
+Snorlax
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Blizzard
+- Earthquake
+- Self-Destruct
+
+Zapdos
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Thunderbolt
+- Drill Peck
+- Thunder Wave
+- Agility
+
+Rhydon
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Earthquake
+- Rock Slide
+- Body Slam
+- Blizzard
+
+Tauros
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Hyper Beam
+- Blizzard
+- Earthquake

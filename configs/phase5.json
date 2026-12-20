@@ -1,0 +1,37 @@
+{
+  "version": "gen1-planning-1",
+  "directory": "runs/planning-5-1",
+  "limits": {"games": 3600, "seconds": 21600, "concurrency": 1, "bytes": 17179869184, "shutdown": 30, "report": 90},
+  "phases": {
+    "fit": {"games":192,"seconds":1200,"cycles":1,"seed":5100,
+            "packs":["fit1","fit2","fit3","fit4"],"agents":["neural-tactical"],
+            "opponents":["gen1-heuristic","learned-score"]},
+    "anchors": {"games":144,"seconds":900,"cycles":1,"seed":5150,
+            "packs":["dev1"],"agents":["neural-3b","neural-tactical","neural-belief"],
+            "opponents":["random","max-base-power"],"primary":["neural-tactical","neural-3b"]},
+    "learn": {"games":0,"seconds":2100},
+    "checks": {"games":0,"seconds":2100},
+    "selection": {"games":576,"seconds":4800,"cycles":1,"seed":5300,
+            "packs":["dev1","dev2","dev3"],"opponents":["gen1-heuristic","learned-score"],
+            "agents":["neural-tactical","plan-flat","plan-expect","plan-tree"],"primary":["plan-expect","neural-tactical"]},
+    "transfer": {"games":384,"seconds":1500,"cycles":1,"seed":5500,
+            "packs":["original"],"opponents":["gen1-heuristic","learned-score","tempo","pivot"],
+            "agents":["neural-3b","neural-tactical","neural-belief","selected"],"primary":["selected","neural-tactical"]},
+    "final": {"games":2304,"seconds":9000,"cycles":2,"seed":5600,
+            "packs":["test1","test2","test3"],"opponents":["gen1-heuristic","learned-score","tempo","pivot"],
+            "agents":["neural-3b","neural-tactical","neural-belief","selected"],"primary":["selected","neural-tactical"]}
+  },
+  "learning":{"old_development":["3e","4a","4b","4c"],"seed":5200,"seeds":[51,52,53],"epochs":12,
+              "batch":512,"learning_rate":0.002,"weight_decay":0.001,"validation_modulus":7},
+  "bootstrap":{"draws":10000,"seed":5012027},
+  "prior":{
+    "3e":"2196a3d48e4f76d17d12cf58553b7569407bfa86289503750d8d5636c91ab1c9",
+    "4a":"ca03018516b8a6ee8db86d91e9452b752684e188c69f2a53eaf327a11df8df11",
+    "4b":"c74de6b724a37833a20e5f39ed54cedefbca0209de0a45b472394fd3bfa083c4",
+    "4b-balance":"6b7520e99fcb42276c3698664b6469f58e2c6e14b1b98f72327d4e410706f332",
+    "4c":"152a4e0482a5b3ba0557267f32ccdf6441ef6e388328168c1b22efa49a0ab7d0",
+    "final":"67616136e0c5424af140e6234b1da989c1840601a93803ecc39cb3cb7cc3948a",
+    "ledger.json":"95fdc3c9bcb9b014377e399efd74b6149cf2b8021720224ee4c179f6093471fa",
+    "campaign-audit.json":"31a90356a2bb2d57b3fba847e2ba05d8946f55a1bd11e498217093e29988846c"
+  }
+}

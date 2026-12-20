@@ -1,8 +1,12 @@
 # BattleMind ML and systems roadmap
 
-Plan each ten work sessions as six for ML and four for systems. Keep Gen 1 OU,
-the four fixed teams and CPU execution until evidence justifies expanding them.
-Previous V6 and eligibility smoke attempts remain incomplete.
+Plan each ten work sessions as six for ML and four for systems. The original
+four-team Gen 1 OU pool has expanded to 48 local teams, including 12 reserved
+for the [Phase 5 generalization test](PHASE-5-STATUS.md). Training and
+inference ran on CPU. Previous V6 and eligibility smoke attempts remain incomplete.
+
+Phases 1–4 below are the initial plan. The [Phase 3E–4C record](PHASE-3E-TO-4C-STATUS.md)
+documents the actual experiments and their scope.
 
 | Stage | ML sessions | Systems sessions | Evidence to move forward |
 |---|---|---|---|
@@ -10,6 +14,7 @@ Previous V6 and eligibility smoke attempts remain incomplete.
 | 2. Generalization | 6. Compare material only, active matchup and public history. Reserve an opponent family for a separate test | 4. Build a local batch inference service, measure throughput and p50/p95 latency under controlled load | Error breakdowns, ablation table and a reproducible load test |
 | 3. Decision quality | 6. Compare a frozen policy against a critic-assisted variant with action-specific evidence | 4. Profile simulation, expose metrics, test queue backpressure and failure handling | Fresh balanced battles and a comparison against initialization |
 | 4. Opponent-aware learning | 6. Compare actor-critic with and without a frozen switch estimate under equal budgets | 4. Stream spectator metrics, evaluate Redis Streams for independent workers if a queue bottleneck is measured | Multiple seeds, block uncertainty, exclusions and a live explanation |
+| [5. Neural search and transfer](PHASE-5-STATUS.md) | 6. Train value and reply ensembles, compare flat and learned forecasts, allocate a second step and test transfer | 4. Isolate simulated worlds, validate teams and transitions, replay choices and publish portable results | Completed 5A–5F. Better held-out forecasts. Search gain over tactics uncertain. [Decision walkthrough](PHASE-5-WALKTHROUGH.md) |
 
 Redis requires a concrete use for durable dispatch and duplicate protection.
 Keep simulation local. A later AWS exercise could package a public-safe inference

@@ -30,14 +30,18 @@ from .reporting import JsonlWriter, report
 from .memory_runtime import EncounterController
 from .opponent_memory import MemoryContext
 from .schema import snapshot_from_dict
+from .planning import REFERENCES, SEARCH
 
 
 # Keep optional Torch out of historical clients and their frozen policy registry.
 NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history", "neural-tactical",
-                "neural-value", "neural-frequency", "neural-belief")
+                "neural-value", "neural-frequency", "neural-belief") + SEARCH
 
 
 def make_policy(name, seed, counts=None, checkpoint=None):
+    if name in REFERENCES:
+        from .planning.references import Reference
+        return Reference(name)
     if name in NEURAL_NAMES:
         from .competitive import Agent
         return Agent(name, checkpoint)
@@ -77,7 +81,7 @@ class RunConfig:
         if not 1024 <= self.port <= 65535 or not self.teams:
             raise ValueError("Use a port in 1024..65535 and at least one team")
         for agent, checkpoint in ((self.agent_a, self.checkpoint_a), (self.agent_b, self.checkpoint_b)):
-            if agent not in POLICY_NAMES + NEURAL_NAMES:
+            if agent not in POLICY_NAMES + NEURAL_NAMES + REFERENCES:
                 raise ValueError(f"Unknown policy: {agent}")
             if agent in {"switch-constant", "switch-context", "switch-logistic", "learned-score"} and not self.predictor:
                 raise ValueError("Switch-aware policies require --predictor")
@@ -472,6 +476,9 @@ async def run(config: RunConfig, output: Path, start_server: bool = False,
     abort_reason = None
     try:
         async with AsyncExitStack() as stack:
+            if set(names.values()).intersection(SEARCH):
+                from .planning.bridge import local_worker
+                stack.enter_context(local_worker())
             if start_server:
                 server = await stack.enter_async_context(LocalServer(ROOT / config.showdown, config.port, output / "server.log"))
                 server_pid = server.process.pid

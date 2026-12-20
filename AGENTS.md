@@ -1,5 +1,13 @@
 # BattleMind project rules
 
+- Phase 5 neural planning and generalization finished under `configs/phase5.json`.
+  All 3,600 slots in `runs/planning-5-1/` are consumed. Preserve the freezes and
+  evaluation splits. Read `docs/PHASE-5-STATUS.md` and `docs/PHASE-5-REPRODUCIBILITY.md`
+  before extending it. Reproduce the comparison without new games or models with
+  `python -B -m diagnostics.phase5_report --blocks docs/phase5/blocks.csv`.
+  Search uses a detached simulator on observer-sampled hypotheses only. The tree's
+  advantage over the tactical player was inconclusive. No new run is authorized.
+
 - A separately authorized richer-policy research extension follows V1–V7. Read
   `docs/REINFORCE.md`, `docs/REINFORCE-EXPERIMENT.md` and
   `docs/REINFORCE-RESULTS.md` before extending it. `reinforce` is a NumPy bilinear

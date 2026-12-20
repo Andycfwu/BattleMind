@@ -1,5 +1,36 @@
 # BattleMind
 
+BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
+on player-visible decisions, samples possible hidden teams and asks a
+separate copy of the official Showdown engine to play out short alternatives.
+
+## Phase 5 | Is looking ahead worth it?
+
+In a **2,304-game evaluation** on 12 held-out team combinations, 2,302
+games finished and two reached the turn cap. Neural-guided search scored
+**62.43%** and its tactical control scored **59.11%**, with half credit
+for draws. The paired difference of **+3.32 percentage points** had a
+95% interval of **−1.34 to +8.14**. Tactics remains the practical choice.
+Search took 26.08 ms at p95 versus 2.41 ms, and its battle advantage remains uncertain.
+
+The new neural ensembles reduced held-out log loss by 6.6% for game score and
+9.4% for opponent replies relative to linear controls. Predicting switches
+against unfamiliar opponents remains a weakness.
+
+[Results and chart](docs/PHASE-5-STATUS.md) ·
+[See why Jynx chose Lovely Kiss](docs/PHASE-5-WALKTHROUGH.md) ·
+[Forecasts and calibration](docs/PHASE-5-MODELS.md) ·
+[Reproducibility and audit](docs/PHASE-5-REPRODUCIBILITY.md)
+
+With NumPy and the editable package, reproduce the scores and interval from
+900 four-game blocks without models, a server or new games.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B -m diagnostics.phase5_report --blocks docs/phase5/blocks.csv
+~~~
+
+## Earlier Phase 4 evaluation
+
 **Does a neural player win more when it can estimate the consequences of a move?**
 In a [960-game local Gen 1 OU evaluation](docs/COMPETITIVE-FINAL-RESULTS.md),
 BattleMind's integrated player scored **56.35%** against two reference policies,

@@ -15,10 +15,12 @@ from .event_pilot import CONTROL
 from .event_scale import DATA, active, rerank
 from .schema import DecisionSnapshot, snapshot_from_dict
 from .adapter import resolve_action
+from .planning import SEARCH
 
 if TYPE_CHECKING:
     from .move_belief import Table
     from .projection import Guidance
+    from .planning.models import Forecasts
 
 EVENT_HASH = "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432"
 NAMES = ("neural-3b", "neural-count", "neural-history")
@@ -57,6 +59,7 @@ class Models:
     counts: torch.Tensor | None
     guidance: "Guidance | None" = None
     beliefs: "Table | None" = None
+    forecasts: "Forecasts | None" = None
 
 
 def load_models(names):
@@ -100,7 +103,8 @@ def load_models(names):
                 raise ValueError("Count vocabulary mismatch")
             counts = priors(Batch(games, words), words)[1]
             provenance.update(count_source=DATA, pseudo_count=20)
-    if set(names).intersection(GUIDED):
+    planning = bool(set(names).intersection(SEARCH))
+    if planning or set(names).intersection(GUIDED):
         from .tactics import VERSION
         provenance.update(tactics=VERSION, neutral_level=100, interpretation="legal preference weights")
     guidance = None
@@ -110,11 +114,15 @@ def load_models(names):
         provenance.update(projection=VERSION, value_sha256=VALUE_SHA256,
                           switch_predictor_sha256=PREDICTOR_SHA256)
     beliefs = None
-    if set(names).intersection(GUIDED[2:]):
+    if planning or set(names).intersection(GUIDED[2:]):
         from .move_belief import CATALOG, FIT, VERSION, load
         beliefs = load()
         provenance.update(belief=VERSION, fit_sha256=FIT, support_sha256=CATALOG)
-    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance,beliefs), provenance
+    forecasts = None
+    if planning:
+        from .planning.search import load as load_planner
+        forecasts, provenance["planning"] = load_planner()
+    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance,beliefs,forecasts), provenance
 
 
 @dataclass(frozen=True)
@@ -127,7 +135,7 @@ class Decision:
 
 class Agent:
     def __init__(self, name, models):
-        if name not in NAMES + GUIDED or not isinstance(models, Models):
+        if name not in NAMES + GUIDED + SEARCH or not isinstance(models, Models):
             raise ValueError("Frozen neural weights required")
         self.name, self.models = name, models
         self.version = name+"-v1"
@@ -165,6 +173,10 @@ class Agent:
         ids = [c.id for c in menu]
         original = Decision(ids[int(p.argmax())],route,dict(zip(ids,map(float,base),strict=True)),
                             dict(zip(ids,map(float,p),strict=True)))
+        if self.name in SEARCH:
+            from .guided import decide as tactical
+            from .planning.search import decide
+            return decide(obs,tactical(obs,original,"neural-tactical",m),self.name,m)
         if self.name in GUIDED:
             from .guided import decide
             return decide(obs,original,self.name,m)
@@ -172,11 +184,19 @@ class Agent:
 
 
 def replay(rows, names, models):
+    if set(names.values()).intersection(SEARCH):
+        from .planning.bridge import local_worker
+        with local_worker():
+            return _replay(rows, names, models)
+    return _replay(rows, names, models)
+
+
+def _replay(rows, names, models):
     agents = {}
     count = 0
     for row in rows:
         side = row["player"]
-        if names[side] not in NAMES + GUIDED:
+        if names[side] not in NAMES + GUIDED + SEARCH:
             continue
         key = row["match"],side
         if key not in agents:

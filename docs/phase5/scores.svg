@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="514" viewBox="0 0 1120 514" role="img" aria-labelledby="title description">
+<title id="title">BattleMind on held-out Gen 1 OU rosters</title>
+<desc id="description">Tree minus tactics +3.32 percentage points. 95% block interval -1.34 to +8.14. Positive favors the first player.</desc>
+<rect width="1120" height="514" fill="#f8fafc" rx="16"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="34" y="39" font-size="15" font-weight="700" fill="#216465" text-anchor="start">BATTLEMIND    /    GEN 1 OU    /    12 HELD-OUT TEAMS</text>
+<text x="34" y="80" font-size="29" font-weight="700" fill="#253754" text-anchor="start">How did the players compare on held-out teams?</text>
+<text x="34" y="110" font-size="18" font-weight="400" fill="#253754" text-anchor="start">Percentage points, first player minus second. Dots are estimates. Lines show paired 95% intervals.</text>
+<rect x="20" y="159" width="1080" height="44" rx="8" fill="#dff4ef"/>
+<text x="34" y="147" font-size="14" font-weight="700" fill="#253754" text-anchor="start">COMPARISON</text>
+<text x="1075" y="147" font-size="14" font-weight="700" fill="#253754" text-anchor="end">GAP      [95% INTERVAL]</text>
+<path d="M358.86 156v284" stroke="#dae3ea"/>
+<text x="358.86" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">-30</text>
+<path d="M428.57 156v284" stroke="#dae3ea"/>
+<text x="428.57" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">-20</text>
+<path d="M498.29 156v284" stroke="#dae3ea"/>
+<text x="498.29" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">-10</text>
+<path d="M568.00 156v284" stroke="#8294a7"/>
+<text x="568.0" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">0</text>
+<path d="M637.71 156v284" stroke="#dae3ea"/>
+<text x="637.71" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">+10</text>
+<path d="M707.43 156v284" stroke="#dae3ea"/>
+<text x="707.43" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">+20</text>
+<path d="M777.14 156v284" stroke="#dae3ea"/>
+<text x="777.14" y="147" font-size="15" font-weight="500" fill="#253754" text-anchor="middle">+30</text>
+<text x="34" y="187" font-size="18" font-weight="700" fill="#253754" text-anchor="start">Tree vs tactics</text>
+<path d="M558.63 181H624.75" stroke="#006e60" stroke-width="4" stroke-linecap="round"/>
+<circle cx="591.11" cy="181" r="7" fill="#006e60" stroke="#fff" stroke-width="1.5"/>
+<text x="1075" y="187" font-size="18" font-weight="700" fill="#006e60" text-anchor="end">+3.32   [-1.34, +8.14]</text>
+<text x="57" y="233" font-size="18" font-weight="500" fill="#253754" text-anchor="start">vs familiar bots</text>
+<path d="M519.59 227H622.46" stroke="#426382" stroke-width="4" stroke-linecap="round"/>
+<circle cx="570.42" cy="227" r="7" fill="#426382" stroke="#fff" stroke-width="1.5"/>
+<text x="1075" y="233" font-size="18" font-weight="500" fill="#426382" text-anchor="end">+0.35   [-6.94, +7.81]</text>
+<text x="57" y="279" font-size="18" font-weight="500" fill="#253754" text-anchor="start">vs reserved bots</text>
+<path d="M570.34 273H653.06" stroke="#426382" stroke-width="4" stroke-linecap="round"/>
+<circle cx="611.80" cy="273" r="7" fill="#426382" stroke="#fff" stroke-width="1.5"/>
+<text x="1075" y="279" font-size="18" font-weight="500" fill="#426382" text-anchor="end">+6.28   [+0.34, +12.20]</text>
+<text x="34" y="337" font-size="18" font-weight="500" fill="#253754" text-anchor="start">Integrated vs tactics</text>
+<path d="M501.43 331H572.78" stroke="#454c9d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="537.05" cy="331" r="7" fill="#454c9d" stroke="#fff" stroke-width="1.5"/>
+<text x="1075" y="337" font-size="18" font-weight="500" fill="#454c9d" text-anchor="end">-4.44   [-9.55, +0.69]</text>
+<text x="34" y="383" font-size="18" font-weight="500" fill="#253754" text-anchor="start">Tactics vs imitation</text>
+<path d="M722.32 377H791.30" stroke="#454c9d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="756.81" cy="377" r="7" fill="#454c9d" stroke="#fff" stroke-width="1.5"/>
+<text x="1075" y="383" font-size="18" font-weight="500" fill="#454c9d" text-anchor="end">+27.08   [+22.14, +32.03]</text>
+<text x="34" y="429" font-size="18" font-weight="500" fill="#253754" text-anchor="start">Integrated vs imitation</text>
+<path d="M691.86 423H759.35" stroke="#454c9d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="725.86" cy="423" r="7" fill="#454c9d" stroke="#fff" stroke-width="1.5"/>
+<text x="1075" y="429" font-size="18" font-weight="500" fill="#454c9d" text-anchor="end">+22.64   [+17.77, +27.45]</text>
+<path d="M34 307h1040M34 451h1040" stroke="#ccd7e2"/>
+<text x="34" y="478" font-size="16" font-weight="400" fill="#253754" text-anchor="start">2,304 local games requested. A win earns 1 point and a draw earns 0.5. The first row is the primary test.</text>
+<text x="34" y="499" font-size="15" font-weight="400" fill="#253754" text-anchor="start">Subgroups and other comparisons are descriptive. Unmatched simulator randomness.</text>
+</g></svg>
