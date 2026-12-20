@@ -6,3 +6,7 @@ docs/PHASE-7-PLAN.md text eol=lf
 configs/phase7.json text eol=lf
 src/battlemind/planning/switching.py text eol=lf
 diagnostics/phase7_*.py text eol=lf
+# Offline search probe and portable Phase 7C block sums.
+docs/phase7c/* text eol=lf
+docs/PHASE-7C-PLAN.md text eol=lf
+diagnostics/weighted_*.py text eol=lf

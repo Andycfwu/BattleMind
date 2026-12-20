@@ -4,7 +4,20 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
-## Phase 7 | When does the opponent switch?
+## Phase 7C | Should search always simulate a switch?
+
+**Keep the original sampler.** At the same 3,622 simulated transitions per
+method, reserving a slot for switching covered all 394 rare-switch requests.
+It also left fewer samples for likely moves. Across 526 one-turn decisions,
+game-weighted utility error (MSE) rose **68.7%** against a separate 48-sample
+reference. This offline comparison measured search accuracy. No new battles
+were played.
+
+[Walk through a changed decision](docs/PHASE-7C-STATUS.md) ·
+[Method and budget](docs/PHASE-7C-PLAN.md) ·
+[Replay the paired estimates](diagnostics/weighted_results.py)
+
+## Phase 7A–B | When does the opponent switch?
 
 BattleMind now estimates the chance of switching separately from which reply
 the opponent might choose. On 9,361 verified decisions from **360 fresh local

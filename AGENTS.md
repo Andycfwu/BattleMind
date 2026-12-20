@@ -5,7 +5,11 @@
   `docs/PHASE-7-STATUS.md` and `docs/PHASE-7-PLAN.md` before extending it.
   Keep both conditional distributions, state control, observer-only feature
   boundary and historical exclusions intact. 18/2,880 replay choices changed.
-  7C is on hold. No additional games or training without a new request.
+  The live comparison remains on hold. Phase 7C is offline only. See
+  `docs/PHASE-7C-PLAN.md` and `docs/PHASE-7C-STATUS.md`. Recompute paired
+  estimates with `python -B -m diagnostics.weighted_results`. Preserve the
+  7A/B source manifest and `runs/weighted-7c-1`. No additional games or
+  training without a new request.
   `python -B -m diagnostics.phase7_results` reads only the aggregate release.
   `diagnostics.switch_review` requires retained local evidence and its sources.
 
