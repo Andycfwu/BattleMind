@@ -5,7 +5,8 @@
 [Phase 2 feature tests, FastAPI setup and benchmarks](docs/VALUE-PHASE2.md) ·
 [Phase 3A supervised action baselines and leakage checks](docs/ACTION-BASELINES.md) ·
 [Phase 3B neural action model and ablations](docs/ACTION-NEURAL.md) ·
-[Phase 3C human replay pilot and transfer limits](docs/HUMAN-PILOT.md)
+[Phase 3C human replay pilot and transfer limits](docs/HUMAN-PILOT.md) ·
+[Phase 3C.2 neural event predictor and coverage](docs/HUMAN-SCALE.md)
 
 The offline PyTorch evaluator estimates win probability from visible battle positions.
 On 288 retained test battles it reduced log loss by 15.5% versus the same-budget
