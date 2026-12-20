@@ -1,0 +1,11 @@
+# Phase 3C offline pilot | before fitting
+
+Local noncommercial research only. Credit Jake Grigsby et al., [Metamon](https://arxiv.org/abs/2504.04395), [parsed replays v6](https://huggingface.co/datasets/jakegrigsby/metamon-parsed-replays/tree/7d82b873647dee35a62e7b63cd253e5d273cbe87), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Transform paired views into de-identified event counts. No redistribution of data or weights. No raw logs, player analysis, cloud or simulator.
+
+Schema inspection found October and November 2023 tournament records in the first 8 MiB. Use only complete paired Gen 1 OU replays in that fixed byte sample. Cap at 500 distinct games. Group both views by replay ID, remove duplicate mirrored trajectories before splitting. Fit through Nov 10, validate Nov 11–20, check Nov 21 onward by filename date. Require at least 20 games per partition. This convenience sample and its check are exploratory.
+
+Predict a corroborated ordinary public event given only the two active species. Require mirrored alignment after removing replacement rows. Decode targets separately from inputs. Require a matching next opposing reveal or PP decrement and previous move for moves, changed active matching destination for switches. Exclude missing actions, forced replacements, terminal boundaries, uncertain transitions and unsupported moves. Never use these as private labels or menus.
+
+Compare add-0.1 acting-species frequencies with a regularized logit adjustment per defending species and matchup (20 full-batch Adam steps, lr .1, L2 sum penalty .0001, validation loss selection). Train vocabulary plus unknown. Compare mean per-game log loss, top choice, unknowns and switch subset. Paired whole-game bootstrap 1,000 draws seed 42. No tuning on check.
+
+Compare frozen 3B alone with both priors on ordinary local development_check requests. Fixed sensitivity weight .25 on log event probability floored at .0001. Zero on unsupported menus. Report changes and coverage, never select by imitation of local bots. Require at least 80% complete menus, nonzero changes, leakage checks and lower held-out loss than frequency before even considering live evaluation. No live changes or claims about win rates.

@@ -1,5 +1,19 @@
 # BattleMind
 
+[60/40 ML and systems roadmap](docs/ML-SYSTEMS-ROADMAP.md) ·
+[Neural position evaluator and CPU results](docs/VALUE-NETWORK.md) ·
+[Phase 2 feature tests, FastAPI setup and benchmarks](docs/VALUE-PHASE2.md) ·
+[Phase 3A supervised action baselines and leakage checks](docs/ACTION-BASELINES.md) ·
+[Phase 3B neural action model and ablations](docs/ACTION-NEURAL.md) ·
+[Phase 3C human replay pilot and transfer limits](docs/HUMAN-PILOT.md)
+
+The offline PyTorch evaluator estimates win probability from visible battle positions.
+On 288 retained test battles it reduced log loss by 15.5% versus the same-budget
+linear baseline. In Phase 2 a better-fitted logistic baseline tied the neural
+ensemble on the reserved strategy. Team HP and remaining Pokémon carried most
+of the predictive signal. A local FastAPI endpoint serves the frozen ensemble
+independently of live action selection.
+
 A local Pokémon Showdown player and experiment harness, now with a **V7 local animated viewer and retained-evidence catalog**. Runs on CPU, with no account, API key or paid service. The official engine owns the rules. BattleMind owns the observation boundary, policies, conservative recording, experiments and local demonstration shell.
 
 A separately authorized research extension adds **`reinforce`**, a compact

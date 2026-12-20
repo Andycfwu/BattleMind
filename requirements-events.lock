@@ -1,0 +1,2 @@
+# Optional offline Phase 3C decoder alongside requirements-value.lock
+lz4==4.4.5
