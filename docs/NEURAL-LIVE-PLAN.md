@@ -1,0 +1,7 @@
+# Phase 3D.1 | functional verification only
+
+Freeze before collection. Single-use runs/phase3d1-live-1, 12 games total on pinned local Gen 1 OU, 127.0.0.1:8000, concurrency one. Use Phase 3D at 319d074, seed 3026, qualification teams 1 and 3 (Lapras, unfamiliar moves). One four-game block per arm in order neural-3b, neural-count, neural-history against gen1-heuristic. Swap teams and challenger within each block. No assumption of paired simulator randomness.
+
+No training, replacement, retries, manual intervention or tuning. Max 300 turns, 60 seconds per match and 120 seconds per managed runner including startup. Reserve 240 seconds for setup, overhead, audits and cleanup within a 600-second plan. Never launch a block without its allocation and cleanup headroom. Only audited normal results count. Retain failures and caps. Stop subsequent blocks on a failed block, unexpected warning, integrity error or failed cleanup.
+
+Check matching frozen artifacts, roles, per-side journals, one send per decision, legal IDs and commands, exact neural probability replay, policy routes, no invalid orders, verified legacy terminals, no remaining listener. Require four completions with each team in each observed role once per arm and ordinary neural decisions in each game. Preserve any unknown commitment suffixes separately. Never infer execution from a send. No instrumented acceptance or terminal-v2 claim. Record changes vs the base on the same snapshot, descriptive outcomes and resources only. No threshold on wins or choice changes.
