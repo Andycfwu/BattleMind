@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 846" role="img" aria-labelledby="title description">
+<title id="title">BattleMind · Phase 6 matched comparisons</title>
+<desc id="description">Differences in reply log loss and draw-adjusted game score. A smaller reply loss and larger game score favor the first model. Points show estimates. Lines show 95% bootstrap intervals grouped by team and side blocks.</desc>
+<rect width="1120" height="846" rx="18" fill="#10191c"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-variant-numeric="tabular-nums">
+<text x="42" y="41" fill="#a4ecc4" font-size="15" font-weight="700" text-anchor="start">BATTLEMIND   /   GEN 1 OU   /   PHASE 06</text>
+<text x="42" y="83" fill="#edf4f2" font-size="32" font-weight="700" text-anchor="start">Predicting replies and winning games</text>
+<text x="1078" y="80" fill="#a4ecc4" font-size="16" font-weight="500" text-anchor="end">Primary comparison in green</text>
+<path d="M42,106 L1078,106" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="42" y="147" fill="#edf4f2" font-size="23" font-weight="650" text-anchor="start">01   Reply log loss   /   Lower favors the first model</text>
+<text x="42" y="175" fill="#b4c6cc" font-size="16" font-weight="400" text-anchor="start">45,834 eligible examples · 1,728 games against two reserved bots</text>
+<text x="1078" y="175" fill="#b4c6cc" font-size="16" font-weight="500" text-anchor="end">Difference   [95% interval]</text>
+<rect x="28" y="195" width="1064" height="42" rx="7" fill="#203635"/>
+<path d="M324,194 L324,413" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="324.0" y="435" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">−0.2000</text>
+<path d="M427,194 L427,413" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="427.0" y="435" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">−0.1000</text>
+<path d="M530,194 L530,413" stroke="#94abb4" stroke-width="1.5" stroke-linecap="round"/>
+<text x="530.0" y="435" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M633,194 L633,413" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="633.0" y="435" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">+0.1000</text>
+<path d="M736,194 L736,413" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="736.0" y="435" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">+0.2000</text>
+<text x="42" y="222" fill="#a4ecc4" font-size="17" font-weight="600" text-anchor="start">Adaptive − Phase 5</text>
+<path d="M375.308,216 L391.719,216" stroke="#a4ecc4" stroke-width="3" stroke-linecap="round"/>
+<path d="M375.308,210 L375.308,222" stroke="#a4ecc4" stroke-width="2" stroke-linecap="round"/>
+<path d="M391.719,210 L391.719,222" stroke="#a4ecc4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="383.291" cy="216" r="6" fill="#a4ecc4" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="222" fill="#a4ecc4" font-size="17" font-weight="650" text-anchor="end">−0.1424</text>
+<text x="1078" y="222" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−0.1502, −0.1343]</text>
+<text x="42" y="266" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">Adaptive − calibrated</text>
+<path d="M477.643,260 L488.057,260" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M477.643,254 L477.643,266" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M488.057,254 L488.057,266" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="482.942" cy="260" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="266" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">−0.0457</text>
+<text x="1078" y="266" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−0.0508, −0.0407]</text>
+<text x="42" y="310" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">GRU − state only</text>
+<path d="M502.323,304 L513.92,304" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M502.323,298 L502.323,310" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M513.92,298 L513.92,310" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="508.338" cy="304" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="310" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">−0.0210</text>
+<text x="1078" y="310" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−0.0269, −0.0156]</text>
+<text x="42" y="354" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">GRU − blank history</text>
+<path d="M474.49,348 L493.504,348" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M474.49,342 L474.49,354" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M493.504,342 L493.504,354" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="484.284" cy="348" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="354" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">−0.0444</text>
+<text x="1078" y="354" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−0.0539, −0.0354]</text>
+<text x="42" y="398" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">Calibrated − Phase 5</text>
+<path d="M423.826,392 L437.268,392" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M423.826,386 L423.826,398" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M437.268,386 L437.268,398" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="430.349" cy="392" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="398" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">−0.0967</text>
+<text x="1078" y="398" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−0.1031, −0.0900]</text>
+<text x="42" y="498" fill="#edf4f2" font-size="23" font-weight="650" text-anchor="start">02   Battle score   /   Higher favors the first player</text>
+<text x="42" y="526" fill="#b4c6cc" font-size="16" font-weight="400" text-anchor="start">3,456 final slots · Equal weight per team pack and opponent · Percentage points</text>
+<text x="1078" y="526" fill="#b4c6cc" font-size="16" font-weight="500" text-anchor="end">Difference   [95% interval]</text>
+<rect x="28" y="546" width="1064" height="42" rx="7" fill="#203635"/>
+<path d="M324,545 L324,764" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="324.0" y="786" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">−20.00</text>
+<path d="M427,545 L427,764" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="427.0" y="786" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">−10.00</text>
+<path d="M530,545 L530,764" stroke="#94abb4" stroke-width="1.5" stroke-linecap="round"/>
+<text x="530.0" y="786" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M633,545 L633,764" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="633.0" y="786" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">+10.00</text>
+<path d="M736,545 L736,764" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="736.0" y="786" fill="#b4c6cc" font-size="14" font-weight="400" text-anchor="middle">+20.00</text>
+<text x="42" y="573" fill="#a4ecc4" font-size="17" font-weight="600" text-anchor="start">Adaptive − tree</text>
+<path d="M496.5,567 L593.064,567" stroke="#a4ecc4" stroke-width="3" stroke-linecap="round"/>
+<path d="M496.5,561 L496.5,573" stroke="#a4ecc4" stroke-width="2" stroke-linecap="round"/>
+<path d="M593.064,561 L593.064,573" stroke="#a4ecc4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="544.743" cy="567" r="6" fill="#a4ecc4" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="573" fill="#a4ecc4" font-size="17" font-weight="650" text-anchor="end">+1.43</text>
+<text x="1078" y="573" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−3.25, +6.12]</text>
+<text x="42" y="617" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">     Familiar opponents</text>
+<path d="M514.854,611 L650.41,611" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M514.854,605 L514.854,617" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M650.41,605 L650.41,617" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="582.733" cy="611" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="617" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">+5.12</text>
+<text x="1078" y="617" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−1.47, +11.69]</text>
+<text x="42" y="661" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">     Reserved opponents</text>
+<path d="M437.014,655 L576.493,655" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M437.014,649 L437.014,661" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M576.493,649 L576.493,661" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="506.753" cy="655" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="661" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">−2.26</text>
+<text x="1078" y="661" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−9.03, +4.51]</text>
+<text x="42" y="705" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">Adaptive − tactics</text>
+<path d="M507.643,699 L604.151,699" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M507.643,693 L507.643,705" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M604.151,693 L604.151,705" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="555.472" cy="699" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="705" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">+2.47</text>
+<text x="1078" y="705" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−2.17, +7.20]</text>
+<text x="42" y="749" fill="#edf4f2" font-size="17" font-weight="400" text-anchor="start">Adaptive − calibrated tree</text>
+<path d="M476.354,743 L579.175,743" stroke="#a9c6d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M476.354,737 L476.354,749" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M579.175,737 L579.175,749" stroke="#a9c6d7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="527.755" cy="743" r="6" fill="#a9c6d7" stroke="#10191c" stroke-width="2"/>
+<text x="820" y="749" fill="#edf4f2" font-size="17" font-weight="650" text-anchor="end">−0.22</text>
+<text x="1078" y="749" fill="#b4c6cc" font-size="17" font-weight="400" text-anchor="end">[−5.21, +4.77]</text>
+<path d="M42,813 L1078,813" stroke="#334a50" stroke-width="1" stroke-linecap="round"/>
+<text x="42" y="835" fill="#ffd497" font-size="15" font-weight="500" text-anchor="start">Paired four-game blocks   /   Half credit for draws   /   Engine randomness unmatched   /   Local panel only</text>
+</g>
+</svg>

@@ -22,10 +22,15 @@ def review(rows: list[dict], beliefs=None) -> dict:
         counts["supported"] += 1
         features = {a.action:a for a in options}
         scores = rerank(options,info["base"])
-        if "tactical_scores" in info and (info["tactical_scores"] != scores or
-                info["tactics"] != {k:asdict(v) for k,v in features.items()}):
-            raise ValueError("Changed tactical evidence")
         tactical = max(scores,key=scores.get)
+        if info.get("route") in ("plan-calibrated","plan-adaptive"):
+            # A planner stores its tactical scores and leader, not the guided feature table.
+            if ("tactics" in info or info.get("tactical_scores") != scores
+                    or info.get("planning",{}).get("tactical") != tactical):
+                raise ValueError("Changed planning evidence")
+        elif "tactical_scores" in info and (info["tactical_scores"] != scores or
+                info.get("tactics") != {k:asdict(v) for k,v in features.items()}):
+            raise ValueError("Changed tactical evidence")
         ordinary = category(obs) == "ordinary"
         counts["ordinary_tactical_changes"] += int(ordinary and tactical != base)
         counts["tactical_changes"] += int(tactical != base)

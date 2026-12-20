@@ -1,0 +1,31 @@
+{
+  "version": "gen1-uncertainty-1",
+  "directory": "runs/uncertainty-6-1",
+  "limits": {"games": 3744, "seconds": 21600, "concurrency": 1, "bytes": 17179869184, "shutdown": 30, "report": 90},
+  "phases": {
+    "development": {"games":288,"seconds":1500,"cycles":1,"seed":6100,
+       "packs":["dev1","dev2","dev3"],"agents":["neural-tactical"],
+       "opponents":["tempo","pivot","switch-moderate","max-base-power"]},
+    "learn":{"games":0,"seconds":2400},
+    "checks":{"games":0,"seconds":3900},
+    "final":{"games":3456,"seconds":13800,"cycles":2,"seed":6600,
+       "packs":["reserve1","reserve2","reserve3"],
+       "opponents":["gen1-heuristic","learned-score","pressure","counter"],
+       "agents":["neural-3b","neural-tactical","neural-belief","plan-tree","plan-calibrated","plan-adaptive"],
+       "primary":["plan-adaptive","plan-tree"]}
+  },
+  "learning":{"archive":["fit","anchors","selection"],"seed":6200,"seeds":[61,62,63],
+              "history":12,"epochs":12,"batch":512,"learning_rate":0.002,"weight_decay":0.001,
+              "temperatures":[0.75,0.875,1.0,1.125,1.25,1.5,1.75],
+              "switch_bias":[-1.5,-1.0,-0.75,-0.5,-0.25,0.0,0.25,0.5,0.75,1.0,1.5]},
+  "bootstrap":{"draws":10000,"seed":6012027},
+  "prior":{
+    "ledger.json":"11fc74f93d76c3a0e6ab398823ef9cd6951cfa9f8b3b89fd708594a34a1c2d55",
+    "learn":"6d792f2738bd38c181db83b107abb923b93f62c5b8be50ef395c94567cdcc416",
+    "fit":"d9e70ccf7be930a4d85ac653fda0de5f0e8e0b5af37769cfdd85d8af5c371e43",
+    "anchors":"43dfb4540d01f85319918dfc964702bf3d9506672d0ebec24eb241674f92145b",
+    "selection":"9d923bf312d78719c23ef5175d6f576a9bea214ea8380db8f3a7158662673dad",
+    "transfer":"49796f7d74c09c0d958ce0cca7d1bb4856b3de51cf3ee2d7a04ba0cec67ff195",
+    "final":"94296d7aae35d5952c088b8aa0d61e3f238be891115ce87b2f98b08cabacf3aa"
+  }
+}

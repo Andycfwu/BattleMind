@@ -4,6 +4,39 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
+## Phase 6 | Predict the next move, spend less time searching
+
+BattleMind now reads up to 12 earlier public turns with a small recurrent network.
+It adjusts the forecast according to how much history is available and how much
+three separately trained networks disagree. Close decisions can receive more
+simulation time. A local replay shows the legal options, the scores and the choice.
+
+- **Prediction.** Eight-way reply log loss fell **16.0%** against two reserved
+  opponents on 45,834 eligible decisions. The player still overpredicted switches.
+- **Systems.** Adaptive search reduced p95 decision latency from **26.56 to
+  13.91 ms** versus the Phase 5 tree on the same local schedule.
+- **Play.** In 3,456 final games, 3,455 scored and one reached the cap. Adaptive
+  scored 56.96% with half credit for draws. Its adjusted advantage over the old
+  tree was **+1.43 points** (95% interval −3.25 to +6.12). The evidence leaves
+  the gain uncertain. The tactical policy remains the practical choice.
+
+[Scoreboard and chart](docs/PHASE-6-STATUS.md) ·
+[Training and controls](docs/PHASE-6-LEARNING.md) ·
+[Why Psychic beat Sleep Powder](docs/PHASE-6-WALKTHROUGH.md) ·
+[Reproduction](docs/PHASE-6-REPRODUCIBILITY.md) ·
+[60/40 roadmap](docs/ML-SYSTEMS-ROADMAP.md)
+
+Recompute forecast metrics and battle comparisons from the two aggregate CSV files
+with NumPy and the editable package. The second command opens a read-only
+local replay service with the [API and viewer prerequisites](docs/PHASE-6-WALKTHROUGH.md).
+Visit [127.0.0.1:8766](http://127.0.0.1:8766/) and select turn 7. Neither
+command plays new games or needs the research checkpoints.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B -m diagnostics.phase6_results
+.\scripts\start-phase6.ps1
+~~~
+
 ## Phase 5 | Is looking ahead worth it?
 
 In a **2,304-game evaluation** on 12 held-out team combinations, 2,302

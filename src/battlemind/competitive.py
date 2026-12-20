@@ -16,11 +16,13 @@ from .event_scale import DATA, active, rerank
 from .schema import DecisionSnapshot, snapshot_from_dict
 from .adapter import resolve_action
 from .planning import SEARCH
+from .planning.panel import EXTENDED
 
 if TYPE_CHECKING:
     from .move_belief import Table
     from .projection import Guidance
     from .planning.models import Forecasts
+    from .planning.sequence import Replies
 
 EVENT_HASH = "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432"
 NAMES = ("neural-3b", "neural-count", "neural-history")
@@ -60,6 +62,7 @@ class Models:
     guidance: "Guidance | None" = None
     beliefs: "Table | None" = None
     forecasts: "Forecasts | None" = None
+    responses: "Replies | None" = None
 
 
 def load_models(names):
@@ -103,7 +106,7 @@ def load_models(names):
                 raise ValueError("Count vocabulary mismatch")
             counts = priors(Batch(games, words), words)[1]
             provenance.update(count_source=DATA, pseudo_count=20)
-    planning = bool(set(names).intersection(SEARCH))
+    planning = bool(set(names).intersection(SEARCH + EXTENDED))
     if planning or set(names).intersection(GUIDED):
         from .tactics import VERSION
         provenance.update(tactics=VERSION, neutral_level=100, interpretation="legal preference weights")
@@ -122,7 +125,12 @@ def load_models(names):
     if planning:
         from .planning.search import load as load_planner
         forecasts, provenance["planning"] = load_planner()
-    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance,beliefs,forecasts), provenance
+    responses = None
+    if set(names).intersection(EXTENDED):
+        from .planning.adaptive import load as load_corrections
+        responses, provenance["response_correction"] = load_corrections()
+    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts,guidance,beliefs,
+                  forecasts,responses), provenance
 
 
 @dataclass(frozen=True)
@@ -135,7 +143,7 @@ class Decision:
 
 class Agent:
     def __init__(self, name, models):
-        if name not in NAMES + GUIDED + SEARCH or not isinstance(models, Models):
+        if name not in NAMES + GUIDED + SEARCH + EXTENDED or not isinstance(models, Models):
             raise ValueError("Frozen neural weights required")
         self.name, self.models = name, models
         self.version = name+"-v1"
@@ -173,6 +181,10 @@ class Agent:
         ids = [c.id for c in menu]
         original = Decision(ids[int(p.argmax())],route,dict(zip(ids,map(float,base),strict=True)),
                             dict(zip(ids,map(float,p),strict=True)))
+        if self.name in EXTENDED:
+            from .guided import decide as tactical
+            from .planning.adaptive import decide
+            return decide(obs,tactical(obs,original,"neural-tactical",m),self.name,m)
         if self.name in SEARCH:
             from .guided import decide as tactical
             from .planning.search import decide
@@ -184,7 +196,7 @@ class Agent:
 
 
 def replay(rows, names, models):
-    if set(names.values()).intersection(SEARCH):
+    if set(names.values()).intersection(SEARCH + EXTENDED):
         from .planning.bridge import local_worker
         with local_worker():
             return _replay(rows, names, models)
@@ -196,7 +208,7 @@ def _replay(rows, names, models):
     count = 0
     for row in rows:
         side = row["player"]
-        if names[side] not in NAMES + GUIDED + SEARCH:
+        if names[side] not in NAMES + GUIDED + SEARCH + EXTENDED:
             continue
         key = row["match"],side
         if key not in agents:

@@ -1,5 +1,15 @@
 # BattleMind project rules
 
+- The later ML/systems roadmap [Phase 6](docs/PHASE-6-STATUS.md) is separate
+  from historical V6. Its single-use 288 development and 3,456 final slots are
+  consumed. Preserve both the stopped prefix and cumulative evidence under
+  `runs/uncertainty-6-1`. Do not retry, reuse the reserve panel for tuning,
+  or launch more training or games without a new request. See
+  `docs/PHASE-6-REPRODUCIBILITY.md` for environments, hashes and tests.
+  `python -B -m diagnostics.phase6_results` reads aggregate CSVs only.
+  `.\scripts\start-phase6.ps1` serves a single completed recording on loopback.
+  Preserve the postgame-only allowlist and the existing V7 viewer defaults.
+
 - Phase 5 neural planning and generalization finished under `configs/phase5.json`.
   All 3,600 slots in `runs/planning-5-1/` are consumed. Preserve the freezes and
   evaluation splits. Read `docs/PHASE-5-STATUS.md` and `docs/PHASE-5-REPRODUCIBILITY.md`

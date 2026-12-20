@@ -8,6 +8,7 @@ const priorPrefs = Dex.prefs.bind(Dex);
 Dex.prefs = name => name === 'language' ? 'en' : name === 'nogif' ? true : priorPrefs(name);
 let battle = null, current = null, token = '', seenIds = '', fetching = false;
 let explain = false, loading = false, loadGeneration = 0;
+let analysisTurn = null;
 const playbackControls = ['play', 'pause', 'back', 'next', 'reset', 'go', 'speed', 'seek', 'explain'];
 window.viewerDiagnostics = {remoteRequests: [], errors: []};
 window.addEventListener('error', e => fail(e.message));
@@ -42,6 +43,14 @@ function renderInfo() {
   $id('mode').textContent = current.origin.startsWith('live') ?
     'Delayed playback · simulation may already be finished' : 'Recorded playback';
   $id('turn').textContent = 'Turn ' + Math.max(0, battle?.turn || 0);
+  analysisTurn?.(battle?.turn || 0);
+  if (analysisTurn && battle) {
+    // Read names from the renderer at its current public step, never from a future line.
+    const near = battle.nearSide?.active[0]?.speciesForme;
+    const far = battle.farSide?.active[0]?.speciesForme;
+    $id('mode').textContent = near && far ? near+' vs '+far : 'Recorded playback';
+    if (document.activeElement !== $id('seek')) $id('seek').value = Math.max(0,battle.turn);
+  }
   $id('detail').textContent = current.detail || (current.status === 'completed' ?
     'Completed game. The recorded result belongs only to this game.' : '');
   if (/^memory-[0-3]$/.test(current.id)) {
@@ -81,6 +90,7 @@ async function load(id) {
     renderInfo();
     if (state === 'error') fail('Official renderer reported an unsupported replay event.');
   });
+  if (analysisTurn) battle.seekTurn(1);
   renderInfo();
 }
 
@@ -89,6 +99,12 @@ async function refresh() {
   fetching = true;
   try {
     const state = await get('/api/state');
+    if (state.analysis && !analysisTurn) {
+      const panel = await import('/analysis.js');
+      analysisTurn = panel.connect(state, turn => {
+        if (battle && !loading) { battle.pause(); battle.seekTurn(turn); }
+      }, fail);
+    }
     token = state.token;
     const ids = state.replays.map(r => r.id).join(',');
     if (ids !== seenIds) {
@@ -97,9 +113,13 @@ async function refresh() {
         new Option(r.title.replace('— memory starts empty', '— sequence starts empty'), r.id)));
       seenIds = ids;
       const last = state.replays.at(-1);
-      const selected = last.origin.startsWith('live') ? last.id : (old || 'normal');
+      const selected = state.analysis || last.origin.startsWith('live') ? last.id : (old || 'normal');
       $id('recording').value = selected;
       await load(selected);
+    }
+    if (state.analysis) {
+      $id('launch').disabled = true;
+      return;
     }
     for (const id of ['agent-a', 'agent-b']) {
       if ($id(id).options.length) continue;
@@ -143,4 +163,4 @@ $id('launch').onclick = async () => {
 };
 document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
 refresh();
-setInterval(refresh, 750);
+setInterval(() => { if (!analysisTurn) refresh(); }, 750);
