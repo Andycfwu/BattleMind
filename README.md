@@ -1,5 +1,18 @@
 # BattleMind
 
+**Does a neural player win more when it can estimate the consequences of a move?**
+In a [960-game local Gen 1 OU evaluation](docs/COMPETITIVE-FINAL-RESULTS.md),
+BattleMind's integrated player scored **56.35%** against two reference policies,
+compared with **40.21%** for its frozen neural baseline. The draw-adjusted gain
+was **16.15 percentage points** (95% paired block interval +11.04 to +21.25).
+These were fresh games on eight familiar teams. Tactical reasoning had the
+clearest benefit. Better hidden-move predictions rarely changed the top action.
+
+[Phase 3E–4C evidence](docs/PHASE-3E-TO-4C-STATUS.md) ·
+[Walk through two decisions](docs/PHASE-4-INTERVIEW-GUIDE.md) ·
+[Reproduce the interval with NumPy](docs/COMPETITIVE-FINAL-RESULTS.md#check-the-headline-without-any-checkpoints) ·
+[Earlier live smoke](docs/NEURAL-LIVE-RESULTS.md)
+
 [60/40 ML and systems roadmap](docs/ML-SYSTEMS-ROADMAP.md) ·
 [Neural position evaluator and CPU results](docs/VALUE-NETWORK.md) ·
 [Phase 2 feature tests, FastAPI setup and benchmarks](docs/VALUE-PHASE2.md) ·

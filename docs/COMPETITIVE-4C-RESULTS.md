@@ -18,17 +18,19 @@ In the V2 original/qualification and V5 original/qualification strata, condition
 
 **Decision sensitivity.** A secondary replay diagnostic toggled only the risk estimates on the same post-value scores. It included the disabled arm as a shadow check. All decisions reproduced.
 
-| Generating arm | Ordinary | Risk supported | Reveals > 0 | Different relative scores | Different winners | Conditional vs disabled changes |
+| Generating arm | Ordinary | Risk supported | Reveals > 0 | Different relative scores | Different choices | Conditional vs disabled changes |
 |---|---:|---:|---:|---:|---:|---:|
 | Disabled | 6,656 | 5,103 | 3,937 | 3,567 | 3 | 35 |
 | Frequency | 6,577 | 5,135 | 3,979 | 3,679 | 1 | 31 |
 | Conditional | 6,640 | 5,190 | 4,047 | 3,706 | 5 | 32 |
 
-“Different winners” means a different top action, never a counterfactual match result. All nine changes involved a switch. Many stay actions share a recipient and incur exactly the same cost. Even different relative costs rarely exceeded the margin of the previous best action. Conditional risk abstained on 1,450 ordinary menus and backed off on 18 supported menus. It passed 37/1,042 conditional finishing opportunities vs 227 for the base on those states, with value and tactics also active.
+The two risk estimates agree by design with zero reveals. Even after restricting the comparison to decisions with a reveal, only 9/11,963 (0.075%) top actions differed. All nine changes involved a switch. The risk term covers 22 attacks. Unsupported attacks, status, recovery and unknown mass incur no modeled cost. Many stay actions share a recipient and incur exactly the same cost. Even different relative costs rarely exceeded the margin of the previous best action.
+
+Conditional risk abstained on 1,450 ordinary menus and backed off on 18 supported menus. The full player passed up 37/1,042 [modeled finishing opportunities](COMPETITIVE-4A-PLAN.md) vs 227 for the base on those states. This comparison also includes tactics and value guidance. No alternative match outcome is inferred.
 
 Example from `4c/0-original-learned-score-neural-belief`, `m2:a:r13`, turn 6. Starmie had shown Surf. The conditional marginal gave Recover and Thunder Wave .333 each, Thunderbolt .247 and unknown .013. Alakazam's Recover received a −.02956 penalty versus −.01707 for switching to slot 4. Recover still narrowly led. Species frequency alone would have switched. Neither statement predicts Starmie's actual next choice.
 
-Ordinary switches numbered 365/6,656, 353/6,577 and 336/6,640. Policy compute took 17.21, 17.68 and 17.83 seconds respectively, scoring 5.98, 6.76 and 5.89 game points per inference second. The frozen position model on 48,289 observations scored .16985 Brier / .51391 log loss vs .17485 / .52236 for material alone. This comparison measures eventual outcomes of observed states only.
+Ordinary switches numbered 365/6,656, 353/6,577 and 336/6,640. Policy compute took 17.21, 17.68 and 17.83 seconds respectively, scoring 5.98, 6.76 and 5.89 game points per inference second. The frozen position model on 48,289 observations scored .16985 Brier / .51391 log loss vs .17485 / .52236 for material alone. This measures outright wins from observed states, weighting each game and side equally. Draws count as nonwins for both sides in that task.
 
 ## Predicting a uniformly drawn hidden move slot
 
@@ -70,7 +72,7 @@ Of 24,009 neural snapshots, we skipped 13,387 repeated windows, 416 with no acti
 |---|---:|---:|---|
 | Global | 2.82759 | .93532 | 16.35 / 32.81 / 49.19 |
 | Species | 1.75089 | .77319 | 31.32 / 73.70 / 89.66 |
-| Conditional | 1.68489 | .75636 | 32.31 / 76.01 / 90.64 |
+| Conditional | 1.68489 | .75636 | 32.30 / 76.01 / 90.64 |
 
 For 0/1/2/3 public reveals there were 3,270/2,871/1,191/317 windows. Conditional log loss reductions were 0/.063/.135/.517. Original and qualification reductions were .027/.106. Among the 317 last-slot windows, top-1 increased from 56.47% to 75.71%. Mean conditional unknown mass was 1.44%, zero direct support .092%. Calibration in populated bins was .289/.282 (6,378), .492/.465 (1,110), .664/1 (40), .927/.942 (121). Reveals depend on the matchup, survival and chosen actions. Thousands of windows still come from eight related teams.
 
