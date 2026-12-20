@@ -1,0 +1,19 @@
+{
+  "format": "gen1ou",
+  "agent_a": "neural-3b",
+  "agent_b": "gen1-heuristic",
+  "battles": 24,
+  "seed": 3026,
+  "concurrency": 1,
+  "turn_cap": 300,
+  "timeout": 60,
+  "run_timeout": 600,
+  "port": 8000,
+  "showdown": ".local/pokemon-showdown",
+  "teams": [
+    "configs/teams/qual-v1-1.txt",
+    "configs/teams/qual-v1-2.txt",
+    "configs/teams/qual-v1-3.txt",
+    "configs/teams/qual-v1-4.txt"
+  ]
+}

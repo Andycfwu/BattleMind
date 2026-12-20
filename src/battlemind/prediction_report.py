@@ -111,6 +111,18 @@ def evaluate_predictor(dataset: Path, predictor: Path, output: Path, partition: 
 def audit_predictions(run: Path) -> dict:
     audit = audit_labels(run)
     metadata = json.loads((run / "run.json").read_text())
+    from .runner import NEURAL_NAMES
+    names = {s: p["name"] for s,p in metadata.get("policies", {}).items()}
+    if "neural" in metadata or set(names.values()).intersection(NEURAL_NAMES):
+        from .competitive import load_models, replay, audit_schedule
+        models, expected = load_models(names.values())
+        if (expected != metadata.get("neural") or
+                names != {s: metadata["config"]["agent_"+s] for s in ("a","b")}):
+            raise ValueError("Changed neural evaluation settings")
+        rows = read_jsonl(run/"decisions.jsonl")
+        audit["neural_decisions"] = replay(rows, names, models)
+        audit["competition"] = audit_schedule(run, metadata["config"], read_jsonl(run/"battles.jsonl"),
+                                             read_jsonl(run/"events.jsonl"), rows)
     if not metadata.get("predictor"):
         return {**audit, "prediction_decisions": 0}
     path = run / "predictor.json"

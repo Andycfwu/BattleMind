@@ -22,7 +22,7 @@ import psutil
 from .adapter import PublicTracker, resolve_action, snapshot
 from .environment import ROOT, LocalServer, healthcheck, inspect_server, source_manifest, sha256
 from .labels import build_labels, engine_record, label_summary, read_jsonl, snapshot_hash
-from .policies import POLICY_NAMES, make_policy
+from .policies import POLICY_NAMES, make_policy as make_legacy_policy
 from .prediction import CountTable
 from .supervised import PredictorBundle
 from .learned_policy import FrozenCheckpoint, load_checkpoint
@@ -30,6 +30,17 @@ from .reporting import JsonlWriter, report
 from .memory_runtime import EncounterController
 from .opponent_memory import MemoryContext
 from .schema import snapshot_from_dict
+
+
+# Keep optional Torch out of historical clients and their frozen policy registry.
+NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history")
+
+
+def make_policy(name, seed, counts=None, checkpoint=None):
+    if name in NEURAL_NAMES:
+        from .competitive import Agent
+        return Agent(name, checkpoint)
+    return make_legacy_policy(name, seed, counts, checkpoint)
 
 
 @dataclass(frozen=True)
@@ -65,7 +76,7 @@ class RunConfig:
         if not 1024 <= self.port <= 65535 or not self.teams:
             raise ValueError("Use a port in 1024..65535 and at least one team")
         for agent, checkpoint in ((self.agent_a, self.checkpoint_a), (self.agent_b, self.checkpoint_b)):
-            if agent not in POLICY_NAMES:
+            if agent not in POLICY_NAMES + NEURAL_NAMES:
                 raise ValueError(f"Unknown policy: {agent}")
             if agent in {"switch-constant", "switch-context", "switch-logistic", "learned-score"} and not self.predictor:
                 raise ValueError("Switch-aware policies require --predictor")
@@ -353,6 +364,14 @@ async def run(config: RunConfig, output: Path, start_server: bool = False,
         predictor_meta = {"source_path": str(source.resolve()), "sha256": sha256(output / "predictor.json"),
                           "evaluation_updates": False}
     checkpoints, checkpoint_meta, reinforce_meta = {}, {}, {}
+    neural = {}
+    names = {"a": config.agent_a, "b": config.agent_b}
+    if set(names.values()).intersection(NEURAL_NAMES):
+        from .competitive import load_models
+        models, neural = load_models(names.values())
+        for side, name in names.items():
+            if name in NEURAL_NAMES:
+                checkpoints[side] = models
     for side, path in (("a", config.checkpoint_a), ("b", config.checkpoint_b)):
         if path is not None:
             if getattr(config, "agent_" + side) == "reinforce":
@@ -371,6 +390,7 @@ async def run(config: RunConfig, output: Path, start_server: bool = False,
     metadata = {"schema_version": "2.0", "created_utc": datetime.now(timezone.utc).isoformat(),
                 "config": asdict(config), "environment": diagnostics, "code_sha256": source_manifest(),
                 "predictor": predictor_meta,
+                **({"neural": neural} if neural else {}),
                 **({"adaptation": memory_controller.metadata()} if memory_controller else {}),
                 **({"policy_checkpoints": checkpoint_meta} if checkpoint_meta else {}),
                 **({"reinforce_checkpoints": reinforce_meta} if reinforce_meta else {}),

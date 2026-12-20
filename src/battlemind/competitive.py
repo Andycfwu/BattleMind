@@ -1,0 +1,201 @@
+"""Frozen Phase 3D agents. Only immutable observations cross the decision boundary."""
+from dataclasses import asdict, dataclass
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .action_features import encode_menu
+from .action_policy import Encoder, distribution, restore
+from .environment import ROOT, sha256
+from .event_net import Batch, EventNet, Vocabulary, priors
+from .event_pilot import CONTROL
+from .event_scale import DATA, active, rerank
+from .schema import DecisionSnapshot, snapshot_from_dict
+from .adapter import resolve_action
+
+EVENT_HASH = "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432"
+NAMES = ("neural-3b", "neural-count", "neural-history")
+
+
+def checked(path, digest):
+    if sha256(path) != digest:
+        raise ValueError(f"Artifact hash mismatch: {path.name}")
+    return json.loads(path.read_bytes())
+
+
+def event_net(record, source):
+    if (record["version"] != "public-event-2" or record["history"] is not True
+            or record["source"] != source or record["data"] != DATA):
+        raise ValueError("Incompatible public-event model")
+    ids, tokens = record["species"], record["events"]
+    for table in (ids, tokens):
+        if sorted(table.values()) != list(range(1,len(table)+1)):
+            raise ValueError("Invalid vocabulary")
+    net = EventNet(torch.ones(len(ids)+1,len(tokens)+1), True)
+    weights = {k:torch.tensor(v) for k,v in record["weights"].items()}
+    if any(v.dtype != torch.float32 or not v.isfinite().all() for v in weights.values()):
+        raise ValueError("Invalid event parameters")
+    net.load_state_dict(weights, strict=True)
+    return net.eval().requires_grad_(False)
+
+
+@dataclass(frozen=True)
+class Models:
+    encoder: Encoder
+    actors: tuple
+    ids: dict
+    events: dict
+    history: tuple
+    counts: torch.Tensor | None
+
+
+def load_models(names):
+    torch.set_num_threads(1)
+    root = ROOT/"runs/action-phase3b-1"
+    meta = checked(root/"hashes.json", CONTROL)
+    for key,h in meta["source"].items():
+        if sha256(ROOT/key.replace(chr(92), "/")) != h:
+            raise ValueError(f"Changed 3B source: {key}")
+    actors, history = [], []
+    for seed in (42,43,44):
+        file = f"full-{seed}.json"
+        vocab, net = restore(root/file, meta["artifacts"][file])
+        actors.append(net)
+    ids, events, counts = {}, {}, None
+    provenance = {"actor_manifest": CONTROL, "torch": str(torch.__version__), "threads": 1,
+                  "updates": False, "tie": "first legal maximum"}
+    if set(names).intersection(NAMES[1:]):
+        root = ROOT/"runs/action-phase3c2-1"
+        hashes = checked(root/"hashes.json", EVENT_HASH)
+        source = sha256(Path(__file__).with_name("event_net.py"))
+        if any(sha256(Path(__file__).with_name(k)) != h for k,h in hashes.items() if k.endswith(".py")):
+            raise ValueError("Changed event source")
+        provenance.update(event_manifest=EVENT_HASH, weight=.25, floor=.0001)
+        for seed in (42,43,44):
+            file = f"history-{seed}.json"
+            d = checked(root/file, hashes[file])
+            if ids and (ids != d["species"] or events != d["events"]):
+                raise ValueError("Event vocabulary mismatch")
+            ids, events = d["species"], d["events"]
+            history.append(event_net(d, source))
+        if "neural-count" in names:
+            # Only aggregate counts are passed to the agent. No training rows or metadata.
+            path = ROOT/"datasets/events-3c2-1/events.jsonl"
+            if sha256(path) != DATA:
+                raise ValueError("Unexpected event data")
+            with path.open("rb") as handle:
+                games = [rows for _,part,rows in map(json.loads,handle) if part=="fit"]
+            words = Vocabulary(games)
+            if words.events != events or words.ids != ids:
+                raise ValueError("Count vocabulary mismatch")
+            counts = priors(Batch(games, words), words)[1]
+            provenance.update(count_source=DATA, pseudo_count=20)
+    return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts), provenance
+
+
+@dataclass(frozen=True)
+class Decision:
+    chosen_action: str
+    route: str
+    base: dict[str,float]
+    probabilities: dict[str,float]
+
+
+class Agent:
+    def __init__(self, name, models):
+        if name not in NAMES or not isinstance(models, Models):
+            raise ValueError("Frozen neural weights required")
+        self.name, self.models = name, models
+        self.version = name+"-v1"
+        self.last = None
+
+    @torch.inference_mode()
+    def act(self, obs: DecisionSnapshot):
+        menu = encode_menu(obs)
+        m = self.models
+        route, base = distribution(obs, m.encoder, m.actors)
+        p = base
+        if obs.request_kind == "move":
+            pair = active(obs)
+            prior = self.last
+            if prior and obs.turn <= prior[0]:
+                raise ValueError("Duplicate or out-of-order move request")
+            self.last = obs.turn, pair
+            if route == "neural" and self.name != NAMES[0]:
+                tokens = [c.token for c in menu]
+                if any(s not in m.ids for s in pair) or any(t not in m.events for t in tokens):
+                    route = "unsupported-menu"
+                elif obs.turn != 1 and (not prior or prior[0] != obs.turn-1):
+                    route = "missing-previous"
+                else:
+                    prev = ("start","start") if obs.turn == 1 else prior[1]
+                    x = torch.tensor([[*(m.ids.get(s,0) for s in (*pair,*prev)),min(obs.turn-1,60)]])
+                    if self.name == "neural-count":
+                        q = m.counts[x[0,0],x[0,1]]
+                    else:
+                        q = torch.stack([n(x).softmax(1)[0] for n in m.history]).mean(0)
+                    p = rerank(base,tokens,q.numpy(),m)
+                    route = self.name
+        if not np.isfinite(p).all() or np.any(p < 0) or not np.isclose(p.sum(),1):
+            raise ValueError("Invalid neural choice probabilities")
+        ids = [c.id for c in menu]
+        return Decision(ids[int(p.argmax())],route,dict(zip(ids,map(float,base),strict=True)),
+                        dict(zip(ids,map(float,p),strict=True)))
+
+
+def replay(rows, names, models):
+    agents = {}
+    count = 0
+    for row in rows:
+        side = row["player"]
+        if names[side] not in NAMES:
+            continue
+        key = row["match"],side
+        if key not in agents:
+            agents[key] = Agent(names[side],models)
+        obs = snapshot_from_dict(row["observation"])
+        decision = agents[key].act(obs)
+        if (decision.chosen_action != row["chosen_action"] or asdict(decision) != row["policy_evaluation"]
+                or resolve_action(decision.chosen_action, obs, row["legal_mapping"]) != row["command"]):
+            raise ValueError("Neural replay mismatch")
+        count += 1
+    return count
+
+
+def audit_schedule(run, config, battles, events, rows):
+    """A planned challenger is not evidence of the observed engine side."""
+    from collections import Counter
+    from .runner import scheduled_match
+    from .terminal_evidence import validate_terminal
+
+    if [b["match"] for b in battles] != list(range(config["battles"])):
+        raise ValueError("Missing or repeated schedule slot")
+    tags, roles = set(), Counter()
+    for battle in battles:
+        i = battle["match"]
+        attempts = [r for r in rows if r["match"] == i]
+        if len(attempts) != battle.get("decisions", 0):
+            raise ValueError("Decision count mismatch")
+        if battle["status"] == "not_started":
+            continue
+        expected = scheduled_match(i+config.get("schedule_offset",0), len(config["teams"]))
+        if (battle["team_indices"], battle["challenger"]) != expected:
+            raise ValueError("Schedule mismatch")
+        if battle["status"] != "completed":
+            if battle["winner"] is not None:
+                raise ValueError("Incomplete match has a winner")
+            continue
+        a,b = (battle["player_roles"][side] for side in ("a","b"))
+        if {a,b} != {"p1","p2"} or not attempts or tags.intersection(battle["battle_tags"]):
+            raise ValueError("Invalid roles, missing decisions or reused battle")
+        tags.update(battle["battle_tags"])
+        evidence = battle["engine_record"]
+        if not evidence:
+            raise ValueError("Missing terminal evidence")
+        # audit_labels already validated the path, hash and exact label sequence.
+        end = json.loads((run/evidence["path"]).read_bytes())
+        validate_terminal(battle, end, [e for e in events if e.get("match") == i])
+        roles[a] += 1
+    return dict(verified_terminals=sum(roles.values()), observed_a_roles=dict(roles))
