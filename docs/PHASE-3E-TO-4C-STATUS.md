@@ -13,7 +13,7 @@ Phase 3D.1 was verified and pushed as `b620d7d`. All 95 inventory hashes, 12 ter
 | Phase | Planned games | Maximum wall seconds | State |
 |---|---:|---:|---|
 | 3E | 288 | 2,400 | [288 verified](COMPETITIVE-3E-RESULTS.md), 315.72 s including checks. History +7.29 points, inconclusive |
-| 4A | 384 | 3,600 | Reserved |
+| 4A | 384 | 3,600 | [384 verified](COMPETITIVE-4A-RESULTS.md), 377.16 s. Tactics +21.88 points, 1,264 neutral profile checks passed |
 | 4B | 576 | 3,600 | Reserved |
 | 4C | 576 | 3,600 | Reserved |
 | Final | 960 | 6,000 | Reserved for 480 games per arm |

@@ -41,6 +41,12 @@ def assess(phase: str) -> None:
     print("Resources", {k:job[k] for k in ("seconds","sampled_cpu_seconds","peak_tree_rss")})
     for arm, panel in observed["agents"].items():
         print(arm, "W/L/D, score, Wilson CI, mean turns, ms")
+        tactics = Counter()
+        for config, cell in zip(frozen["configs"].values(), cells, strict=True):
+            if config["agent_a"] == arm and "review" in cell:
+                tactics.update(cell["review"]["counts"])
+        if tactics:
+            print("Menu diagnostics",dict(tactics))
         for label, group in [("total",panel), *panel["opponent"].items(), *panel["pack"].items()]:
             print(label, "/".join(str(group[k]) for k in ("wins","losses","draws")),
                 *[round(x*100,2) for x in (group["score"],*group["wilson_95"])],

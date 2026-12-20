@@ -17,6 +17,7 @@ from .adapter import resolve_action
 
 EVENT_HASH = "0da7b60eccaffc32b5d81d2b827efe9c008ecaa92566147dd72a258cfbce1432"
 NAMES = ("neural-3b", "neural-count", "neural-history")
+GUIDED = ("neural-tactical",)
 
 
 def checked(path, digest):
@@ -92,6 +93,9 @@ def load_models(names):
                 raise ValueError("Count vocabulary mismatch")
             counts = priors(Batch(games, words), words)[1]
             provenance.update(count_source=DATA, pseudo_count=20)
+    if set(names).intersection(GUIDED):
+        from .tactics import VERSION
+        provenance.update(tactics=VERSION, neutral_level=100, interpretation="legal preference weights")
     return Models(Encoder(vocab),tuple(actors),ids,events,tuple(history),counts), provenance
 
 
@@ -105,7 +109,7 @@ class Decision:
 
 class Agent:
     def __init__(self, name, models):
-        if name not in NAMES or not isinstance(models, Models):
+        if name not in NAMES + GUIDED or not isinstance(models, Models):
             raise ValueError("Frozen neural weights required")
         self.name, self.models = name, models
         self.version = name+"-v1"
@@ -123,7 +127,7 @@ class Agent:
             if prior and obs.turn <= prior[0]:
                 raise ValueError("Duplicate or out-of-order move request")
             self.last = obs.turn, pair
-            if route == "neural" and self.name != NAMES[0]:
+            if route == "neural" and self.name in NAMES[1:]:
                 tokens = [c.token for c in menu]
                 if any(s not in m.ids for s in pair) or any(t not in m.events for t in tokens):
                     route = "unsupported-menu"
@@ -141,8 +145,12 @@ class Agent:
         if not np.isfinite(p).all() or np.any(p < 0) or not np.isclose(p.sum(),1):
             raise ValueError("Invalid neural choice probabilities")
         ids = [c.id for c in menu]
-        return Decision(ids[int(p.argmax())],route,dict(zip(ids,map(float,base),strict=True)),
-                        dict(zip(ids,map(float,p),strict=True)))
+        original = Decision(ids[int(p.argmax())],route,dict(zip(ids,map(float,base),strict=True)),
+                            dict(zip(ids,map(float,p),strict=True)))
+        if self.name in GUIDED:
+            from .guided import decide
+            return decide(obs,original,self.name,m)
+        return original
 
 
 def replay(rows, names, models):
@@ -150,7 +158,7 @@ def replay(rows, names, models):
     count = 0
     for row in rows:
         side = row["player"]
-        if names[side] not in NAMES:
+        if names[side] not in NAMES + GUIDED:
             continue
         key = row["match"],side
         if key not in agents:
@@ -197,8 +205,9 @@ def audit_schedule(run, config, battles, events, rows, *, quarantine_clauses=Fal
             raise ValueError("Missing terminal evidence")
         # audit_labels already validated the path, hash and exact label sequence.
         end = json.loads((run/evidence["path"]).read_bytes())
+        scoped = [e for e in events if e.get("match") == i]
         try:
-            validate_terminal(battle, end, [e for e in events if e.get("match") == i])
+            validate_terminal(battle, end, scoped)
         except ValueError as error:
             # Never promote an unsupported terminal to a verified draw. This option
             # is exclusive to new descriptive comparisons, never training or legacy audits.
@@ -207,8 +216,42 @@ def audit_schedule(run, config, battles, events, rows, *, quarantine_clauses=Fal
                     or end["turns"] != battle["turns"] + 1 or end["log"].count(CLAUSE) != 1
                     or end["log"].count("|tie") != 1):
                 raise
+            # Legacy validation stopped at the turn mismatch. Quarantine only
+            # that discrepancy, never a missing/conflicting client or engine
+            # result. This original server cannot attest an instrumented build.
+            from .acceptance import strict_json
+            from .reporting import known_gen1_warning
+            terminal = [e for e in scoped if e["kind"] == "terminal"]
+            expected = {"a": "draw", "b": "draw"}
+            log, inputs = end["log"], end.get("inputLog", [])
+            public = [line for line in log if line.startswith("|turn|")]
+            notices = [line for line in log if line.startswith(("|message|", "|-message|"))]
+            clause = log.index(CLAUSE)
+            if (battle.get("terminal_results") != expected or len(terminal) != 2
+                    or {e["player"]: e["result"] for e in terminal} != expected
+                    or any(e["turn"] != battle["turns"] for e in terminal)
+                    or any(e["kind"] not in {"terminal", "submitted"} and not known_gen1_warning(e)
+                           for e in scoped)
+                    or end.get("winner") != "" or end.get("format") != "gen1ou"
+                    or any(line.startswith("|win|") for line in log)
+                    or [line for line in notices if "Endless Battle Clause" in line] != [CLAUSE]
+                    or any("turn limit" in line.lower() for line in notices)
+                    or not public or public != [f"|turn|{n}" for n in range(1, battle["turns"] + 1)]
+                    or log.index(public[-1]) >= clause or log[clause+1:clause+3] != ["|", "|tie"]
+                    or any(line not in {"", "|"} for line in log[clause+3:])
+                    or len(inputs) < 3 or not inputs[0].startswith(">start ")
+                    or not inputs[1].startswith(">player p1 ") or not inputs[2].startswith(">player p2 ")
+                    or strict_json(inputs[0][7:]).get("formatid") != "gen1ou"
+                    or end.get("p1") == end.get("p2")
+                    or any(not end.get(side) or strict_json(inputs[j][11:]).get("name") != end[side]
+                           for j, side in enumerate(("p1", "p2"), 1))
+                    or any(not line.startswith((">p1 move ", ">p2 move ", ">p1 switch ", ">p2 switch "))
+                           for line in inputs[3:])):
+                raise ValueError("Conflicting clause evidence") from error
             excluded.append(i)
             continue
+        if quarantine_clauses and CLAUSE in end["log"]:
+            raise ValueError("Unexpected clause without turn discrepancy")
         roles[a] += 1
     return dict(verified_terminals=sum(roles.values()), observed_a_roles=dict(roles),
                 **({"excluded_clause_turn_mismatch": excluded} if quarantine_clauses else {}))

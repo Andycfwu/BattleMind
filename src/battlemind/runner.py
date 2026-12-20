@@ -33,7 +33,7 @@ from .schema import snapshot_from_dict
 
 
 # Keep optional Torch out of historical clients and their frozen policy registry.
-NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history")
+NEURAL_NAMES = ("neural-3b", "neural-count", "neural-history", "neural-tactical")
 
 
 def make_policy(name, seed, counts=None, checkpoint=None):
@@ -229,14 +229,15 @@ class LocalPlayer(Player):
                                     "kind": "terminal", "result": result, "turn": battle.turn})
 
 
-async def close_players(players: list[LocalPlayer]) -> None:
+async def close_players(players: list[LocalPlayer], *, cleanup_errors: list[str] | None = None) -> None:
     for player in players:
         for battle in player.battles.values():
             if not battle.finished:
                 try:
                     await asyncio.wait_for(player.ps_client.send_message("/forfeit", battle.battle_tag), 2)
-                except (OSError, TimeoutError):
-                    pass
+                except (OSError, TimeoutError) as exc:
+                    if cleanup_errors is not None:
+                        cleanup_errors.append(f"Forfeit send failed: {exc!r}")
     for player in players:
         if hasattr(player.ps_client, "websocket"):
             await asyncio.wait_for(player.ps_client.stop_listening(), 3)
@@ -260,6 +261,7 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
     players: list[LocalPlayer] = []
     handlers: list[ErrorRecorder] = []
     battle_task = None
+    cleanup_errors: list[str] = []
     journals = {s: JsonlWriter(output / "privileged/attempts" / f"{index:03d}-{s}.jsonl") for s in ("a", "b")}
     try:
         memory_context = memory_controller.before(output, index) if memory_controller else None
@@ -300,9 +302,19 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
             battle_task.cancel()
             await asyncio.gather(battle_task, return_exceptions=True)
         try:
-            await close_players(players)
+            if on_request is None:
+                await close_players(players)
+            else:
+                await close_players(players, cleanup_errors=cleanup_errors)
         except Exception as exc:
             state.fail("crash", f"Cleanup error: {exc}")
+            if on_request is not None:
+                cleanup_errors.append(repr(exc))
+        for message in cleanup_errors:
+            # Preserve a cap or earlier failure while making failed cleanup fatal
+            # to the comparison, even before the post-cell audit.
+            state.fail("crash", f"Cleanup error: {message}")
+            events.write({"match":index, "kind":"cleanup_error", "message":message})
         for player, handler in zip(players, handlers):
             player.logger.removeHandler(handler)
             for remaining in list(player.logger.handlers):
@@ -342,6 +354,7 @@ async def play_match(config: RunConfig, index: int, decisions: JsonlWriter, even
         labels_log.write(label)
     winner = None if state.reason else "a" if state.results.get("a") == "win" else "b" if state.results.get("b") == "win" else "draw"
     return {"schema_version": "2.0", "match": index, "status": state.reason or "completed", "winner": winner,
+            **({"cleanup_failed": True} if cleanup_errors else {}),
             "detail": state.detail, "terminal_results": state.results, "battle_tags": sorted(state.tags),
             "turns": state.turns, "seconds": time.monotonic() - start, "decisions": state.decisions,
             "invalid_actions": state.invalid_actions, "team_indices": assignments, "challenger": challenger,
@@ -455,8 +468,8 @@ async def run(config: RunConfig, output: Path, start_server: bool = False,
                 if spectator is not None:
                     await spectator.terminal(row)
                 print(f"Match {index + 1}/{config.battles}: {row['status']} winner={row['winner']} turns={row['turns']}", flush=True)
-                if row["status"] in {"crash", "cancelled", "timeout"}:
-                    abort_reason = row["detail"]
+                if row.get("cleanup_failed") or row["status"] in {"crash", "cancelled", "timeout"}:
+                    abort_reason = "Cleanup failed" if row.get("cleanup_failed") else row["detail"]
                     break
     except asyncio.CancelledError:
         abort_reason = "Run interrupted"

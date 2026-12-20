@@ -12,7 +12,7 @@ import psutil
 
 from .battle_patterns import analyze_match
 from .comparison_stats import metrics, summarize
-from .competitive import load_models
+from .competitive import GUIDED, load_models
 from .dataset import load_predictor
 from .environment import ROOT, inspect_server, sha256, source_manifest
 from .labels import read_jsonl
@@ -63,6 +63,15 @@ def inputs(spec: dict) -> tuple[dict, set[str]]:
     _, bundle = load_predictor(ROOT/"models/v4-supervised.json")
     load_checkpoint(ROOT/"runs/v5-acceptance/selected.json", bundle)
     models, provenance = load_models(spec["agents"])
+    if set(GUIDED).intersection(spec["agents"]):
+        oracle = json.loads((HOME/"oracle1.json").read_bytes())
+        if (sha256(HOME/"oracle1.json") != "52e6f86700cc3d6806ed013fa743a0691ae6039ceaa2419e60cc8ce9ea9a8838"
+                or not oracle["ok"] or oracle["compared"] != 1264
+                or any(sha256(ROOT/p) != h for p,h in oracle["sha256"].items())
+                or any(sha256(ROOT/".local/pokemon-showdown"/p) != h
+                       for p,h in oracle["engine_sha256"].items())):
+            raise ValueError("Incompatible neutral profile verification")
+        provenance["oracle_sha256"] = sha256(HOME/"oracle1.json")
     return dict(provenance=provenance, references=references), set(models.encoder.entity)
 
 
@@ -94,11 +103,20 @@ def verify_cell(path: Path, config: RunConfig, source: dict, vocab: set[str],
     if (summary["invalid_action_incidents"] or summary["unexpected_client_warning_records"]
             or summary["server_crash_reports"] or summary["completed"]+summary["truncated"] != config.battles):
         raise ValueError(f"Incomplete block or operational failure at {path.name}")
+    # Match-scoped terminal checks alone miss shutdown failures, unscoped
+    # events and exceptions on capped games.
+    from .reporting import known_gen1_warning
+    events = read_jsonl(path/"events.jsonl")
+    for event in events:
+        if (event["kind"] not in {"submitted", "terminal", "client_log"}
+                or event.get("match") not in range(config.battles)
+                or event.get("player") not in {"a", "b"}
+                or event["kind"] == "client_log" and not known_gen1_warning(event)):
+            raise ValueError(f"Unexpected comparison event: {event['kind']}")
     audit = audit_predictions(path, quarantine_clauses=True)
     excluded = audit["competition"]["excluded_clause_turn_mismatch"]
     rows = read_jsonl(path/"decisions.jsonl")
     labels = read_jsonl(path/"privileged/labels.jsonl")
-    events = read_jsonl(path/"events.jsonl")
     sent = Counter((e["match"],e["player"],e["request_id"]) for e in events if e["kind"]=="submitted")
     attempted = Counter((r["match"],r["player"],r["observation"]["request_id"]) for r in rows)
     if sent != attempted or len(sent) != len(rows):
@@ -126,7 +144,10 @@ def verify_cell(path: Path, config: RunConfig, source: dict, vocab: set[str],
     if (Counter(g["result"] for g in games) != Counter(a=summary["a_wins"], b=summary["b_wins"],
             draw=summary["draws"]-len(excluded), truncated=summary["truncated"], clause_mismatch=len(excluded))):
         raise ValueError("Terminal count mismatch")
-    return games, dict(audit=audit, score=summarize(games), summary=summary)
+    result = dict(audit=audit, score=summarize(games), summary=summary)
+    from .decision_audit import review
+    result["review"] = review([r for r in rows if r["player"]=="a"])
+    return games, result
 
 
 def check_partition(games: list[dict], prior: list[dict]) -> None:

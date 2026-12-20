@@ -85,19 +85,53 @@ def stop(proc: subprocess.Popen) -> None:
 
 def reconcile(directory: Path, entry: dict) -> None:
     calls = directory / "requests.jsonl"
-    requests = calls.read_text().splitlines() if calls.exists() else []
-    rows = [json.loads(line) for p in directory.glob("*/battles.jsonl")
-            for line in p.read_text().splitlines()]
-    counts = Counter(r["status"] for r in rows if r["status"] != "not_started")
-    entry.update(requested=len(requests), never_started=entry["reserved"]-len(requests),
-                 completed=counts["completed"], draws=sum(r["winner"] == "draw" for r in rows),
+    lines = calls.read_text().splitlines() if calls.exists() else []
+    entry.update(requested=len(lines), never_started=entry["reserved"]-len(lines))
+    requests = {(r["cell"], r["match"]) for r in map(json.loads, lines)}
+    if len(requests) != len(lines) or len(requests) > entry["reserved"]:
+        raise ValueError("Duplicate or over-budget dispatch")
+    rows, audited, quarantine = {}, set(), set()
+    pre_dispatch = 0
+    for path in directory.glob("*/battles.jsonl"):
+        cell = path.parent.name
+        for row in map(json.loads, path.read_text().splitlines()):
+            key = cell, row["match"]
+            if row["status"] == "not_started":
+                continue
+            if key not in requests:
+                # A setup or request-guard exception produces a runner crash row
+                # before battle_against. It cannot satisfy a different dispatch.
+                if row["status"] not in {"crash", "cancelled"} or row["winner"] is not None:
+                    raise ValueError("Battle outcome without dispatch")
+                pre_dispatch += 1
+                continue
+            if key in rows:
+                raise ValueError("Repeated battle outcome")
+            rows[key] = row
+        # A later failure may prevent metrics.json even after verified cells.
+        audit = directory / f"{cell}.json"
+        if audit.is_file():
+            result = json.loads(audit.read_bytes())["audit"]["competition"]
+            excluded = {(cell, i) for i in result["excluded_clause_turn_mismatch"]}
+            complete = {k for k,r in rows.items() if k[0] == cell and r["status"] == "completed"}
+            if (not excluded <= complete or any(rows[k]["winner"] != "draw" for k in excluded)
+                    or len(complete - excluded) != result["verified_terminals"]):
+                raise ValueError("Cell terminal audit mismatch")
+            audited.update(complete - excluded)
+            quarantine.update(excluded)
+    counts = Counter(r["status"] for r in rows.values())
+    entry.update(completed=counts["completed"], draws=sum(r["winner"] == "draw" for r in rows.values()),
+                 pre_dispatch_failures=pre_dispatch, quarantined=len(quarantine),
+                 scored=len(audited), scored_draws=sum(rows[k]["winner"] == "draw" for k in audited),
+                 unaudited_completed=counts["completed"]-len(audited)-len(quarantine),
                  caps=counts["truncated"], timeouts=counts["timeout"], crashes=counts["crash"],
-                 cancellations=counts["cancelled"], missing=len(requests)-sum(counts.values()),
-                 excluded=len(requests)-counts["completed"],
-                 unknown_labels=sum(r.get("labels", {}).get("unknown_intended_choices", 0) for r in rows))
+                 cancellations=counts["cancelled"], missing=len(requests - rows.keys()),
+                 excluded=len(requests)-len(audited),
+                 unknown_labels=sum(r.get("labels", {}).get("unknown_intended_choices", 0) for r in rows.values()))
     if (directory/"metrics.json").is_file():
         report = json.loads((directory/"metrics.json").read_bytes())
-        entry["excluded"] += report["excluded_terminals"]
+        if report["excluded_terminals"] != len(quarantine) or entry["unaudited_completed"]:
+            raise ValueError("Phase terminal audit mismatch")
 
 
 def supervise(phase: str, name: str, limit: int, args: list[str]) -> None:
@@ -166,8 +200,14 @@ def supervise(phase: str, name: str, limit: int, args: list[str]) -> None:
     finally:
         if proc is not None and proc.poll() is None:
             stop(proc)
+        accounting_error = None
         if name == "collect":
-            reconcile(OUT/phase, entry)
+            try:
+                reconcile(OUT/phase, entry)
+            except Exception as exc:
+                # Preserve the stopped job and its elapsed time even on torn journals.
+                job.update(state="failed", accounting_error=repr(exc))
+                accounting_error = exc
         used = size(OUT)
         elapsed = time.monotonic()-start
         job.update(seconds=elapsed, sampled_cpu_seconds=sum(cpu.values()), peak_tree_rss=peak,
@@ -179,6 +219,8 @@ def supervise(phase: str, name: str, limit: int, args: list[str]) -> None:
                     remaining_bytes=SPEC["limits"]["persistent_bytes"]-used)
         save(data)
         print(key, job, entry)
+        if accounting_error is not None and "error" not in job:
+            raise accounting_error
 
 
 def main() -> None:
