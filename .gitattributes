@@ -26,3 +26,14 @@ diagnostics/decision_*.py text eol=lf
 docs/phase8/* text eol=lf
 docs/PHASE-8AB-PLAN.md text eol=lf
 diagnostics/live_*.py text eol=lf
+# Frozen transfer panel, observer-only review and portable aggregates
+docs/phase8cd/* text eol=lf
+docs/PHASE-8CD-PLAN.md text eol=lf
+diagnostics/transfer_*.py text eol=lf
+diagnostics/transfer_teams/*.txt text eol=lf
+diagnostics/loss_*.py text eol=lf
+diagnostics/review_endgames.py text eol=lf
+# Phase 8E value calibration and paired results
+docs/phase8e/* text eol=lf
+docs/PHASE-8E-PLAN.md text eol=lf
+diagnostics/endgame_*.py text eol=lf

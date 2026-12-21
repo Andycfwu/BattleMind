@@ -1,0 +1,5743 @@
+{
+  "ledger": {
+    "version": "8e-1",
+    "state": "ok",
+    "prior": "812d04d30c7bea4a99acdabd5002eeb144fe6b4974c6b653ae96b56ca6d312e0",
+    "planned": 384,
+    "reserved": 384,
+    "requested": 384,
+    "never_started": 0,
+    "limit": 1500,
+    "fit": 300,
+    "collect": 1020,
+    "report": 150,
+    "shutdown": 30,
+    "inventory": "4a0523388615f574942d0c8cf5e361fa14df02f05e793120f01697a7ae42da20",
+    "completed": 384,
+    "draws": 2,
+    "pre_dispatch_failures": 0,
+    "quarantined": 0,
+    "scored": 384,
+    "scored_draws": 2,
+    "unaudited_completed": 0,
+    "caps": 0,
+    "timeouts": 0,
+    "crashes": 0,
+    "cancellations": 0,
+    "missing": 0,
+    "excluded": 0,
+    "unknown_labels": 0,
+    "gate": "0802f04c0146c0b244ba342fbf1bd40417101128dcad1c9b3341221c8013a49c",
+    "advanced": true,
+    "scheduled": 384,
+    "conditional_unused": 0,
+    "seconds": 582.7027209999505,
+    "sampled_cpu": 530.125,
+    "peak_tree_rss": 1670533120,
+    "bytes_before_close": 548738255,
+    "overrun": 0
+  },
+  "checks": {
+    "invalid_action_incidents": 0,
+    "unexpected_client_warning_records": 0,
+    "server_crash_reports": 0,
+    "known_gen1_annotation_warnings": 0,
+    "decisions": 25125,
+    "p1": 192,
+    "p2": 192
+  },
+  "by_arm": {
+    "search-7d": {
+      "late_games": 192,
+      "late_score": 125.0,
+      "impaired_games": 94,
+      "impaired_score": 82.0,
+      "lead_games": 106,
+      "lead_score": 93.0,
+      "attempts": 12601,
+      "unknown": 0
+    },
+    "search-8e": {
+      "late_games": 192,
+      "late_score": 122.0,
+      "impaired_games": 88,
+      "impaired_score": 76.0,
+      "lead_games": 104,
+      "lead_score": 91.0,
+      "attempts": 12524,
+      "unknown": 0
+    }
+  },
+  "breakdown": {
+    "pack": {
+      "dev2": {
+        "search-7d": {
+          "requested": 96,
+          "scored": 96,
+          "wins": 57,
+          "losses": 39,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.59375,
+          "win_rate": 0.59375,
+          "bounds": [
+            0.59375,
+            0.59375
+          ]
+        },
+        "search-8e": {
+          "requested": 96,
+          "scored": 96,
+          "wins": 58,
+          "losses": 38,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.6041666666666666,
+          "win_rate": 0.6041666666666666,
+          "bounds": [
+            0.6041666666666666,
+            0.6041666666666666
+          ]
+        }
+      },
+      "transfer": {
+        "search-7d": {
+          "requested": 96,
+          "scored": 96,
+          "wins": 68,
+          "losses": 28,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.7083333333333334,
+          "win_rate": 0.7083333333333334,
+          "bounds": [
+            0.7083333333333334,
+            0.7083333333333334
+          ]
+        },
+        "search-8e": {
+          "requested": 96,
+          "scored": 96,
+          "wins": 63,
+          "losses": 31,
+          "draws": 2,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.6666666666666666,
+          "win_rate": 0.65625,
+          "bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ]
+        }
+      }
+    },
+    "foe": {
+      "finisher": {
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 34,
+          "losses": 14,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.7083333333333334,
+          "win_rate": 0.7083333333333334,
+          "bounds": [
+            0.7083333333333334,
+            0.7083333333333334
+          ]
+        },
+        "search-8e": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 35,
+          "losses": 13,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.7291666666666666,
+          "win_rate": 0.7291666666666666,
+          "bounds": [
+            0.7291666666666666,
+            0.7291666666666666
+          ]
+        }
+      },
+      "pivot": {
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 36,
+          "losses": 12,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.75,
+          "win_rate": 0.75,
+          "bounds": [
+            0.75,
+            0.75
+          ]
+        },
+        "search-8e": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 31,
+          "losses": 17,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.6458333333333334,
+          "win_rate": 0.6458333333333334,
+          "bounds": [
+            0.6458333333333334,
+            0.6458333333333334
+          ]
+        }
+      },
+      "relay": {
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 27,
+          "losses": 21,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5625,
+          "win_rate": 0.5625,
+          "bounds": [
+            0.5625,
+            0.5625
+          ]
+        },
+        "search-8e": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 24,
+          "losses": 23,
+          "draws": 1,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5104166666666666,
+          "win_rate": 0.5,
+          "bounds": [
+            0.5104166666666666,
+            0.5104166666666666
+          ]
+        }
+      },
+      "tempo": {
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 28,
+          "losses": 20,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5833333333333334,
+          "win_rate": 0.5833333333333334,
+          "bounds": [
+            0.5833333333333334,
+            0.5833333333333334
+          ]
+        },
+        "search-8e": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 31,
+          "losses": 16,
+          "draws": 1,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.65625,
+          "win_rate": 0.6458333333333334,
+          "bounds": [
+            0.65625,
+            0.65625
+          ]
+        }
+      }
+    }
+  },
+  "calibration": {
+    "late": {
+      "original": {
+        "delta": -0.04612859083845779,
+        "interval": [
+          -0.0766327800608221,
+          -0.016638382030991983
+        ],
+        "n": 192
+      },
+      "scalar": {
+        "delta": -0.01236094857854643,
+        "interval": [
+          -0.04042091773985544,
+          0.015297115204194942
+        ],
+        "n": 192
+      },
+      "capacity": {
+        "delta": -0.019764078678503907,
+        "interval": [
+          -0.04952021447060026,
+          0.009082713564218206
+        ],
+        "n": 192
+      }
+    },
+    "all": {
+      "original": {
+        "delta": -0.09257277718749012,
+        "interval": [
+          -0.12992430354533752,
+          -0.05627638076773877
+        ],
+        "n": 192
+      },
+      "scalar": {
+        "delta": -0.04158324000080565,
+        "interval": [
+          -0.07761198556142929,
+          -0.006606860031545253
+        ],
+        "n": 192
+      },
+      "capacity": {
+        "delta": -0.03835756350330999,
+        "interval": [
+          -0.07422935565843816,
+          -0.00355156887461574
+        ],
+        "n": 192
+      }
+    },
+    "impaired": {
+      "original": {
+        "delta": -0.009806419995129816,
+        "interval": [
+          -0.06462881804197931,
+          0.04051053942260406
+        ],
+        "n": 94
+      },
+      "scalar": {
+        "delta": 0.01815679137512368,
+        "interval": [
+          -0.03325019789275624,
+          0.06843350571337654
+        ],
+        "n": 94
+      },
+      "capacity": {
+        "delta": 0.02747152284128083,
+        "interval": [
+          -0.019975957733429292,
+          0.0734606676706333
+        ],
+        "n": 94
+      }
+    },
+    "first_impaired": {
+      "original": {
+        "delta": -0.03373020919079476,
+        "interval": [
+          -0.0897116629411418,
+          0.0173614985777735
+        ],
+        "n": 94
+      },
+      "scalar": {
+        "delta": -0.00046352244837731624,
+        "interval": [
+          -0.05306225138990888,
+          0.05072973928922118
+        ],
+        "n": 94
+      },
+      "capacity": {
+        "delta": 0.014320876948042426,
+        "interval": [
+          -0.03504496897956982,
+          0.0626015433072679
+        ],
+        "n": 94
+      }
+    },
+    "late_novel": {
+      "original": {
+        "delta": -0.04612859083845779,
+        "interval": [
+          -0.0766327800608221,
+          -0.016638382030991983
+        ],
+        "n": 192
+      },
+      "scalar": {
+        "delta": -0.01236094857854643,
+        "interval": [
+          -0.04042091773985544,
+          0.015297115204194942
+        ],
+        "n": 192
+      },
+      "capacity": {
+        "delta": -0.019764078678503907,
+        "interval": [
+          -0.04952021447060026,
+          0.009082713564218206
+        ],
+        "n": 192
+      }
+    }
+  },
+  "times": {
+    "status": "audited",
+    "requested": 384,
+    "cleanup": true,
+    "offline": 43.11046419997001,
+    "collection": 471.74534119997406,
+    "report_before_hashing": 64.49793660000432
+  },
+  "gate": {
+    "advanced": true,
+    "slots": 384,
+    "training": "8357c3112bf10985ecf5adab5883b72c27524bbc515d8b4f180db1737378ee1a",
+    "checkpoint": "0b71949eca41814354b026cc43c57f1b8b13e94db1aa11983d7dddf50ff30077",
+    "inventory": "9ba516180d9467e4c2d1439fbcce73eb5cd80452ae047591a445caba5d7524cc"
+  },
+  "counts": {
+    "games": 1032,
+    "decisions": 36949,
+    "positions": 32797,
+    "forced_or_missing_active": 4152
+  },
+  "folds": {
+    "dev1": {
+      "fit_games": 576,
+      "test_games": 456,
+      "repeated": 0
+    },
+    "dev2": {
+      "fit_games": 768,
+      "test_games": 264,
+      "repeated": 0
+    },
+    "dev3": {
+      "fit_games": 912,
+      "test_games": 120,
+      "repeated": 0
+    },
+    "transfer": {
+      "fit_games": 840,
+      "test_games": 192,
+      "repeated": 0
+    }
+  },
+  "inputs": {
+    "switch-7-1": [
+      360,
+      "3c23318f5ca91bef034a5d54a2b296347db28d64959fab6482e00d3a11a9c250"
+    ],
+    "live-8ab-2": [
+      288,
+      "a869cdf9b722ac09a636328fafc91dcc4a868c0e8089d91597e8654d7d1a7b3c"
+    ],
+    "transfer-8cd-1": [
+      384,
+      "b387ea4db7d055f0bbc01f82a9cdcc838110016706c070e61fe102ba96d0c18f"
+    ]
+  },
+  "versions": {
+    "python": "3.14.3",
+    "node": "v24.19.0",
+    "poke_env": "0.16.1",
+    "showdown_commit": "2f5b273925862ac242b419086c1e7a8868b51da1",
+    "showdown_version": "0.11.11"
+  },
+  "development": {
+    "all": {
+      "games": 1032,
+      "positions": 32797,
+      "score": 0.5775193798449613,
+      "original": {
+        "mean": 0.523644084914142,
+        "bias": -0.053875294930819176,
+        "log_loss": 0.48676946115163333,
+        "brier": 0.16204413785692148,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 6583,
+            "games": 575,
+            "predicted": 0.08896337269636999,
+            "score": 0.11482500112164724
+          },
+          {
+            "bin": 1,
+            "positions": 5500,
+            "games": 788,
+            "predicted": 0.30237145992381126,
+            "score": 0.39031297182060254
+          },
+          {
+            "bin": 2,
+            "positions": 7180,
+            "games": 1025,
+            "predicted": 0.5028778441464118,
+            "score": 0.5854018167989951
+          },
+          {
+            "bin": 3,
+            "positions": 6296,
+            "games": 852,
+            "predicted": 0.6967399835031765,
+            "score": 0.7612824077870621
+          },
+          {
+            "bin": 4,
+            "positions": 7238,
+            "games": 682,
+            "predicted": 0.9105853325426312,
+            "score": 0.9277700153054836
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5739215208389099,
+        "bias": -0.0035978590060513874,
+        "log_loss": 0.47945422535714605,
+        "brier": 0.15866209054660713,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 5336,
+            "games": 522,
+            "predicted": 0.09073147703436543,
+            "score": 0.0932994995000877
+          },
+          {
+            "bin": 1,
+            "positions": 4745,
+            "games": 717,
+            "predicted": 0.30341058871645765,
+            "score": 0.32515227794651785
+          },
+          {
+            "bin": 2,
+            "positions": 6349,
+            "games": 932,
+            "predicted": 0.5104319897356991,
+            "score": 0.5252470709986575
+          },
+          {
+            "bin": 3,
+            "positions": 7549,
+            "games": 960,
+            "predicted": 0.6987052259449656,
+            "score": 0.6959835172900034
+          },
+          {
+            "bin": 4,
+            "positions": 8818,
+            "games": 740,
+            "predicted": 0.9133551557613191,
+            "score": 0.9065689510232923
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5757027875350718,
+        "bias": -0.0018165923098895191,
+        "log_loss": 0.4779160263379848,
+        "brier": 0.1580908216147681,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 5616,
+            "games": 525,
+            "predicted": 0.08599673590876265,
+            "score": 0.09145875408136242
+          },
+          {
+            "bin": 1,
+            "positions": 4559,
+            "games": 706,
+            "predicted": 0.3026027494533552,
+            "score": 0.330168063369607
+          },
+          {
+            "bin": 2,
+            "positions": 6195,
+            "games": 878,
+            "predicted": 0.5095094223081629,
+            "score": 0.5174685425626775
+          },
+          {
+            "bin": 3,
+            "positions": 7724,
+            "games": 1001,
+            "predicted": 0.6969202127673693,
+            "score": 0.6883073904458363
+          },
+          {
+            "bin": 4,
+            "positions": 8703,
+            "games": 739,
+            "predicted": 0.9150824434458906,
+            "score": 0.9082369281134144
+          }
+        ]
+      }
+    },
+    "late": {
+      "games": 1032,
+      "positions": 14787,
+      "score": 0.5775193798449613,
+      "original": {
+        "mean": 0.5535113527556903,
+        "bias": -0.024008027089270977,
+        "log_loss": 0.29216261629999457,
+        "brier": 0.08860615859662142,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3860,
+            "games": 482,
+            "predicted": 0.0626426203221191,
+            "score": 0.04700354810787374
+          },
+          {
+            "bin": 1,
+            "positions": 1757,
+            "games": 370,
+            "predicted": 0.2917066469870214,
+            "score": 0.3220704985043188
+          },
+          {
+            "bin": 2,
+            "positions": 2053,
+            "games": 367,
+            "predicted": 0.5026785017300841,
+            "score": 0.5379219118313746
+          },
+          {
+            "bin": 3,
+            "positions": 2159,
+            "games": 459,
+            "predicted": 0.7088298767077954,
+            "score": 0.7983584276197916
+          },
+          {
+            "bin": 4,
+            "positions": 4958,
+            "games": 625,
+            "predicted": 0.9317019542310914,
+            "score": 0.9607212387888112
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5864644359943054,
+        "bias": 0.008945056149344198,
+        "log_loss": 0.29035340161466633,
+        "brier": 0.08799865955905038,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3278,
+            "games": 461,
+            "predicted": 0.06587392626041907,
+            "score": 0.034588909680796
+          },
+          {
+            "bin": 1,
+            "positions": 1715,
+            "games": 360,
+            "predicted": 0.29437257380196274,
+            "score": 0.26355394767304824
+          },
+          {
+            "bin": 2,
+            "positions": 1832,
+            "games": 345,
+            "predicted": 0.5063690789695933,
+            "score": 0.44816322640643996
+          },
+          {
+            "bin": 3,
+            "positions": 2411,
+            "games": 441,
+            "predicted": 0.7100769369571619,
+            "score": 0.7212744684072687
+          },
+          {
+            "bin": 4,
+            "positions": 5551,
+            "games": 656,
+            "predicted": 0.9384446291752198,
+            "score": 0.9507588627266321
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5764747747685104,
+        "bias": -0.001044605076450765,
+        "log_loss": 0.28870356337235936,
+        "brier": 0.08766759163015243,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3612,
+            "games": 480,
+            "predicted": 0.06175606599288053,
+            "score": 0.04329577764743052
+          },
+          {
+            "bin": 1,
+            "positions": 1648,
+            "games": 367,
+            "predicted": 0.2882368414809286,
+            "score": 0.28716142907833764
+          },
+          {
+            "bin": 2,
+            "positions": 1933,
+            "games": 349,
+            "predicted": 0.5043568176441209,
+            "score": 0.4906901069185935
+          },
+          {
+            "bin": 3,
+            "positions": 2229,
+            "games": 431,
+            "predicted": 0.7102697876611945,
+            "score": 0.7329673881190792
+          },
+          {
+            "bin": 4,
+            "positions": 5365,
+            "games": 649,
+            "predicted": 0.9430902766313031,
+            "score": 0.9543297128175314
+          }
+        ]
+      }
+    },
+    "lead": {
+      "games": 500,
+      "positions": 4315,
+      "score": 0.842,
+      "original": {
+        "mean": 0.8619504186788104,
+        "bias": 0.019950418678810405,
+        "log_loss": 0.3464454723690474,
+        "brier": 0.10738948525344504,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 8,
+            "games": 6,
+            "predicted": 0.16143118237596868,
+            "score": 0.45788335941766906
+          },
+          {
+            "bin": 1,
+            "positions": 59,
+            "games": 27,
+            "predicted": 0.33067460616456207,
+            "score": 0.30659676443275213
+          },
+          {
+            "bin": 2,
+            "positions": 204,
+            "games": 81,
+            "predicted": 0.519480031829458,
+            "score": 0.47323275170920415
+          },
+          {
+            "bin": 3,
+            "positions": 568,
+            "games": 226,
+            "predicted": 0.7183484761530398,
+            "score": 0.6858853502723918
+          },
+          {
+            "bin": 4,
+            "positions": 3476,
+            "games": 440,
+            "predicted": 0.9324695463502103,
+            "score": 0.9169565129649002
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.8912945596813369,
+        "bias": 0.04929455968133688,
+        "log_loss": 0.3607495293579669,
+        "brier": 0.11134961750701741,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 3,
+            "predicted": 0.16992650201305678,
+            "score": 1.0
+          },
+          {
+            "bin": 1,
+            "positions": 32,
+            "games": 15,
+            "predicted": 0.306277352912537,
+            "score": 0.4847833667197975
+          },
+          {
+            "bin": 2,
+            "positions": 138,
+            "games": 53,
+            "predicted": 0.5219767720079977,
+            "score": 0.4059162231398999
+          },
+          {
+            "bin": 3,
+            "positions": 453,
+            "games": 168,
+            "predicted": 0.7203875899651796,
+            "score": 0.5794899530696387
+          },
+          {
+            "bin": 4,
+            "positions": 3688,
+            "games": 460,
+            "predicted": 0.9400746868006328,
+            "score": 0.906718379088723
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.901273005272657,
+        "bias": 0.059273005272657095,
+        "log_loss": 0.37187808769503905,
+        "brier": 0.11388644336089877,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 5,
+            "games": 4,
+            "predicted": 0.1580753164255174,
+            "score": 0.5202492211838005
+          },
+          {
+            "bin": 1,
+            "positions": 37,
+            "games": 17,
+            "predicted": 0.31127817608632435,
+            "score": 0.436295415600948
+          },
+          {
+            "bin": 2,
+            "positions": 131,
+            "games": 43,
+            "predicted": 0.5254668435279042,
+            "score": 0.3906582593698231
+          },
+          {
+            "bin": 3,
+            "positions": 391,
+            "games": 143,
+            "predicted": 0.7127066003478483,
+            "score": 0.5824153260617541
+          },
+          {
+            "bin": 4,
+            "positions": 3751,
+            "games": 467,
+            "predicted": 0.9435242555337664,
+            "score": 0.8940706557549772
+          }
+        ]
+      }
+    },
+    "impaired": {
+      "games": 445,
+      "positions": 3630,
+      "score": 0.8471910112359551,
+      "original": {
+        "mean": 0.8531580337397504,
+        "bias": 0.005967022503795358,
+        "log_loss": 0.332371692911446,
+        "brier": 0.10247381278885526,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 8,
+            "games": 6,
+            "predicted": 0.16145941528976301,
+            "score": 0.45835860022950126
+          },
+          {
+            "bin": 1,
+            "positions": 59,
+            "games": 27,
+            "predicted": 0.32954127788469145,
+            "score": 0.3033793711984432
+          },
+          {
+            "bin": 2,
+            "positions": 197,
+            "games": 79,
+            "predicted": 0.5179188924891154,
+            "score": 0.47441250059907847
+          },
+          {
+            "bin": 3,
+            "positions": 536,
+            "games": 210,
+            "predicted": 0.717528411456617,
+            "score": 0.7141132639375651
+          },
+          {
+            "bin": 4,
+            "positions": 2830,
+            "games": 390,
+            "predicted": 0.9296570646803446,
+            "score": 0.9264543047549155
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.8837992944457691,
+        "bias": 0.03660828320981409,
+        "log_loss": 0.34185340658208635,
+        "brier": 0.10540128907655574,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 3,
+            "predicted": 0.16992650201305678,
+            "score": 1.0
+          },
+          {
+            "bin": 1,
+            "positions": 32,
+            "games": 15,
+            "predicted": 0.30644395197733276,
+            "score": 0.47038415729381156
+          },
+          {
+            "bin": 2,
+            "positions": 136,
+            "games": 52,
+            "predicted": 0.5233176795422914,
+            "score": 0.4343081036089664
+          },
+          {
+            "bin": 3,
+            "positions": 433,
+            "games": 160,
+            "predicted": 0.7185452896022857,
+            "score": 0.5917542671407734
+          },
+          {
+            "bin": 4,
+            "positions": 3025,
+            "games": 405,
+            "predicted": 0.9379961022195493,
+            "score": 0.9182480134856297
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.8935438737517803,
+        "bias": 0.04635286251582535,
+        "log_loss": 0.3472802039981038,
+        "brier": 0.10679064265457394,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 5,
+            "games": 4,
+            "predicted": 0.1580753164255174,
+            "score": 0.5202492211838005
+          },
+          {
+            "bin": 1,
+            "positions": 37,
+            "games": 17,
+            "predicted": 0.30899568613083733,
+            "score": 0.4251798852461972
+          },
+          {
+            "bin": 2,
+            "positions": 130,
+            "games": 42,
+            "predicted": 0.5251718886035502,
+            "score": 0.38784617969571195
+          },
+          {
+            "bin": 3,
+            "positions": 376,
+            "games": 139,
+            "predicted": 0.7086767974092754,
+            "score": 0.5811444587082085
+          },
+          {
+            "bin": 4,
+            "positions": 3082,
+            "games": 411,
+            "predicted": 0.9411138750227535,
+            "score": 0.9082315633753651
+          }
+        ]
+      }
+    },
+    "healthy": {
+      "games": 172,
+      "positions": 685,
+      "score": 0.8895348837209303,
+      "original": {
+        "mean": 0.9045615697327587,
+        "bias": 0.015026686011828397,
+        "log_loss": 0.3257789045481458,
+        "brier": 0.09458000997300432,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 7,
+            "games": 4,
+            "predicted": 0.5633598443464185,
+            "score": 1.0
+          },
+          {
+            "bin": 3,
+            "positions": 32,
+            "games": 21,
+            "predicted": 0.7214498806059937,
+            "score": 0.676062263357173
+          },
+          {
+            "bin": 4,
+            "positions": 646,
+            "games": 157,
+            "predicted": 0.9285942109753205,
+            "score": 0.9090916757322
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.9283391891821161,
+        "bias": 0.03880430546118587,
+        "log_loss": 0.3373633177218258,
+        "brier": 0.09589727775976185,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 2,
+            "games": 2,
+            "predicted": 0.5914377242467859,
+            "score": 1.0
+          },
+          {
+            "bin": 3,
+            "positions": 20,
+            "games": 12,
+            "predicted": 0.7117287026602347,
+            "score": 0.6711119548194202
+          },
+          {
+            "bin": 4,
+            "positions": 663,
+            "games": 165,
+            "predicted": 0.9410944892828653,
+            "score": 0.9015914180048298
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.9405348086373333,
+        "bias": 0.05099992491640335,
+        "log_loss": 0.35477230528346704,
+        "brier": 0.09871558625221243,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 1,
+            "games": 1,
+            "predicted": 0.5777961166246699,
+            "score": 1.0
+          },
+          {
+            "bin": 3,
+            "positions": 15,
+            "games": 9,
+            "predicted": 0.7390694859692489,
+            "score": 0.8499415356632455
+          },
+          {
+            "bin": 4,
+            "positions": 669,
+            "games": 167,
+            "predicted": 0.9491042737844045,
+            "score": 0.8909988884927542
+          }
+        ]
+      }
+    },
+    "disabled": {
+      "games": 313,
+      "positions": 2727,
+      "score": 0.8178913738019169,
+      "original": {
+        "mean": 0.8356504818534234,
+        "bias": 0.0177591080515064,
+        "log_loss": 0.3589861769348589,
+        "brier": 0.1133454783821577,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 8,
+            "games": 6,
+            "predicted": 0.1614885867434638,
+            "score": 0.4588496393563898
+          },
+          {
+            "bin": 1,
+            "positions": 55,
+            "games": 24,
+            "predicted": 0.3055041215209405,
+            "score": 0.3187673072342722
+          },
+          {
+            "bin": 2,
+            "positions": 183,
+            "games": 69,
+            "predicted": 0.5165053808940752,
+            "score": 0.41443612302394445
+          },
+          {
+            "bin": 3,
+            "positions": 431,
+            "games": 163,
+            "predicted": 0.7129782154152725,
+            "score": 0.7062926740181074
+          },
+          {
+            "bin": 4,
+            "positions": 2050,
+            "games": 264,
+            "predicted": 0.9318981151536545,
+            "score": 0.9203145184554427
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.8685496260101335,
+        "bias": 0.05065825220821666,
+        "log_loss": 0.3737375821672191,
+        "brier": 0.11822566026997063,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 3,
+            "predicted": 0.16992650201305678,
+            "score": 1.0
+          },
+          {
+            "bin": 1,
+            "positions": 32,
+            "games": 15,
+            "predicted": 0.3057364260598778,
+            "score": 0.3527930149915387
+          },
+          {
+            "bin": 2,
+            "positions": 126,
+            "games": 45,
+            "predicted": 0.5254526489816733,
+            "score": 0.4044822620099756
+          },
+          {
+            "bin": 3,
+            "positions": 373,
+            "games": 132,
+            "predicted": 0.7162412761457685,
+            "score": 0.5821081247632381
+          },
+          {
+            "bin": 4,
+            "positions": 2192,
+            "games": 276,
+            "predicted": 0.9384230774237637,
+            "score": 0.9099220787414393
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.875150683832997,
+        "bias": 0.05725931003107996,
+        "log_loss": 0.3779126252810726,
+        "brier": 0.11961018287705875,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 5,
+            "games": 4,
+            "predicted": 0.1580753164255174,
+            "score": 0.5202492211838005
+          },
+          {
+            "bin": 1,
+            "positions": 37,
+            "games": 17,
+            "predicted": 0.29893072096825635,
+            "score": 0.3298038216579821
+          },
+          {
+            "bin": 2,
+            "positions": 124,
+            "games": 39,
+            "predicted": 0.5285792976753073,
+            "score": 0.43042221721688206
+          },
+          {
+            "bin": 3,
+            "positions": 333,
+            "games": 121,
+            "predicted": 0.7095473024265392,
+            "score": 0.5308517730244192
+          },
+          {
+            "bin": 4,
+            "positions": 2228,
+            "games": 278,
+            "predicted": 0.9407183742989106,
+            "score": 0.9083026446807861
+          }
+        ]
+      }
+    },
+    "wounded": {
+      "games": 366,
+      "positions": 2123,
+      "score": 0.8510928961748634,
+      "original": {
+        "mean": 0.8338716514022867,
+        "bias": -0.017221244772576607,
+        "log_loss": 0.34389249450126513,
+        "brier": 0.10580380277706507,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 6,
+            "games": 5,
+            "predicted": 0.14913083784133666,
+            "score": 0.6537250786988457
+          },
+          {
+            "bin": 1,
+            "positions": 37,
+            "games": 22,
+            "predicted": 0.330153862931861,
+            "score": 0.30523963430811146
+          },
+          {
+            "bin": 2,
+            "positions": 149,
+            "games": 68,
+            "predicted": 0.5200094454832539,
+            "score": 0.5716978925807469
+          },
+          {
+            "bin": 3,
+            "positions": 362,
+            "games": 163,
+            "predicted": 0.725852906249125,
+            "score": 0.7494704993826229
+          },
+          {
+            "bin": 4,
+            "positions": 1569,
+            "games": 295,
+            "predicted": 0.9216251525522072,
+            "score": 0.9313402817060307
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.8680489799289893,
+        "bias": 0.016956083754125897,
+        "log_loss": 0.3460749859640528,
+        "brier": 0.10642843595528044,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 3,
+            "predicted": 0.1694699413720821,
+            "score": 1.0
+          },
+          {
+            "bin": 1,
+            "positions": 18,
+            "games": 12,
+            "predicted": 0.30814249065225313,
+            "score": 0.41226491217180805
+          },
+          {
+            "bin": 2,
+            "positions": 102,
+            "games": 44,
+            "predicted": 0.5268905539715825,
+            "score": 0.4829000789733742
+          },
+          {
+            "bin": 3,
+            "positions": 290,
+            "games": 126,
+            "predicted": 0.7192248977703188,
+            "score": 0.6433812500819093
+          },
+          {
+            "bin": 4,
+            "positions": 1709,
+            "games": 320,
+            "predicted": 0.9284557794012931,
+            "score": 0.9223217588742413
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.8786410202552452,
+        "bias": 0.027548124080381847,
+        "log_loss": 0.35003420228045656,
+        "brier": 0.10767496550962737,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 5,
+            "games": 4,
+            "predicted": 0.13223185813962157,
+            "score": 0.7478991596638656
+          },
+          {
+            "bin": 1,
+            "positions": 22,
+            "games": 14,
+            "predicted": 0.32162574340738764,
+            "score": 0.36766922523943146
+          },
+          {
+            "bin": 2,
+            "positions": 96,
+            "games": 34,
+            "predicted": 0.5262035643485492,
+            "score": 0.49667643631069514
+          },
+          {
+            "bin": 3,
+            "positions": 258,
+            "games": 111,
+            "predicted": 0.7090540608829278,
+            "score": 0.6262344728865343
+          },
+          {
+            "bin": 4,
+            "positions": 1742,
+            "games": 327,
+            "predicted": 0.9328907969924782,
+            "score": 0.9119362515073646
+          }
+        ]
+      }
+    },
+    "paralyzed": {
+      "games": 300,
+      "positions": 2168,
+      "score": 0.815,
+      "original": {
+        "mean": 0.8339576604468498,
+        "bias": 0.018957660446849794,
+        "log_loss": 0.38038828144653875,
+        "brier": 0.12107645374959013,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 7,
+            "games": 5,
+            "predicted": 0.16674524343740332,
+            "score": 0.29635561688391693
+          },
+          {
+            "bin": 1,
+            "positions": 50,
+            "games": 21,
+            "predicted": 0.31406047979406493,
+            "score": 0.29220915901969
+          },
+          {
+            "bin": 2,
+            "positions": 148,
+            "games": 59,
+            "predicted": 0.5170828716826916,
+            "score": 0.5236170707531205
+          },
+          {
+            "bin": 3,
+            "positions": 328,
+            "games": 131,
+            "predicted": 0.7128824060629279,
+            "score": 0.6735660359454008
+          },
+          {
+            "bin": 4,
+            "positions": 1635,
+            "games": 251,
+            "predicted": 0.9246747274510267,
+            "score": 0.9076876317894776
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.8674624352375059,
+        "bias": 0.052462435237505954,
+        "log_loss": 0.3958994807338703,
+        "brier": 0.1255099656823537,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3,
+            "games": 2,
+            "predicted": 0.1702157093155577,
+            "score": 1.0
+          },
+          {
+            "bin": 1,
+            "positions": 29,
+            "games": 12,
+            "predicted": 0.3014688241170111,
+            "score": 0.31359196740951
+          },
+          {
+            "bin": 2,
+            "positions": 107,
+            "games": 42,
+            "predicted": 0.5304359002445751,
+            "score": 0.46251741675976676
+          },
+          {
+            "bin": 3,
+            "positions": 279,
+            "games": 108,
+            "predicted": 0.7132632989377441,
+            "score": 0.5751404979665312
+          },
+          {
+            "bin": 4,
+            "positions": 1750,
+            "games": 263,
+            "predicted": 0.9328890707114,
+            "score": 0.8972973987899951
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.8768418988889137,
+        "bias": 0.06184189888891382,
+        "log_loss": 0.40404856121014743,
+        "brier": 0.12654003555134133,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 3,
+            "predicted": 0.165778667435485,
+            "score": 0.3089005235602094
+          },
+          {
+            "bin": 1,
+            "positions": 32,
+            "games": 15,
+            "predicted": 0.31661785874632814,
+            "score": 0.3082061210727163
+          },
+          {
+            "bin": 2,
+            "positions": 106,
+            "games": 37,
+            "predicted": 0.5365318236892058,
+            "score": 0.39101420506392415
+          },
+          {
+            "bin": 3,
+            "positions": 248,
+            "games": 87,
+            "predicted": 0.7070509818711836,
+            "score": 0.6070620721197822
+          },
+          {
+            "bin": 4,
+            "positions": 1778,
+            "games": 266,
+            "predicted": 0.937756368592705,
+            "score": 0.8861870922041805
+          }
+        ]
+      }
+    },
+    "late_threat": {
+      "games": 776,
+      "positions": 2104,
+      "score": 0.46134020618556704,
+      "original": {
+        "mean": 0.42539590108555203,
+        "bias": -0.03594430510001486,
+        "log_loss": 0.28924627502241207,
+        "brier": 0.0872285703125554,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 836,
+            "games": 399,
+            "predicted": 0.05535703311527122,
+            "score": 0.04072144116483205
+          },
+          {
+            "bin": 1,
+            "positions": 269,
+            "games": 163,
+            "predicted": 0.29238562097551807,
+            "score": 0.28861380288347904
+          },
+          {
+            "bin": 2,
+            "positions": 258,
+            "games": 159,
+            "predicted": 0.500863734846711,
+            "score": 0.6269976532129979
+          },
+          {
+            "bin": 3,
+            "positions": 264,
+            "games": 179,
+            "predicted": 0.7048906233506868,
+            "score": 0.8370271410849224
+          },
+          {
+            "bin": 4,
+            "positions": 477,
+            "games": 244,
+            "predicted": 0.9119526042970025,
+            "score": 0.9623067814767978
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.460512745458379,
+        "bias": -0.0008274607271879992,
+        "log_loss": 0.2836616441147607,
+        "brier": 0.08471123005987878,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 760,
+            "games": 371,
+            "predicted": 0.0582580655118821,
+            "score": 0.02354515571101097
+          },
+          {
+            "bin": 1,
+            "positions": 256,
+            "games": 159,
+            "predicted": 0.2929533322126142,
+            "score": 0.23693819985860093
+          },
+          {
+            "bin": 2,
+            "positions": 256,
+            "games": 156,
+            "predicted": 0.5073327897406192,
+            "score": 0.5170482782926872
+          },
+          {
+            "bin": 3,
+            "positions": 283,
+            "games": 175,
+            "predicted": 0.7108918153483399,
+            "score": 0.7768599489349467
+          },
+          {
+            "bin": 4,
+            "positions": 549,
+            "games": 278,
+            "predicted": 0.9212265985838585,
+            "score": 0.957408935311156
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.440222694298645,
+        "bias": -0.02111751188692201,
+        "log_loss": 0.28161508772294097,
+        "brier": 0.08488360043240732,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 844,
+            "games": 402,
+            "predicted": 0.055421790158936536,
+            "score": 0.04041198161508832
+          },
+          {
+            "bin": 1,
+            "positions": 258,
+            "games": 157,
+            "predicted": 0.29546152566387973,
+            "score": 0.2788912083559251
+          },
+          {
+            "bin": 2,
+            "positions": 241,
+            "games": 152,
+            "predicted": 0.5025407712260712,
+            "score": 0.588299388314869
+          },
+          {
+            "bin": 3,
+            "positions": 241,
+            "games": 153,
+            "predicted": 0.7043221711162886,
+            "score": 0.8006060485736582
+          },
+          {
+            "bin": 4,
+            "positions": 520,
+            "games": 267,
+            "predicted": 0.9276873002032572,
+            "score": 0.9646357127778712
+          }
+        ]
+      }
+    },
+    "late_switch": {
+      "games": 304,
+      "positions": 403,
+      "score": 0.6726973684210527,
+      "original": {
+        "mean": 0.6365696606954094,
+        "bias": -0.036127707725643256,
+        "log_loss": 0.3742833241256818,
+        "brier": 0.11726555921253717,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 52,
+            "games": 49,
+            "predicted": 0.0672103189023154,
+            "score": 0.041237113402061855
+          },
+          {
+            "bin": 1,
+            "positions": 41,
+            "games": 39,
+            "predicted": 0.29774051261462753,
+            "score": 0.4460431654676259
+          },
+          {
+            "bin": 2,
+            "positions": 47,
+            "games": 33,
+            "predicted": 0.5123248389978589,
+            "score": 0.5958096900916631
+          },
+          {
+            "bin": 3,
+            "positions": 76,
+            "games": 59,
+            "predicted": 0.7041343168033811,
+            "score": 0.7599854756717502
+          },
+          {
+            "bin": 4,
+            "positions": 187,
+            "games": 143,
+            "predicted": 0.9216452025842892,
+            "score": 0.933774834437086
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.6741560625816068,
+        "bias": 0.0014586941605541344,
+        "log_loss": 0.3705791270063673,
+        "brier": 0.11532884872683088,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 49,
+            "games": 46,
+            "predicted": 0.07622484958968169,
+            "score": 0.02197802197802198
+          },
+          {
+            "bin": 1,
+            "positions": 31,
+            "games": 29,
+            "predicted": 0.3195873590923305,
+            "score": 0.37037037037037035
+          },
+          {
+            "bin": 2,
+            "positions": 32,
+            "games": 30,
+            "predicted": 0.5020781631792791,
+            "score": 0.6001489203276247
+          },
+          {
+            "bin": 3,
+            "positions": 85,
+            "games": 57,
+            "predicted": 0.7126598683340848,
+            "score": 0.6489584617280908
+          },
+          {
+            "bin": 4,
+            "positions": 206,
+            "games": 159,
+            "predicted": 0.9293904864734656,
+            "score": 0.9387201735357916
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.6743639664559711,
+        "bias": 0.0016665980349184746,
+        "log_loss": 0.37140115509709304,
+        "brier": 0.11589240500969829,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 50,
+            "games": 47,
+            "predicted": 0.07416091457231161,
+            "score": 0.021505376344086023
+          },
+          {
+            "bin": 1,
+            "positions": 32,
+            "games": 30,
+            "predicted": 0.30961998932219587,
+            "score": 0.3925233644859813
+          },
+          {
+            "bin": 2,
+            "positions": 44,
+            "games": 31,
+            "predicted": 0.5065591266391715,
+            "score": 0.5697211155378487
+          },
+          {
+            "bin": 3,
+            "positions": 72,
+            "games": 55,
+            "predicted": 0.7231055253494023,
+            "score": 0.6817453963170538
+          },
+          {
+            "bin": 4,
+            "positions": 205,
+            "games": 160,
+            "predicted": 0.9357282599264,
+            "score": 0.9349593495934959
+          }
+        ]
+      }
+    },
+    "late_stay": {
+      "games": 1032,
+      "positions": 14383,
+      "score": 0.5775193798449613,
+      "original": {
+        "mean": 0.5540777911652249,
+        "bias": -0.023441588679736267,
+        "log_loss": 0.28943037119510157,
+        "brier": 0.0876339097370673,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3808,
+            "games": 481,
+            "predicted": 0.06261001156250301,
+            "score": 0.047268676028647295
+          },
+          {
+            "bin": 1,
+            "positions": 1716,
+            "games": 362,
+            "predicted": 0.2917935040219783,
+            "score": 0.31585735228439643
+          },
+          {
+            "bin": 2,
+            "positions": 2005,
+            "games": 359,
+            "predicted": 0.5023994979973376,
+            "score": 0.5348278455795409
+          },
+          {
+            "bin": 3,
+            "positions": 2083,
+            "games": 449,
+            "predicted": 0.7091085196420882,
+            "score": 0.7999216070917511
+          },
+          {
+            "bin": 4,
+            "positions": 4771,
+            "games": 624,
+            "predicted": 0.9319637097474133,
+            "score": 0.9613489130575155
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5868223824768946,
+        "bias": 0.009303002631933413,
+        "log_loss": 0.28775962888655715,
+        "brier": 0.08711481196025396,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3229,
+            "games": 461,
+            "predicted": 0.06577575184113635,
+            "score": 0.034674296360578706
+          },
+          {
+            "bin": 1,
+            "positions": 1684,
+            "games": 352,
+            "predicted": 0.2938217581848891,
+            "score": 0.26191031636094525
+          },
+          {
+            "bin": 2,
+            "positions": 1799,
+            "games": 336,
+            "predicted": 0.5060771258491056,
+            "score": 0.44154433616972155
+          },
+          {
+            "bin": 3,
+            "positions": 2326,
+            "games": 430,
+            "predicted": 0.7099753640206439,
+            "score": 0.7227921214842777
+          },
+          {
+            "bin": 4,
+            "positions": 5345,
+            "games": 656,
+            "predicted": 0.9386748830136021,
+            "score": 0.9509241050637123
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5766306217596144,
+        "bias": -0.0008887580853467157,
+        "log_loss": 0.28601737321157,
+        "brier": 0.08675328362771013,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 3562,
+            "games": 480,
+            "predicted": 0.06156195783068585,
+            "score": 0.043633085766867065
+          },
+          {
+            "bin": 1,
+            "positions": 1616,
+            "games": 363,
+            "predicted": 0.2878232569800381,
+            "score": 0.2847688683736144
+          },
+          {
+            "bin": 2,
+            "positions": 1888,
+            "games": 341,
+            "predicted": 0.5039189008589067,
+            "score": 0.4859329497007738
+          },
+          {
+            "bin": 3,
+            "positions": 2157,
+            "games": 420,
+            "predicted": 0.7095446473306046,
+            "score": 0.732867729886585
+          },
+          {
+            "bin": 4,
+            "positions": 5160,
+            "games": 649,
+            "predicted": 0.9432605095734262,
+            "score": 0.9548907414226907
+          }
+        ]
+      }
+    },
+    "late_impaired": {
+      "games": 409,
+      "positions": 2811,
+      "score": 0.871638141809291,
+      "original": {
+        "mean": 0.8765128163377844,
+        "bias": 0.004874674528493541,
+        "log_loss": 0.2807525241965677,
+        "brier": 0.0845450664624602,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 4,
+            "predicted": 0.16341657544437208,
+            "score": 0.4473684210526316
+          },
+          {
+            "bin": 1,
+            "positions": 22,
+            "games": 18,
+            "predicted": 0.30075597751373306,
+            "score": 0.3334149851035612
+          },
+          {
+            "bin": 2,
+            "positions": 93,
+            "games": 46,
+            "predicted": 0.5221921386279291,
+            "score": 0.3213715292552471
+          },
+          {
+            "bin": 3,
+            "positions": 316,
+            "games": 134,
+            "predicted": 0.7224909054080257,
+            "score": 0.7384243369218664
+          },
+          {
+            "bin": 4,
+            "positions": 2376,
+            "games": 369,
+            "predicted": 0.9366445936778701,
+            "score": 0.9384758981050288
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.9027360229904743,
+        "bias": 0.031097881181183337,
+        "log_loss": 0.2891443025563664,
+        "brier": 0.08763782006017372,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 2,
+            "games": 2,
+            "predicted": 0.18164747882503934,
+            "score": 1.0
+          },
+          {
+            "bin": 1,
+            "positions": 14,
+            "games": 12,
+            "predicted": 0.30043512198984285,
+            "score": 0.40875600153743585
+          },
+          {
+            "bin": 2,
+            "positions": 55,
+            "games": 28,
+            "predicted": 0.518311820450541,
+            "score": 0.3073618984735479
+          },
+          {
+            "bin": 3,
+            "positions": 245,
+            "games": 99,
+            "predicted": 0.7200852177238422,
+            "score": 0.5648610051573845
+          },
+          {
+            "bin": 4,
+            "positions": 2495,
+            "games": 381,
+            "predicted": 0.9453004340859902,
+            "score": 0.9323074375231057
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.9074464159993869,
+        "bias": 0.03580827419009597,
+        "log_loss": 0.29337042967575,
+        "brier": 0.08836919729194354,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 4,
+            "games": 3,
+            "predicted": 0.15853181874307853,
+            "score": 0.6808510638297872
+          },
+          {
+            "bin": 1,
+            "positions": 20,
+            "games": 13,
+            "predicted": 0.2842100904725395,
+            "score": 0.3408836448673279
+          },
+          {
+            "bin": 2,
+            "positions": 65,
+            "games": 31,
+            "predicted": 0.5213247743247261,
+            "score": 0.31820233637085177
+          },
+          {
+            "bin": 3,
+            "positions": 220,
+            "games": 88,
+            "predicted": 0.7176893902137075,
+            "score": 0.5382308615214146
+          },
+          {
+            "bin": 4,
+            "positions": 2502,
+            "games": 382,
+            "predicted": 0.950614040441357,
+            "score": 0.9320356419671044
+          }
+        ]
+      }
+    },
+    "switch": {
+      "games": 977,
+      "positions": 2451,
+      "score": 0.5803480040941658,
+      "original": {
+        "mean": 0.504714088734878,
+        "bias": -0.07563391535928785,
+        "log_loss": 0.5968134932748961,
+        "brier": 0.2052679951064708,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 353,
+            "games": 254,
+            "predicted": 0.11796364020982057,
+            "score": 0.25125500074085044
+          },
+          {
+            "bin": 1,
+            "positions": 478,
+            "games": 371,
+            "predicted": 0.2912942313522304,
+            "score": 0.44364354026502
+          },
+          {
+            "bin": 2,
+            "positions": 555,
+            "games": 415,
+            "predicted": 0.4931250071016626,
+            "score": 0.5555128187688703
+          },
+          {
+            "bin": 3,
+            "positions": 618,
+            "games": 433,
+            "predicted": 0.6967897897393771,
+            "score": 0.7312690861184171
+          },
+          {
+            "bin": 4,
+            "positions": 447,
+            "games": 271,
+            "predicted": 0.89560682809338,
+            "score": 0.8894171397451992
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5613251600415106,
+        "bias": -0.01902284405265527,
+        "log_loss": 0.5851687042814592,
+        "brier": 0.20053770964649806,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 245,
+            "games": 190,
+            "predicted": 0.11761461306128297,
+            "score": 0.18515054468323192
+          },
+          {
+            "bin": 1,
+            "positions": 441,
+            "games": 359,
+            "predicted": 0.30669965785139874,
+            "score": 0.4077863598487277
+          },
+          {
+            "bin": 2,
+            "positions": 515,
+            "games": 401,
+            "predicted": 0.5109658144842675,
+            "score": 0.5405854387897597
+          },
+          {
+            "bin": 3,
+            "positions": 634,
+            "games": 443,
+            "predicted": 0.7091133096349604,
+            "score": 0.6613127247026648
+          },
+          {
+            "bin": 4,
+            "positions": 616,
+            "games": 351,
+            "predicted": 0.891063812298887,
+            "score": 0.8755940182747949
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5783431373877349,
+        "bias": -0.0020048667064308484,
+        "log_loss": 0.5806202825447918,
+        "brier": 0.199340256837334,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 209,
+            "games": 162,
+            "predicted": 0.10852177146424533,
+            "score": 0.13970584417944232
+          },
+          {
+            "bin": 1,
+            "positions": 402,
+            "games": 333,
+            "predicted": 0.3144620635985055,
+            "score": 0.4111977659265495
+          },
+          {
+            "bin": 2,
+            "positions": 559,
+            "games": 439,
+            "predicted": 0.5070025392070058,
+            "score": 0.5150776704704484
+          },
+          {
+            "bin": 3,
+            "positions": 660,
+            "games": 487,
+            "predicted": 0.7062572040859891,
+            "score": 0.649916570218899
+          },
+          {
+            "bin": 4,
+            "positions": 621,
+            "games": 365,
+            "predicted": 0.8930219900069836,
+            "score": 0.8701219568568185
+          }
+        ]
+      }
+    },
+    "first_impaired": {
+      "games": 445,
+      "positions": 445,
+      "score": 0.8471910112359551,
+      "original": {
+        "mean": 0.8141445991028561,
+        "bias": -0.03304641213309899,
+        "log_loss": 0.3732861200417955,
+        "brier": 0.11379247680940162,
+        "bins": [
+          {
+            "bin": 1,
+            "positions": 7,
+            "games": 7,
+            "predicted": 0.35901536686079843,
+            "score": 0.42857142857142855
+          },
+          {
+            "bin": 2,
+            "positions": 37,
+            "games": 37,
+            "predicted": 0.5224858409649616,
+            "score": 0.5945945945945946
+          },
+          {
+            "bin": 3,
+            "positions": 122,
+            "games": 122,
+            "predicted": 0.7208167246130647,
+            "score": 0.7827868852459017
+          },
+          {
+            "bin": 4,
+            "positions": 279,
+            "games": 279,
+            "predicted": 0.9050524104453329,
+            "score": 0.9193548387096774
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.853279435088711,
+        "bias": 0.006088423852755807,
+        "log_loss": 0.3719376622185392,
+        "brier": 0.11279893603613013,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 24,
+            "games": 24,
+            "predicted": 0.5150162119460515,
+            "score": 0.5
+          },
+          {
+            "bin": 3,
+            "positions": 87,
+            "games": 87,
+            "predicted": 0.7184358179221922,
+            "score": 0.7068965517241379
+          },
+          {
+            "bin": 4,
+            "positions": 334,
+            "games": 334,
+            "predicted": 0.9127097106842526,
+            "score": 0.9086826347305389
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.8716172481016964,
+        "bias": 0.024426236865741257,
+        "log_loss": 0.37559680910295123,
+        "brier": 0.11385174547069453,
+        "bins": [
+          {
+            "bin": 1,
+            "positions": 1,
+            "games": 1,
+            "predicted": 0.35059661381044965,
+            "score": 1.0
+          },
+          {
+            "bin": 2,
+            "positions": 16,
+            "games": 16,
+            "predicted": 0.5367519796629043,
+            "score": 0.4375
+          },
+          {
+            "bin": 3,
+            "positions": 70,
+            "games": 70,
+            "predicted": 0.7133002463483251,
+            "score": 0.7
+          },
+          {
+            "bin": 4,
+            "positions": 358,
+            "games": 358,
+            "predicted": 0.9189944968504336,
+            "score": 0.8938547486033519
+          }
+        ]
+      }
+    },
+    "first_healthy": {
+      "games": 172,
+      "positions": 172,
+      "score": 0.8895348837209303,
+      "original": {
+        "mean": 0.8873192435780237,
+        "bias": -0.002215640142906544,
+        "log_loss": 0.34481103693655196,
+        "brier": 0.0978782748120882,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 4,
+            "games": 4,
+            "predicted": 0.5579722374677658,
+            "score": 1.0
+          },
+          {
+            "bin": 3,
+            "positions": 18,
+            "games": 18,
+            "predicted": 0.7327223718166351,
+            "score": 0.7222222222222222
+          },
+          {
+            "bin": 4,
+            "positions": 150,
+            "games": 150,
+            "predicted": 0.9146534550189972,
+            "score": 0.9066666666666666
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.9150853197133865,
+        "bias": 0.025550435992456103,
+        "log_loss": 0.35108005540194553,
+        "brier": 0.09793296519034725,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 1,
+            "games": 1,
+            "predicted": 0.5887213819793288,
+            "score": 1.0
+          },
+          {
+            "bin": 3,
+            "positions": 9,
+            "games": 9,
+            "predicted": 0.702761094650361,
+            "score": 0.6666666666666666
+          },
+          {
+            "bin": 4,
+            "positions": 162,
+            "games": 162,
+            "predicted": 0.9288957022029005,
+            "score": 0.9012345679012346
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.9291906104795107,
+        "bias": 0.03965572675858049,
+        "log_loss": 0.3661356441771548,
+        "brier": 0.10017683039718506,
+        "bins": [
+          {
+            "bin": 2,
+            "positions": 1,
+            "games": 1,
+            "predicted": 0.5777961166246699,
+            "score": 1.0
+          },
+          {
+            "bin": 3,
+            "positions": 7,
+            "games": 7,
+            "predicted": 0.7457652185106646,
+            "score": 0.8571428571428571
+          },
+          {
+            "bin": 4,
+            "positions": 164,
+            "games": 164,
+            "predicted": 0.9391623924163203,
+            "score": 0.8902439024390244
+          }
+        ]
+      }
+    },
+    "first_late": {
+      "games": 1032,
+      "positions": 1032,
+      "score": 0.5775193798449613,
+      "original": {
+        "mean": 0.5335456895859246,
+        "bias": -0.043973690259036635,
+        "log_loss": 0.4537429618315524,
+        "brier": 0.14506224019096123,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 289,
+            "games": 289,
+            "predicted": 0.07436181708266411,
+            "score": 0.14878892733564014
+          },
+          {
+            "bin": 1,
+            "positions": 112,
+            "games": 112,
+            "predicted": 0.2916063561237284,
+            "score": 0.41964285714285715
+          },
+          {
+            "bin": 2,
+            "positions": 104,
+            "games": 104,
+            "predicted": 0.5036373347617112,
+            "score": 0.5048076923076923
+          },
+          {
+            "bin": 3,
+            "positions": 172,
+            "games": 172,
+            "predicted": 0.7058622802412787,
+            "score": 0.7761627906976745
+          },
+          {
+            "bin": 4,
+            "positions": 355,
+            "games": 355,
+            "predicted": 0.9089636045442501,
+            "score": 0.9014084507042254
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5730199679951566,
+        "bias": -0.004499411849804645,
+        "log_loss": 0.44971655412586103,
+        "brier": 0.14353416177405798,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 263,
+            "games": 263,
+            "predicted": 0.08235512936299906,
+            "score": 0.1482889733840304
+          },
+          {
+            "bin": 1,
+            "positions": 103,
+            "games": 103,
+            "predicted": 0.29831542708823017,
+            "score": 0.32038834951456313
+          },
+          {
+            "bin": 2,
+            "positions": 93,
+            "games": 93,
+            "predicted": 0.4986412749009874,
+            "score": 0.45698924731182794
+          },
+          {
+            "bin": 3,
+            "positions": 161,
+            "games": 161,
+            "predicted": 0.7099553013008151,
+            "score": 0.7298136645962733
+          },
+          {
+            "bin": 4,
+            "positions": 412,
+            "games": 412,
+            "predicted": 0.9181899924350051,
+            "score": 0.883495145631068
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5722462245670599,
+        "bias": -0.005273155277901342,
+        "log_loss": 0.45713138511062906,
+        "brier": 0.1453185238875121,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 267,
+            "games": 267,
+            "predicted": 0.07493309378475468,
+            "score": 0.15355805243445692
+          },
+          {
+            "bin": 1,
+            "positions": 106,
+            "games": 106,
+            "predicted": 0.2894872228298129,
+            "score": 0.3113207547169811
+          },
+          {
+            "bin": 2,
+            "positions": 98,
+            "games": 98,
+            "predicted": 0.5040399948289409,
+            "score": 0.5306122448979592
+          },
+          {
+            "bin": 3,
+            "positions": 139,
+            "games": 139,
+            "predicted": 0.7141709606105806,
+            "score": 0.6762589928057554
+          },
+          {
+            "bin": 4,
+            "positions": 422,
+            "games": 422,
+            "predicted": 0.9270133627360408,
+            "score": 0.8909952606635071
+          }
+        ]
+      }
+    },
+    "dev1": {
+      "games": 456,
+      "positions": 5694,
+      "score": 0.5778508771929823,
+      "original": {
+        "mean": 0.5514873178432732,
+        "bias": -0.026363559349709163,
+        "log_loss": 0.31014157431532496,
+        "brier": 0.09458265591798454,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 1512,
+            "games": 216,
+            "predicted": 0.06361641305489603,
+            "score": 0.04673202048177795
+          },
+          {
+            "bin": 1,
+            "positions": 671,
+            "games": 171,
+            "predicted": 0.29018228051956474,
+            "score": 0.346873853805767
+          },
+          {
+            "bin": 2,
+            "positions": 674,
+            "games": 173,
+            "predicted": 0.501917838958238,
+            "score": 0.5698472249890082
+          },
+          {
+            "bin": 3,
+            "positions": 845,
+            "games": 222,
+            "predicted": 0.7065535352404668,
+            "score": 0.7868833260597191
+          },
+          {
+            "bin": 4,
+            "positions": 1992,
+            "games": 279,
+            "predicted": 0.9296488364087072,
+            "score": 0.9522831140600068
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5856638496176886,
+        "bias": 0.007812972424706162,
+        "log_loss": 0.3055953742670076,
+        "brier": 0.0930363616807943,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 1364,
+            "games": 209,
+            "predicted": 0.0656426594523393,
+            "score": 0.039567570117036176
+          },
+          {
+            "bin": 1,
+            "positions": 630,
+            "games": 163,
+            "predicted": 0.2977976487232735,
+            "score": 0.28599400074126224
+          },
+          {
+            "bin": 2,
+            "positions": 585,
+            "games": 156,
+            "predicted": 0.5062186089121006,
+            "score": 0.5032345474775026
+          },
+          {
+            "bin": 3,
+            "positions": 826,
+            "games": 202,
+            "predicted": 0.7101456747718579,
+            "score": 0.707835526415107
+          },
+          {
+            "bin": 4,
+            "positions": 2289,
+            "games": 295,
+            "predicted": 0.9392332289816782,
+            "score": 0.9409425305801056
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5759099728375849,
+        "bias": -0.001940904355397515,
+        "log_loss": 0.30509641407859367,
+        "brier": 0.09277229313721891,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 1490,
+            "games": 214,
+            "predicted": 0.0621390697462026,
+            "score": 0.046711733285966436
+          },
+          {
+            "bin": 1,
+            "positions": 614,
+            "games": 163,
+            "predicted": 0.28789873344377986,
+            "score": 0.31149763953476134
+          },
+          {
+            "bin": 2,
+            "positions": 597,
+            "games": 161,
+            "predicted": 0.5042587856102688,
+            "score": 0.5406166526411802
+          },
+          {
+            "bin": 3,
+            "positions": 792,
+            "games": 198,
+            "predicted": 0.711603185527103,
+            "score": 0.7066567866362388
+          },
+          {
+            "bin": 4,
+            "positions": 2201,
+            "games": 290,
+            "predicted": 0.9430865601990998,
+            "score": 0.9472369923343574
+          }
+        ]
+      }
+    },
+    "dev2": {
+      "games": 264,
+      "positions": 5252,
+      "score": 0.5738636363636364,
+      "original": {
+        "mean": 0.5426458461928605,
+        "bias": -0.0312177901707758,
+        "log_loss": 0.2994416959889162,
+        "brier": 0.09288319940460037,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 1293,
+            "games": 134,
+            "predicted": 0.059821774835191174,
+            "score": 0.060332626610410584
+          },
+          {
+            "bin": 1,
+            "positions": 713,
+            "games": 100,
+            "predicted": 0.301955661529371,
+            "score": 0.385332013098974
+          },
+          {
+            "bin": 2,
+            "positions": 981,
+            "games": 97,
+            "predicted": 0.5002596614483568,
+            "score": 0.5653559921702505
+          },
+          {
+            "bin": 3,
+            "positions": 741,
+            "games": 114,
+            "predicted": 0.7108670884021022,
+            "score": 0.7454038113645782
+          },
+          {
+            "bin": 4,
+            "positions": 1524,
+            "games": 164,
+            "predicted": 0.933173870472592,
+            "score": 0.9684467590489181
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5722455560287475,
+        "bias": -0.001618080334888874,
+        "log_loss": 0.294828387335126,
+        "brier": 0.09145939264969134,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 1156,
+            "games": 129,
+            "predicted": 0.06342447595961793,
+            "score": 0.0504016541586867
+          },
+          {
+            "bin": 1,
+            "positions": 524,
+            "games": 99,
+            "predicted": 0.28838862124605436,
+            "score": 0.30290151420824163
+          },
+          {
+            "bin": 2,
+            "positions": 950,
+            "games": 94,
+            "predicted": 0.5048674770404451,
+            "score": 0.46852788462381323
+          },
+          {
+            "bin": 3,
+            "positions": 943,
+            "games": 113,
+            "predicted": 0.7073421175086783,
+            "score": 0.6996317431716699
+          },
+          {
+            "bin": 4,
+            "positions": 1679,
+            "games": 171,
+            "predicted": 0.9386826999984763,
+            "score": 0.9583112749726663
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5612318173302266,
+        "bias": -0.012631819033409715,
+        "log_loss": 0.29336843357834885,
+        "brier": 0.09158205645537962,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 1227,
+            "games": 134,
+            "predicted": 0.05847573990192032,
+            "score": 0.05367765701779305
+          },
+          {
+            "bin": 1,
+            "positions": 566,
+            "games": 103,
+            "predicted": 0.2850910437170539,
+            "score": 0.35379183937968006
+          },
+          {
+            "bin": 2,
+            "positions": 994,
+            "games": 92,
+            "predicted": 0.5062016877188672,
+            "score": 0.5066586414190345
+          },
+          {
+            "bin": 3,
+            "positions": 768,
+            "games": 114,
+            "predicted": 0.7062675763302959,
+            "score": 0.7184549088669335
+          },
+          {
+            "bin": 4,
+            "positions": 1697,
+            "games": 168,
+            "predicted": 0.9434978147946624,
+            "score": 0.9602612493019825
+          }
+        ]
+      }
+    },
+    "dev3": {
+      "games": 120,
+      "positions": 2191,
+      "score": 0.6083333333333334,
+      "original": {
+        "mean": 0.569060598848455,
+        "bias": -0.039272734484878474,
+        "log_loss": 0.21134534181303752,
+        "brier": 0.058651897604947656,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 564,
+            "games": 50,
+            "predicted": 0.05419924612760618,
+            "score": 0.038338206818253395
+          },
+          {
+            "bin": 1,
+            "positions": 197,
+            "games": 32,
+            "predicted": 0.28883778674986577,
+            "score": 0.18853055252226444
+          },
+          {
+            "bin": 2,
+            "positions": 202,
+            "games": 29,
+            "predicted": 0.5051174820674132,
+            "score": 0.44969219886464096
+          },
+          {
+            "bin": 3,
+            "positions": 384,
+            "games": 48,
+            "predicted": 0.709633533862021,
+            "score": 0.9216017997168346
+          },
+          {
+            "bin": 4,
+            "positions": 844,
+            "games": 72,
+            "predicted": 0.9277927856923693,
+            "score": 0.9872951183270031
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.5966817042687268,
+        "bias": -0.01165162906460661,
+        "log_loss": 0.20993437985432475,
+        "brier": 0.05833480248578971,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 382,
+            "games": 47,
+            "predicted": 0.060940670963750984,
+            "score": 0.020731587379714308
+          },
+          {
+            "bin": 1,
+            "positions": 328,
+            "games": 34,
+            "predicted": 0.2931896622359448,
+            "score": 0.19565831420204755
+          },
+          {
+            "bin": 2,
+            "positions": 146,
+            "games": 29,
+            "predicted": 0.503556538956751,
+            "score": 0.2717776667820676
+          },
+          {
+            "bin": 3,
+            "positions": 416,
+            "games": 49,
+            "predicted": 0.7179211675106172,
+            "score": 0.8646192721293532
+          },
+          {
+            "bin": 4,
+            "positions": 919,
+            "games": 74,
+            "predicted": 0.9305956625095673,
+            "score": 0.9817846555272483
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5886793270956363,
+        "bias": -0.019654006237697072,
+        "log_loss": 0.2004960772646032,
+        "brier": 0.05587885105163187,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 454,
+            "games": 50,
+            "predicted": 0.056298193799134456,
+            "score": 0.022809400514401078
+          },
+          {
+            "bin": 1,
+            "positions": 277,
+            "games": 35,
+            "predicted": 0.29196376267843904,
+            "score": 0.21839356272975954
+          },
+          {
+            "bin": 2,
+            "positions": 170,
+            "games": 28,
+            "predicted": 0.5014044797576868,
+            "score": 0.3151977823214689
+          },
+          {
+            "bin": 3,
+            "positions": 480,
+            "games": 47,
+            "predicted": 0.7121893773399693,
+            "score": 0.9019366469865653
+          },
+          {
+            "bin": 4,
+            "positions": 810,
+            "games": 75,
+            "predicted": 0.9352688463563167,
+            "score": 0.9817647377828099
+          }
+        ]
+      }
+    },
+    "transfer": {
+      "games": 192,
+      "positions": 1650,
+      "score": 0.5625,
+      "original": {
+        "mean": 0.5635402283885935,
+        "bias": 0.001040228388593541,
+        "log_loss": 0.2899646529956658,
+        "brier": 0.08725245946720905,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 491,
+            "games": 82,
+            "predicted": 0.0702212259620576,
+            "score": 0.033154066605456715
+          },
+          {
+            "bin": 1,
+            "positions": 176,
+            "games": 67,
+            "predicted": 0.284844515437584,
+            "score": 0.2487486799818116
+          },
+          {
+            "bin": 2,
+            "positions": 196,
+            "games": 68,
+            "predicted": 0.5069767684391254,
+            "score": 0.4589430875938256
+          },
+          {
+            "bin": 3,
+            "positions": 189,
+            "games": 75,
+            "predicted": 0.7117935680368379,
+            "score": 0.8124945156864098
+          },
+          {
+            "bin": 4,
+            "positions": 598,
+            "games": 110,
+            "predicted": 0.937003398184432,
+            "score": 0.9518464173896557
+          }
+        ]
+      },
+      "scalar": {
+        "mean": 0.6015309959198992,
+        "bias": 0.03903099591989928,
+        "log_loss": 0.29826249979993713,
+        "brier": 0.08981551969106523,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 376,
+            "games": 76,
+            "predicted": 0.07404677036968359,
+            "score": 0.004890047172875371
+          },
+          {
+            "bin": 1,
+            "positions": 233,
+            "games": 64,
+            "predicted": 0.29416708485094295,
+            "score": 0.21333424037299348
+          },
+          {
+            "bin": 2,
+            "positions": 151,
+            "games": 66,
+            "predicted": 0.5103614958985396,
+            "score": 0.3600183690828463
+          },
+          {
+            "bin": 3,
+            "positions": 226,
+            "games": 77,
+            "predicted": 0.708287090392901,
+            "score": 0.6862850182264113
+          },
+          {
+            "bin": 4,
+            "positions": 664,
+            "games": 116,
+            "predicted": 0.9414084306611649,
+            "score": 0.9435268309511007
+          }
+        ]
+      },
+      "capacity": {
+        "mean": 0.5911474006276453,
+        "bias": 0.028647400627645255,
+        "log_loss": 0.29848602522916473,
+        "brier": 0.09002949927775757,
+        "bins": [
+          {
+            "bin": 0,
+            "positions": 441,
+            "games": 82,
+            "predicted": 0.06985077689116964,
+            "score": 0.03208872683286988
+          },
+          {
+            "bin": 1,
+            "positions": 191,
+            "games": 66,
+            "predicted": 0.29065556796147146,
+            "score": 0.19852524197913607
+          },
+          {
+            "bin": 2,
+            "positions": 172,
+            "games": 68,
+            "predicted": 0.502984581248751,
+            "score": 0.4228544389406892
+          },
+          {
+            "bin": 3,
+            "positions": 189,
+            "games": 72,
+            "predicted": 0.7111553549867844,
+            "score": 0.700623018310698
+          },
+          {
+            "bin": 4,
+            "positions": 657,
+            "games": 116,
+            "predicted": 0.9477027330626893,
+            "score": 0.9450653090721014
+          }
+        ]
+      }
+    },
+    "switch_cost": {
+      "verified": 2451,
+      "unknown": 1,
+      "known_exposure": 1469,
+      "next_request": 2449,
+      "matched": 1468,
+      "mean_exposure": 0.247174131044557,
+      "mean_net_loss": 0.17742091014626377
+    }
+  },
+  "results": {
+    "forecasts": {
+      "late": {
+        "log_loss_vs_original": {
+          "delta": -0.014894076064822464,
+          "interval": [
+            -0.02225744194594003,
+            -0.007832934110058445
+          ],
+          "n": 192
+        },
+        "log_loss_vs_scalar": {
+          "delta": -0.006414218233306242,
+          "interval": [
+            -0.013305246077650063,
+            0.0011420575497989634
+          ],
+          "n": 192
+        },
+        "brier_vs_original": {
+          "delta": -0.0038141658481211996,
+          "interval": [
+            -0.006796489491090568,
+            -0.0011666629019483129
+          ],
+          "n": 192
+        },
+        "brier_vs_scalar": {
+          "delta": -0.0014036491819666315,
+          "interval": [
+            -0.0038924695343213224,
+            0.0013264600551354349
+          ],
+          "n": 192
+        },
+        "bias_vs_original": {
+          "delta": 0.026364512159953894,
+          "interval": [
+            0.02277667428535238,
+            0.030613864129057762
+          ],
+          "n": 192
+        },
+        "bias_vs_scalar": {
+          "delta": -0.007403130099957474,
+          "interval": [
+            -0.011177148646391511,
+            -0.0037670288038679786
+          ],
+          "n": 192
+        }
+      },
+      "all": {
+        "log_loss_vs_original": {
+          "delta": -0.029564313777115336,
+          "interval": [
+            -0.04294744810832144,
+            -0.016630267419137177
+          ],
+          "n": 192
+        },
+        "log_loss_vs_scalar": {
+          "delta": -0.008522800178386386,
+          "interval": [
+            -0.014069602352164153,
+            -0.0018146937457292568
+          ],
+          "n": 192
+        },
+        "brier_vs_original": {
+          "delta": -0.011773780216452187,
+          "interval": [
+            -0.017711564489359757,
+            -0.006274573200636157
+          ],
+          "n": 192
+        },
+        "brier_vs_scalar": {
+          "delta": -0.0034616802073616977,
+          "interval": [
+            -0.005618944361282712,
+            -0.0007548511789161243
+          ],
+          "n": 192
+        },
+        "bias_vs_original": {
+          "delta": 0.054215213684180134,
+          "interval": [
+            0.05070134990997192,
+            0.05806685960613107
+          ],
+          "n": 192
+        },
+        "bias_vs_scalar": {
+          "delta": 0.0032256764974956543,
+          "interval": [
+            0.00030798863253699726,
+            0.006349631249723888
+          ],
+          "n": 192
+        }
+      },
+      "impaired": {
+        "log_loss_vs_original": {
+          "delta": -0.015097415408552644,
+          "interval": [
+            -0.03737023309000691,
+            0.0031722314124767877
+          ],
+          "n": 94
+        },
+        "log_loss_vs_scalar": {
+          "delta": -0.016716710794125907,
+          "interval": [
+            -0.029551993578921795,
+            -0.003960625966442843
+          ],
+          "n": 94
+        },
+        "brier_vs_original": {
+          "delta": -0.004524146275633633,
+          "interval": [
+            -0.012302687832999497,
+            0.001766378228035906
+          ],
+          "n": 94
+        },
+        "brier_vs_scalar": {
+          "delta": -0.005713846533206848,
+          "interval": [
+            -0.009644820080570589,
+            -0.0014940916778385198
+          ],
+          "n": 94
+        },
+        "bias_vs_original": {
+          "delta": 0.037277942836410644,
+          "interval": [
+            0.03081066344221603,
+            0.04607464004599086
+          ],
+          "n": 94
+        },
+        "bias_vs_scalar": {
+          "delta": 0.009314731466157146,
+          "interval": [
+            0.004647123904416085,
+            0.013936195794081722
+          ],
+          "n": 94
+        }
+      },
+      "first_impaired": {
+        "log_loss_vs_original": {
+          "delta": -0.02571871860900006,
+          "interval": [
+            -0.049399248126905694,
+            -0.006294352213697641
+          ],
+          "n": 94
+        },
+        "log_loss_vs_scalar": {
+          "delta": -0.020949975974538616,
+          "interval": [
+            -0.032991299541215796,
+            -0.008794465727184357
+          ],
+          "n": 94
+        },
+        "brier_vs_original": {
+          "delta": -0.008416413056305472,
+          "interval": [
+            -0.0171891608158338,
+            -0.001139904157800956
+          ],
+          "n": 94
+        },
+        "brier_vs_scalar": {
+          "delta": -0.00746679099707738,
+          "interval": [
+            -0.01190012688812717,
+            -0.0030101587741198223
+          ],
+          "n": 94
+        },
+        "bias_vs_original": {
+          "delta": 0.04805108613883719,
+          "interval": [
+            0.04105453475994172,
+            0.05733342072735927
+          ],
+          "n": 94
+        },
+        "bias_vs_scalar": {
+          "delta": 0.014784399396419746,
+          "interval": [
+            0.010790241446891202,
+            0.019641999903608924
+          ],
+          "n": 94
+        }
+      },
+      "late_novel": {
+        "log_loss_vs_original": {
+          "delta": -0.014894076064822464,
+          "interval": [
+            -0.02225744194594003,
+            -0.007832934110058445
+          ],
+          "n": 192
+        },
+        "log_loss_vs_scalar": {
+          "delta": -0.006414218233306242,
+          "interval": [
+            -0.013305246077650063,
+            0.0011420575497989634
+          ],
+          "n": 192
+        },
+        "brier_vs_original": {
+          "delta": -0.0038141658481211996,
+          "interval": [
+            -0.006796489491090568,
+            -0.0011666629019483129
+          ],
+          "n": 192
+        },
+        "brier_vs_scalar": {
+          "delta": -0.0014036491819666315,
+          "interval": [
+            -0.0038924695343213224,
+            0.0013264600551354349
+          ],
+          "n": 192
+        },
+        "bias_vs_original": {
+          "delta": 0.026364512159953894,
+          "interval": [
+            0.02277667428535238,
+            0.030613864129057762
+          ],
+          "n": 192
+        },
+        "bias_vs_scalar": {
+          "delta": -0.007403130099957474,
+          "interval": [
+            -0.011177148646391511,
+            -0.0037670288038679786
+          ],
+          "n": 192
+        }
+      }
+    },
+    "scores": {
+      "search-7d": {
+        "requested": 192,
+        "scored": 192,
+        "wins": 125,
+        "losses": 67,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.6510416666666666,
+        "win_rate": 0.6510416666666666,
+        "bounds": [
+          0.6510416666666666,
+          0.6510416666666666
+        ]
+      },
+      "search-8e": {
+        "requested": 192,
+        "scored": 192,
+        "wins": 121,
+        "losses": 69,
+        "draws": 2,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.6354166666666666,
+        "win_rate": 0.6302083333333334,
+        "bounds": [
+          0.6354166666666666,
+          0.6354166666666666
+        ]
+      }
+    },
+    "battle": {
+      "delta": -0.015625,
+      "interval": [
+        -0.0859375,
+        0.046875
+      ],
+      "n": 192,
+      "bounds": [
+        -0.015625,
+        -0.015625
+      ]
+    },
+    "coverage": {
+      "games": 384,
+      "decisions": 12435,
+      "positions": 10959,
+      "forced_or_missing_active": 1476
+    },
+    "control": {
+      "all": {
+        "games": 192,
+        "positions": 5493,
+        "score": 0.6510416666666666,
+        "original": {
+          "mean": 0.5584688894791765,
+          "bias": -0.09257277718749013,
+          "log_loss": 0.4780052484959821,
+          "brier": 0.15932763928138413,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 895,
+              "games": 94,
+              "predicted": 0.09851098704922887,
+              "score": 0.16047158766115543
+            },
+            {
+              "bin": 1,
+              "positions": 897,
+              "games": 133,
+              "predicted": 0.30340476035918057,
+              "score": 0.40727058837259317
+            },
+            {
+              "bin": 2,
+              "positions": 1175,
+              "games": 187,
+              "predicted": 0.5031755544886841,
+              "score": 0.6477842601221093
+            },
+            {
+              "bin": 3,
+              "positions": 1048,
+              "games": 166,
+              "predicted": 0.6964066982074627,
+              "score": 0.8087651037021217
+            },
+            {
+              "bin": 4,
+              "positions": 1478,
+              "games": 137,
+              "predicted": 0.9110447166891006,
+              "score": 0.9565668372495375
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6094584266658609,
+          "bias": -0.04158324000080565,
+          "log_loss": 0.4569637348972532,
+          "brier": 0.15101553927229364,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 700,
+              "games": 84,
+              "predicted": 0.10239297617833405,
+              "score": 0.12515507456665723
+            },
+            {
+              "bin": 1,
+              "positions": 699,
+              "games": 112,
+              "predicted": 0.3052354997573175,
+              "score": 0.33603955546203673
+            },
+            {
+              "bin": 2,
+              "positions": 1098,
+              "games": 170,
+              "predicted": 0.5088281060710378,
+              "score": 0.5783932031659286
+            },
+            {
+              "bin": 3,
+              "positions": 1252,
+              "games": 188,
+              "predicted": 0.6968512094459355,
+              "score": 0.7481976737184571
+            },
+            {
+              "bin": 4,
+              "positions": 1744,
+              "games": 145,
+              "predicted": 0.9143056797671104,
+              "score": 0.9423999927402987
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6126841031633568,
+          "bias": -0.03835756350331,
+          "log_loss": 0.44844093471886676,
+          "brier": 0.14755385906493193,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 752,
+              "games": 88,
+              "predicted": 0.09702752265230878,
+              "score": 0.13349174043569692
+            },
+            {
+              "bin": 1,
+              "positions": 728,
+              "games": 108,
+              "predicted": 0.30450968685358737,
+              "score": 0.32591706229559114
+            },
+            {
+              "bin": 2,
+              "positions": 948,
+              "games": 159,
+              "predicted": 0.5087115469201205,
+              "score": 0.5671151529033067
+            },
+            {
+              "bin": 3,
+              "positions": 1384,
+              "games": 190,
+              "predicted": 0.6957086112664744,
+              "score": 0.747898229198395
+            },
+            {
+              "bin": 4,
+              "positions": 1681,
+              "games": 145,
+              "predicted": 0.9173120078646985,
+              "score": 0.9416902036793653
+            }
+          ]
+        }
+      },
+      "late": {
+        "games": 192,
+        "positions": 2426,
+        "score": 0.6510416666666666,
+        "original": {
+          "mean": 0.6049130758282089,
+          "bias": -0.04612859083845779,
+          "log_loss": 0.29466153525697814,
+          "brier": 0.09028433613650906,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 614,
+              "games": 80,
+              "predicted": 0.07400106718227327,
+              "score": 0.09101879882513131
+            },
+            {
+              "bin": 1,
+              "positions": 322,
+              "games": 66,
+              "predicted": 0.2934509785260675,
+              "score": 0.3067011878721648
+            },
+            {
+              "bin": 2,
+              "positions": 295,
+              "games": 65,
+              "predicted": 0.5070268795253249,
+              "score": 0.5791461880200752
+            },
+            {
+              "bin": 3,
+              "positions": 263,
+              "games": 83,
+              "predicted": 0.7059209305316226,
+              "score": 0.826218731118894
+            },
+            {
+              "bin": 4,
+              "positions": 932,
+              "games": 131,
+              "predicted": 0.9337809347660131,
+              "score": 0.9759991040338236
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6386807180881203,
+          "bias": -0.012360948578546428,
+          "log_loss": 0.2861816774254619,
+          "brier": 0.08787381947035451,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 515,
+              "games": 73,
+              "predicted": 0.08112348351148868,
+              "score": 0.06610544513501716
+            },
+            {
+              "bin": 1,
+              "positions": 280,
+              "games": 67,
+              "predicted": 0.29843107505406413,
+              "score": 0.2583225480688685
+            },
+            {
+              "bin": 2,
+              "positions": 297,
+              "games": 67,
+              "predicted": 0.4996376471671212,
+              "score": 0.46776274133196666
+            },
+            {
+              "bin": 3,
+              "positions": 330,
+              "games": 77,
+              "predicted": 0.7093327230702231,
+              "score": 0.7496312701855191
+            },
+            {
+              "bin": 4,
+              "positions": 1004,
+              "games": 132,
+              "predicted": 0.9389829073123428,
+              "score": 0.9724377495139893
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6312775879881628,
+          "bias": -0.019764078678503907,
+          "log_loss": 0.2797674591921557,
+          "brier": 0.08647017028838788,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 559,
+              "games": 78,
+              "predicted": 0.0732006615802695,
+              "score": 0.07269640778726237
+            },
+            {
+              "bin": 1,
+              "positions": 344,
+              "games": 67,
+              "predicted": 0.2951537939332205,
+              "score": 0.27917533445591713
+            },
+            {
+              "bin": 2,
+              "positions": 268,
+              "games": 67,
+              "predicted": 0.5062544725871913,
+              "score": 0.5418196977528832
+            },
+            {
+              "bin": 3,
+              "positions": 257,
+              "games": 74,
+              "predicted": 0.7121853094120789,
+              "score": 0.751360178642311
+            },
+            {
+              "bin": 4,
+              "positions": 998,
+              "games": 135,
+              "predicted": 0.944102721040714,
+              "score": 0.973209089301609
+            }
+          ]
+        }
+      },
+      "lead": {
+        "games": 106,
+        "positions": 859,
+        "score": 0.8773584905660378,
+        "original": {
+          "mean": 0.8772122432262256,
+          "bias": -0.00014624733981204516,
+          "log_loss": 0.29195799472419476,
+          "brier": 0.08957957904899438,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.31389930844306946,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 24,
+              "games": 12,
+              "predicted": 0.5095734382018169,
+              "score": 0.42987422578561385
+            },
+            {
+              "bin": 3,
+              "positions": 111,
+              "games": 43,
+              "predicted": 0.7193005408085615,
+              "score": 0.6754988294622938
+            },
+            {
+              "bin": 4,
+              "positions": 723,
+              "games": 99,
+              "predicted": 0.9279103864010005,
+              "score": 0.9400187883721913
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.9024150177198504,
+          "bias": 0.025056527153812812,
+          "log_loss": 0.29599687445453227,
+          "brier": 0.09134070406669356,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.38836668494238324,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 11,
+              "games": 8,
+              "predicted": 0.5294792762112497,
+              "score": 0.3796171260624355
+            },
+            {
+              "bin": 3,
+              "positions": 77,
+              "games": 30,
+              "predicted": 0.729018768598727,
+              "score": 0.6057661268132613
+            },
+            {
+              "bin": 4,
+              "positions": 770,
+              "games": 101,
+              "predicted": 0.9345121044347624,
+              "score": 0.9248549358147075
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.9107647565143077,
+          "bias": 0.033406265948269925,
+          "log_loss": 0.2858656401004329,
+          "brier": 0.0874807184801025,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.3099921184502092,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 10,
+              "games": 7,
+              "predicted": 0.5181753942889387,
+              "score": 0.3419833178869323
+            },
+            {
+              "bin": 3,
+              "positions": 62,
+              "games": 24,
+              "predicted": 0.734192668710754,
+              "score": 0.6383832607011464
+            },
+            {
+              "bin": 4,
+              "positions": 786,
+              "games": 103,
+              "predicted": 0.9389057612856183,
+              "score": 0.9158509592982202
+            }
+          ]
+        }
+      },
+      "impaired": {
+        "games": 94,
+        "positions": 686,
+        "score": 0.8723404255319149,
+        "original": {
+          "mean": 0.862534005536785,
+          "bias": -0.00980641999512982,
+          "log_loss": 0.30259049954122974,
+          "brier": 0.0925418326137067,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.31389930844306946,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 24,
+              "games": 12,
+              "predicted": 0.5094561615069719,
+              "score": 0.43072452191643323
+            },
+            {
+              "bin": 3,
+              "positions": 109,
+              "games": 42,
+              "predicted": 0.7228083726244181,
+              "score": 0.698748783272848
+            },
+            {
+              "bin": 4,
+              "positions": 552,
+              "games": 84,
+              "predicted": 0.9250489003820712,
+              "score": 0.9486850844484707
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.8904972169070386,
+          "bias": 0.01815679137512369,
+          "log_loss": 0.30420979492680295,
+          "brier": 0.09373153287127992,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.38836668494238324,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 11,
+              "games": 8,
+              "predicted": 0.5296629858111063,
+              "score": 0.3942428035043805
+            },
+            {
+              "bin": 3,
+              "positions": 77,
+              "games": 30,
+              "predicted": 0.7298415810150508,
+              "score": 0.5974391778956274
+            },
+            {
+              "bin": 4,
+              "positions": 597,
+              "games": 89,
+              "predicted": 0.9276651350227844,
+              "score": 0.9314105583619176
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.8998119483731958,
+          "bias": 0.02747152284128083,
+          "log_loss": 0.28749308413267705,
+          "brier": 0.08801768633807307,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.3099921184502092,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 10,
+              "games": 7,
+              "predicted": 0.517775144243404,
+              "score": 0.3590880303989867
+            },
+            {
+              "bin": 3,
+              "positions": 62,
+              "games": 24,
+              "predicted": 0.7316272444860179,
+              "score": 0.6079085772547688
+            },
+            {
+              "bin": 4,
+              "positions": 613,
+              "games": 91,
+              "predicted": 0.9327511109792496,
+              "score": 0.922107570003904
+            }
+          ]
+        }
+      },
+      "healthy": {
+        "games": 53,
+        "positions": 173,
+        "score": 0.9056603773584906,
+        "original": {
+          "mean": 0.9079513039666401,
+          "bias": 0.0022909266081496136,
+          "log_loss": 0.2718256364657869,
+          "brier": 0.07932687771392272,
+          "bins": [
+            {
+              "bin": 3,
+              "positions": 2,
+              "games": 2,
+              "predicted": 0.7795789688825606,
+              "score": 0.25
+            },
+            {
+              "bin": 4,
+              "positions": 171,
+              "games": 53,
+              "predicted": 0.9090369051090003,
+              "score": 0.9112050739957716
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.9286083728837987,
+          "bias": 0.022947995525308004,
+          "log_loss": 0.27582042208889224,
+          "brier": 0.08066584100434844,
+          "bins": [
+            {
+              "bin": 4,
+              "positions": 173,
+              "games": 53,
+              "predicted": 0.9286083728837987,
+              "score": 0.9056603773584906
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.9382731077262229,
+          "bias": 0.03261273036773222,
+          "log_loss": 0.28057829703928155,
+          "brier": 0.08143868767146431,
+          "bins": [
+            {
+              "bin": 4,
+              "positions": 173,
+              "games": 53,
+              "predicted": 0.9382731077262229,
+              "score": 0.9056603773584906
+            }
+          ]
+        }
+      },
+      "disabled": {
+        "games": 66,
+        "positions": 509,
+        "score": 0.8636363636363636,
+        "original": {
+          "mean": 0.8593317109130305,
+          "bias": -0.004304652723333095,
+          "log_loss": 0.29197124627201804,
+          "brier": 0.09144250774586143,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.31389930844306946,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 23,
+              "games": 12,
+              "predicted": 0.509876746435655,
+              "score": 0.3967491481874546
+            },
+            {
+              "bin": 3,
+              "positions": 79,
+              "games": 30,
+              "predicted": 0.7037977669108159,
+              "score": 0.694236685581459
+            },
+            {
+              "bin": 4,
+              "positions": 406,
+              "games": 59,
+              "predicted": 0.9341566399381085,
+              "score": 0.9493610979649785
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.8871477592840568,
+          "bias": 0.023511395647693084,
+          "log_loss": 0.295354902769639,
+          "brier": 0.09361729682475832,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.38836668494238324,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 11,
+              "games": 8,
+              "predicted": 0.530179638968499,
+              "score": 0.4045269878119559
+            },
+            {
+              "bin": 3,
+              "positions": 65,
+              "games": 25,
+              "predicted": 0.7231258839519787,
+              "score": 0.6037275207838007
+            },
+            {
+              "bin": 4,
+              "positions": 432,
+              "games": 60,
+              "predicted": 0.9397632446169752,
+              "score": 0.9409291118648229
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.8926203417610177,
+          "bias": 0.028983978124653996,
+          "log_loss": 0.27172399227001615,
+          "brier": 0.08562904022454115,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.3099921184502092,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 10,
+              "games": 7,
+              "predicted": 0.5173141716613388,
+              "score": 0.36312849162011174
+            },
+            {
+              "bin": 3,
+              "positions": 56,
+              "games": 21,
+              "predicted": 0.7299125786698083,
+              "score": 0.5569349558108287
+            },
+            {
+              "bin": 4,
+              "positions": 442,
+              "games": 63,
+              "predicted": 0.9412376835745215,
+              "score": 0.9468918075654473
+            }
+          ]
+        }
+      },
+      "wounded": {
+        "games": 67,
+        "positions": 352,
+        "score": 0.8656716417910447,
+        "original": {
+          "mean": 0.8395130728346321,
+          "bias": -0.026158568956412605,
+          "log_loss": 0.320829835289568,
+          "brier": 0.09566860223645093,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.31389930844306946,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 21,
+              "games": 9,
+              "predicted": 0.49799051417801665,
+              "score": 0.3681077461120619
+            },
+            {
+              "bin": 3,
+              "positions": 77,
+              "games": 31,
+              "predicted": 0.7276260718940083,
+              "score": 0.7287945083707839
+            },
+            {
+              "bin": 4,
+              "positions": 253,
+              "games": 56,
+              "predicted": 0.9117834857782188,
+              "score": 0.9579210468161761
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.8718591814008281,
+          "bias": 0.006187539609783382,
+          "log_loss": 0.31834879993175014,
+          "brier": 0.09594717630321806,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.38836668494238324,
+              "score": 1.0
+            },
+            {
+              "bin": 2,
+              "positions": 9,
+              "games": 6,
+              "predicted": 0.5189951596783884,
+              "score": 0.23404860025579083
+            },
+            {
+              "bin": 3,
+              "positions": 56,
+              "games": 22,
+              "predicted": 0.7329584622546057,
+              "score": 0.6159594966605789
+            },
+            {
+              "bin": 4,
+              "positions": 286,
+              "games": 61,
+              "predicted": 0.9144412138158795,
+              "score": 0.9397936576560817
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.8833868109281577,
+          "bias": 0.017715169137112987,
+          "log_loss": 0.2975620769096476,
+          "brier": 0.08874793255116421,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.3099921184502092,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 7,
+              "games": 4,
+              "predicted": 0.5235193744794926,
+              "score": 0.4736842105263158
+            },
+            {
+              "bin": 3,
+              "positions": 45,
+              "games": 18,
+              "predicted": 0.7199053022498632,
+              "score": 0.6164640351347009
+            },
+            {
+              "bin": 4,
+              "positions": 299,
+              "games": 64,
+              "predicted": 0.9208082336349042,
+              "score": 0.9206920613269006
+            }
+          ]
+        }
+      },
+      "paralyzed": {
+        "games": 56,
+        "positions": 421,
+        "score": 0.9107142857142858,
+        "original": {
+          "mean": 0.8784414738698845,
+          "bias": -0.032272811844401464,
+          "log_loss": 0.2133727471327329,
+          "brier": 0.057454648433551296,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 11,
+              "games": 6,
+              "predicted": 0.504963431784889,
+              "score": 0.13431269674711435
+            },
+            {
+              "bin": 3,
+              "positions": 34,
+              "games": 18,
+              "predicted": 0.7364300989984439,
+              "score": 0.74516705190166
+            },
+            {
+              "bin": 4,
+              "positions": 376,
+              "games": 54,
+              "predicted": 0.9164288275490002,
+              "score": 0.9707240301062814
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.9036352253724067,
+          "bias": -0.0070790603418791394,
+          "log_loss": 0.20849028825149096,
+          "brier": 0.05840170767451185,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 5,
+              "games": 4,
+              "predicted": 0.5196177948218081,
+              "score": 0.2794759825327511
+            },
+            {
+              "bin": 3,
+              "positions": 22,
+              "games": 9,
+              "predicted": 0.7097583656627713,
+              "score": 0.3518114360541249
+            },
+            {
+              "bin": 4,
+              "positions": 394,
+              "games": 54,
+              "predicted": 0.9269095298048895,
+              "score": 0.9680805154736336
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.9108618713880499,
+          "bias": 0.0001475856737641295,
+          "log_loss": 0.19671482107510072,
+          "brier": 0.054520496383971204,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.3099921184502092,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 4,
+              "games": 3,
+              "predicted": 0.5244361309892381,
+              "score": 0.2105263157894737
+            },
+            {
+              "bin": 3,
+              "positions": 19,
+              "games": 7,
+              "predicted": 0.710408113849007,
+              "score": 0.3496540247000088
+            },
+            {
+              "bin": 4,
+              "positions": 397,
+              "games": 55,
+              "predicted": 0.9349675028171264,
+              "score": 0.9637098547905435
+            }
+          ]
+        }
+      },
+      "late_threat": {
+        "games": 135,
+        "positions": 420,
+        "score": 0.5555555555555556,
+        "original": {
+          "mean": 0.46404878187550574,
+          "bias": -0.09150677368004981,
+          "log_loss": 0.3358358873787357,
+          "brier": 0.10514665648416516,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 108,
+              "games": 58,
+              "predicted": 0.0663221006225778,
+              "score": 0.06387963625821644
+            },
+            {
+              "bin": 1,
+              "positions": 106,
+              "games": 42,
+              "predicted": 0.3006475517641427,
+              "score": 0.3786800785083414
+            },
+            {
+              "bin": 2,
+              "positions": 49,
+              "games": 30,
+              "predicted": 0.501555991640034,
+              "score": 0.6936034924551581
+            },
+            {
+              "bin": 3,
+              "positions": 53,
+              "games": 31,
+              "predicted": 0.7035697279525478,
+              "score": 0.9536060733867567
+            },
+            {
+              "bin": 4,
+              "positions": 104,
+              "games": 43,
+              "predicted": 0.916024788621599,
+              "score": 0.9950908198330878
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.5058866485742799,
+          "bias": -0.04966890698127572,
+          "log_loss": 0.31456247646761115,
+          "brier": 0.09684528842487483,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 89,
+              "games": 51,
+              "predicted": 0.062469718284054426,
+              "score": 0.04121468906538945
+            },
+            {
+              "bin": 1,
+              "positions": 56,
+              "games": 40,
+              "predicted": 0.2942456915011398,
+              "score": 0.2758353618057092
+            },
+            {
+              "bin": 2,
+              "positions": 100,
+              "games": 36,
+              "predicted": 0.4880999101646789,
+              "score": 0.545296331772864
+            },
+            {
+              "bin": 3,
+              "positions": 57,
+              "games": 33,
+              "predicted": 0.7131104508636721,
+              "score": 0.8940217391304348
+            },
+            {
+              "bin": 4,
+              "positions": 118,
+              "games": 46,
+              "predicted": 0.9209613360046254,
+              "score": 0.9956859361518551
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.4808307123538709,
+          "bias": -0.07472484320168464,
+          "log_loss": 0.3183864566191913,
+          "brier": 0.09885042485150519,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 106,
+              "games": 57,
+              "predicted": 0.0664757972765518,
+              "score": 0.06035369735997966
+            },
+            {
+              "bin": 1,
+              "positions": 106,
+              "games": 42,
+              "predicted": 0.29863427791976344,
+              "score": 0.3640758173260398
+            },
+            {
+              "bin": 2,
+              "positions": 43,
+              "games": 30,
+              "predicted": 0.4874766716407126,
+              "score": 0.6338050820199421
+            },
+            {
+              "bin": 3,
+              "positions": 49,
+              "games": 32,
+              "predicted": 0.6997426866563335,
+              "score": 0.9164815637494449
+            },
+            {
+              "bin": 4,
+              "positions": 116,
+              "games": 46,
+              "predicted": 0.9235428775846274,
+              "score": 0.9956766104626027
+            }
+          ]
+        }
+      },
+      "late_switch": {
+        "games": 51,
+        "positions": 64,
+        "score": 0.7058823529411765,
+        "original": {
+          "mean": 0.7359863232650787,
+          "bias": 0.030103970323902333,
+          "log_loss": 0.2974626937607288,
+          "brier": 0.09246359593966336,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 4,
+              "games": 4,
+              "predicted": 0.0971950399024146,
+              "score": 0.0
+            },
+            {
+              "bin": 1,
+              "positions": 6,
+              "games": 6,
+              "predicted": 0.32944075198009093,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 6,
+              "games": 6,
+              "predicted": 0.519034434448589,
+              "score": 0.7272727272727273
+            },
+            {
+              "bin": 3,
+              "positions": 9,
+              "games": 8,
+              "predicted": 0.6895889182423437,
+              "score": 0.48837209302325585
+            },
+            {
+              "bin": 4,
+              "positions": 39,
+              "games": 31,
+              "predicted": 0.9268693191806475,
+              "score": 0.95
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.7718049212085538,
+          "bias": 0.0659225682673773,
+          "log_loss": 0.3137558236523484,
+          "brier": 0.10061357748797672,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 3,
+              "games": 3,
+              "predicted": 0.09579298062232584,
+              "score": 0.0
+            },
+            {
+              "bin": 1,
+              "positions": 5,
+              "games": 5,
+              "predicted": 0.33601415430154086,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 4,
+              "games": 4,
+              "predicted": 0.47968919269865423,
+              "score": 0.25
+            },
+            {
+              "bin": 3,
+              "positions": 11,
+              "games": 10,
+              "predicted": 0.6887716012193529,
+              "score": 0.5192307692307693
+            },
+            {
+              "bin": 4,
+              "positions": 41,
+              "games": 33,
+              "predicted": 0.9358251132467347,
+              "score": 0.953125
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.7757881171919687,
+          "bias": 0.0699057642507922,
+          "log_loss": 0.3006424341227228,
+          "brier": 0.09627109544268168,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 3,
+              "games": 3,
+              "predicted": 0.09570105899309078,
+              "score": 0.0
+            },
+            {
+              "bin": 1,
+              "positions": 6,
+              "games": 6,
+              "predicted": 0.3238740919914698,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 4,
+              "games": 4,
+              "predicted": 0.5014091715987473,
+              "score": 0.5
+            },
+            {
+              "bin": 3,
+              "positions": 9,
+              "games": 8,
+              "predicted": 0.6985797815553635,
+              "score": 0.4186046511627907
+            },
+            {
+              "bin": 4,
+              "positions": 42,
+              "games": 33,
+              "predicted": 0.9461053773479121,
+              "score": 0.9538461538461539
+            }
+          ]
+        }
+      },
+      "late_stay": {
+        "games": 192,
+        "positions": 2362,
+        "score": 0.6510416666666666,
+        "original": {
+          "mean": 0.604925971544326,
+          "bias": -0.0461156951223406,
+          "log_loss": 0.2929190090622906,
+          "brier": 0.08967842426398394,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 610,
+              "games": 80,
+              "predicted": 0.0736577728326445,
+              "score": 0.09035898073152657
+            },
+            {
+              "bin": 1,
+              "positions": 316,
+              "games": 65,
+              "predicted": 0.29307774460907293,
+              "score": 0.3122068434559452
+            },
+            {
+              "bin": 2,
+              "positions": 289,
+              "games": 64,
+              "predicted": 0.5060561698692503,
+              "score": 0.5649725825974654
+            },
+            {
+              "bin": 3,
+              "positions": 254,
+              "games": 82,
+              "predicted": 0.706228155157714,
+              "score": 0.8301831677376147
+            },
+            {
+              "bin": 4,
+              "positions": 893,
+              "games": 131,
+              "predicted": 0.9342484166784755,
+              "score": 0.9769149421931996
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6384716227321063,
+          "bias": -0.012570043934560349,
+          "log_loss": 0.28440353030406,
+          "brier": 0.08725063881089551,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 512,
+              "games": 73,
+              "predicted": 0.08077087651770151,
+              "score": 0.06553814635131897
+            },
+            {
+              "bin": 1,
+              "positions": 275,
+              "games": 65,
+              "predicted": 0.29702016711248197,
+              "score": 0.26275614322675783
+            },
+            {
+              "bin": 2,
+              "positions": 293,
+              "games": 67,
+              "predicted": 0.5004158740929756,
+              "score": 0.4602446703721861
+            },
+            {
+              "bin": 3,
+              "positions": 319,
+              "games": 76,
+              "predicted": 0.70993212521834,
+              "score": 0.7525480871588308
+            },
+            {
+              "bin": 4,
+              "positions": 963,
+              "games": 132,
+              "predicted": 0.9394011205692617,
+              "score": 0.9729741677105805
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6308053628130458,
+          "bias": -0.02023630385362095,
+          "log_loss": 0.27788263225064963,
+          "brier": 0.0857851301153318,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 556,
+              "games": 78,
+              "predicted": 0.07288975491458469,
+              "score": 0.07205203803158193
+            },
+            {
+              "bin": 1,
+              "positions": 338,
+              "games": 66,
+              "predicted": 0.2936478737447318,
+              "score": 0.2845774516963888
+            },
+            {
+              "bin": 2,
+              "positions": 264,
+              "games": 67,
+              "predicted": 0.5056175763364632,
+              "score": 0.5285715706778451
+            },
+            {
+              "bin": 3,
+              "positions": 248,
+              "games": 74,
+              "predicted": 0.7127945499517743,
+              "score": 0.7593302191168337
+            },
+            {
+              "bin": 4,
+              "positions": 956,
+              "games": 135,
+              "predicted": 0.9444911293938264,
+              "score": 0.9735730126001925
+            }
+          ]
+        }
+      },
+      "late_impaired": {
+        "games": 82,
+        "positions": 541,
+        "score": 0.9024390243902439,
+        "original": {
+          "mean": 0.880448329070521,
+          "bias": -0.021990695319722937,
+          "log_loss": 0.21745990142078758,
+          "brier": 0.06340453411564635,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 19,
+              "games": 9,
+              "predicted": 0.5090206615731838,
+              "score": 0.2947458351131994
+            },
+            {
+              "bin": 3,
+              "positions": 67,
+              "games": 31,
+              "predicted": 0.7159939267284752,
+              "score": 0.7149185868778991
+            },
+            {
+              "bin": 4,
+              "positions": 455,
+              "games": 75,
+              "predicted": 0.9365983192815158,
+              "score": 0.9751086379435643
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.9046759381179291,
+          "bias": 0.002236913727685292,
+          "log_loss": 0.21531474167160647,
+          "brier": 0.0646129348258144,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 9,
+              "games": 6,
+              "predicted": 0.5283137985048582,
+              "score": 0.30902348578491967
+            },
+            {
+              "bin": 3,
+              "positions": 53,
+              "games": 22,
+              "predicted": 0.7267655727356392,
+              "score": 0.5503330087694113
+            },
+            {
+              "bin": 4,
+              "positions": 479,
+              "games": 77,
+              "predicted": 0.9405720564540283,
+              "score": 0.9701001302132856
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.9109313315372847,
+          "bias": 0.008492307147040752,
+          "log_loss": 0.19435106083375467,
+          "brier": 0.05855873506913953,
+          "bins": [
+            {
+              "bin": 1,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.3099921184502092,
+              "score": 0.0
+            },
+            {
+              "bin": 2,
+              "positions": 9,
+              "games": 6,
+              "predicted": 0.5168449398781346,
+              "score": 0.30902348578491967
+            },
+            {
+              "bin": 3,
+              "positions": 45,
+              "games": 19,
+              "predicted": 0.7262686988436756,
+              "score": 0.5161828226374239
+            },
+            {
+              "bin": 4,
+              "positions": 486,
+              "games": 80,
+              "predicted": 0.9460333703456274,
+              "score": 0.9683406017554855
+            }
+          ]
+        }
+      },
+      "switch": {
+        "games": 179,
+        "positions": 428,
+        "score": 0.6536312849162013,
+        "original": {
+          "mean": 0.5611296594610682,
+          "bias": -0.09250162545513303,
+          "log_loss": 0.576180321963101,
+          "brier": 0.2001315369354268,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 30,
+              "games": 28,
+              "predicted": 0.1292497166155418,
+              "score": 0.14447592067988668
+            },
+            {
+              "bin": 1,
+              "positions": 66,
+              "games": 56,
+              "predicted": 0.3097190195238789,
+              "score": 0.5581076575408439
+            },
+            {
+              "bin": 2,
+              "positions": 106,
+              "games": 86,
+              "predicted": 0.4932177913280494,
+              "score": 0.5854917258256003
+            },
+            {
+              "bin": 3,
+              "positions": 128,
+              "games": 93,
+              "predicted": 0.6999076070713545,
+              "score": 0.752962181464048
+            },
+            {
+              "bin": 4,
+              "positions": 98,
+              "games": 60,
+              "predicted": 0.8970703660801229,
+              "score": 0.9316098000901849
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6199180105368195,
+          "bias": -0.03371327437938175,
+          "log_loss": 0.555922632465165,
+          "brier": 0.1912505073165293,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 16,
+              "games": 15,
+              "predicted": 0.10766061705797267,
+              "score": 0.017341040462427747
+            },
+            {
+              "bin": 1,
+              "positions": 54,
+              "games": 45,
+              "predicted": 0.30523260245306216,
+              "score": 0.41666666666666674
+            },
+            {
+              "bin": 2,
+              "positions": 92,
+              "games": 79,
+              "predicted": 0.5025936179704499,
+              "score": 0.6072874493927124
+            },
+            {
+              "bin": 3,
+              "positions": 126,
+              "games": 100,
+              "predicted": 0.70201178167109,
+              "score": 0.6787476529409197
+            },
+            {
+              "bin": 4,
+              "positions": 140,
+              "games": 75,
+              "predicted": 0.888020923566126,
+              "score": 0.8963677668019502
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6352035380269404,
+          "bias": -0.018427746889260913,
+          "log_loss": 0.538776962935576,
+          "brier": 0.18426130471438076,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 18,
+              "games": 16,
+              "predicted": 0.12136448654399613,
+              "score": 0.07772020725388602
+            },
+            {
+              "bin": 1,
+              "positions": 40,
+              "games": 36,
+              "predicted": 0.31520459592124034,
+              "score": 0.4375531011045029
+            },
+            {
+              "bin": 2,
+              "positions": 103,
+              "games": 86,
+              "predicted": 0.5142862732264071,
+              "score": 0.5791496630919616
+            },
+            {
+              "bin": 3,
+              "positions": 126,
+              "games": 100,
+              "predicted": 0.712575511426247,
+              "score": 0.6706207987346777
+            },
+            {
+              "bin": 4,
+              "positions": 141,
+              "games": 73,
+              "predicted": 0.8967089556845074,
+              "score": 0.9024254251463618
+            }
+          ]
+        }
+      },
+      "first_impaired": {
+        "games": 94,
+        "positions": 94,
+        "score": 0.8723404255319149,
+        "original": {
+          "mean": 0.8386102163411201,
+          "bias": -0.03373020919079476,
+          "log_loss": 0.3366539190219147,
+          "brier": 0.10034686300310203,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 4,
+              "games": 4,
+              "predicted": 0.5393347665667534,
+              "score": 0.75
+            },
+            {
+              "bin": 3,
+              "positions": 26,
+              "games": 26,
+              "predicted": 0.7275670996079078,
+              "score": 0.6923076923076923
+            },
+            {
+              "bin": 4,
+              "positions": 64,
+              "games": 64,
+              "predicted": 0.9024261981248856,
+              "score": 0.953125
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.8718769030835376,
+          "bias": -0.00046352244837731624,
+          "log_loss": 0.33188517638745324,
+          "brier": 0.09939724094387395,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.5768646719110738,
+              "score": 0.0
+            },
+            {
+              "bin": 3,
+              "positions": 17,
+              "games": 17,
+              "predicted": 0.7258552606360065,
+              "score": 0.7058823529411765
+            },
+            {
+              "bin": 4,
+              "positions": 76,
+              "games": 76,
+              "predicted": 0.9084213787780179,
+              "score": 0.9210526315789473
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.8866613024799572,
+          "bias": 0.014320876948042426,
+          "log_loss": 0.31093520041291456,
+          "brier": 0.09193044994679658,
+          "bins": [
+            {
+              "bin": 2,
+              "positions": 1,
+              "games": 1,
+              "predicted": 0.5267197482460126,
+              "score": 0.0
+            },
+            {
+              "bin": 3,
+              "positions": 14,
+              "games": 14,
+              "predicted": 0.7320218572454898,
+              "score": 0.6428571428571429
+            },
+            {
+              "bin": 4,
+              "positions": 79,
+              "games": 79,
+              "predicted": 0.9186219833345963,
+              "score": 0.9240506329113924
+            }
+          ]
+        }
+      },
+      "first_healthy": {
+        "games": 53,
+        "positions": 53,
+        "score": 0.9056603773584906,
+        "original": {
+          "mean": 0.8924009248895465,
+          "bias": -0.013259452468944046,
+          "log_loss": 0.27225055019415895,
+          "brier": 0.07785517281385718,
+          "bins": [
+            {
+              "bin": 3,
+              "positions": 2,
+              "games": 2,
+              "predicted": 0.77821084856987,
+              "score": 0.5
+            },
+            {
+              "bin": 4,
+              "positions": 51,
+              "games": 51,
+              "predicted": 0.8968789670981613,
+              "score": 0.9215686274509803
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.9164862189961852,
+          "bias": 0.010825841637694822,
+          "log_loss": 0.2724531879555654,
+          "brier": 0.07900816763381485,
+          "bins": [
+            {
+              "bin": 4,
+              "positions": 53,
+              "games": 53,
+              "predicted": 0.9164862189961852,
+              "score": 0.9056603773584906
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.9263650836377565,
+          "bias": 0.020704706279265957,
+          "log_loss": 0.2724074794613271,
+          "brier": 0.07913659969365622,
+          "bins": [
+            {
+              "bin": 4,
+              "positions": 53,
+              "games": 53,
+              "predicted": 0.9263650836377565,
+              "score": 0.9056603773584906
+            }
+          ]
+        }
+      },
+      "first_late": {
+        "games": 192,
+        "positions": 192,
+        "score": 0.6510416666666666,
+        "original": {
+          "mean": 0.5879306221468141,
+          "bias": -0.06311104451985254,
+          "log_loss": 0.4127539534459848,
+          "brier": 0.1329222431720045,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 44,
+              "games": 44,
+              "predicted": 0.09768244499255987,
+              "score": 0.18181818181818182
+            },
+            {
+              "bin": 1,
+              "positions": 19,
+              "games": 19,
+              "predicted": 0.26213919096871424,
+              "score": 0.3684210526315789
+            },
+            {
+              "bin": 2,
+              "positions": 20,
+              "games": 20,
+              "predicted": 0.517263263463974,
+              "score": 0.6
+            },
+            {
+              "bin": 3,
+              "positions": 27,
+              "games": 27,
+              "predicted": 0.7104825686525416,
+              "score": 0.8148148148148148
+            },
+            {
+              "bin": 4,
+              "positions": 82,
+              "games": 82,
+              "predicted": 0.9033623490391708,
+              "score": 0.926829268292683
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6276432463405374,
+          "bias": -0.023398420326129293,
+          "log_loss": 0.3989627808604486,
+          "brier": 0.12823744172088714,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 32,
+              "games": 32,
+              "predicted": 0.09787907754766802,
+              "score": 0.125
+            },
+            {
+              "bin": 1,
+              "positions": 30,
+              "games": 30,
+              "predicted": 0.28265071373553446,
+              "score": 0.3333333333333333
+            },
+            {
+              "bin": 2,
+              "positions": 12,
+              "games": 12,
+              "predicted": 0.536473565413888,
+              "score": 0.5833333333333334
+            },
+            {
+              "bin": 3,
+              "positions": 27,
+              "games": 27,
+              "predicted": 0.7110429039603431,
+              "score": 0.7037037037037037
+            },
+            {
+              "bin": 4,
+              "positions": 91,
+              "games": 91,
+              "predicted": 0.9149451671636906,
+              "score": 0.9340659340659341
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6317758835794272,
+          "bias": -0.019265783087239415,
+          "log_loss": 0.3969918703340573,
+          "brier": 0.12915152642403696,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 34,
+              "games": 34,
+              "predicted": 0.08978590303098652,
+              "score": 0.14705882352941177
+            },
+            {
+              "bin": 1,
+              "positions": 28,
+              "games": 28,
+              "predicted": 0.2775754736039074,
+              "score": 0.32142857142857145
+            },
+            {
+              "bin": 2,
+              "positions": 11,
+              "games": 11,
+              "predicted": 0.5155127623886979,
+              "score": 0.7272727272727273
+            },
+            {
+              "bin": 3,
+              "positions": 29,
+              "games": 29,
+              "predicted": 0.7191265531614273,
+              "score": 0.6896551724137931
+            },
+            {
+              "bin": 4,
+              "positions": 90,
+              "games": 90,
+              "predicted": 0.9327869472814445,
+              "score": 0.9222222222222223
+            }
+          ]
+        }
+      },
+      "novel": {
+        "games": 192,
+        "positions": 5184,
+        "score": 0.6510416666666667,
+        "original": {
+          "mean": 0.5620214195256159,
+          "bias": -0.08902024714105085,
+          "log_loss": 0.4577772133973832,
+          "brier": 0.15089557133451428,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 894,
+              "games": 94,
+              "predicted": 0.09864318402126927,
+              "score": 0.15502572576445314
+            },
+            {
+              "bin": 1,
+              "positions": 858,
+              "games": 129,
+              "predicted": 0.30293192381288625,
+              "score": 0.39886213011631777
+            },
+            {
+              "bin": 2,
+              "positions": 956,
+              "games": 158,
+              "predicted": 0.5028589814313464,
+              "score": 0.6489630225478328
+            },
+            {
+              "bin": 3,
+              "positions": 999,
+              "games": 159,
+              "predicted": 0.6987620787178731,
+              "score": 0.8187798329996914
+            },
+            {
+              "bin": 4,
+              "positions": 1477,
+              "games": 137,
+              "predicted": 0.9112404536279131,
+              "score": 0.9570550234098532
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6111611805690572,
+          "bias": -0.03988048609760954,
+          "log_loss": 0.43765377465443006,
+          "brier": 0.14309757641794746,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 699,
+              "games": 84,
+              "predicted": 0.10217086772363733,
+              "score": 0.11951612108609015
+            },
+            {
+              "bin": 1,
+              "positions": 679,
+              "games": 112,
+              "predicted": 0.3045156715167381,
+              "score": 0.3233931675635898
+            },
+            {
+              "bin": 2,
+              "positions": 946,
+              "games": 148,
+              "predicted": 0.5012525313114519,
+              "score": 0.5645162700227007
+            },
+            {
+              "bin": 3,
+              "positions": 1123,
+              "games": 168,
+              "predicted": 0.7031408088193983,
+              "score": 0.7648266477521185
+            },
+            {
+              "bin": 4,
+              "positions": 1737,
+              "games": 144,
+              "predicted": 0.9148965157570071,
+              "score": 0.9450077119628628
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6121756621948296,
+          "bias": -0.03886600447183723,
+          "log_loss": 0.4292426531828907,
+          "brier": 0.1397590811561689,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 752,
+              "games": 88,
+              "predicted": 0.09721518577908651,
+              "score": 0.13003771095926617
+            },
+            {
+              "bin": 1,
+              "positions": 711,
+              "games": 107,
+              "predicted": 0.30344193677415354,
+              "score": 0.3096632701280617
+            },
+            {
+              "bin": 2,
+              "positions": 883,
+              "games": 148,
+              "predicted": 0.5057209486253191,
+              "score": 0.5696847845281302
+            },
+            {
+              "bin": 3,
+              "positions": 1165,
+              "games": 167,
+              "predicted": 0.7059734538001956,
+              "score": 0.769058531909369
+            },
+            {
+              "bin": 4,
+              "positions": 1673,
+              "games": 144,
+              "predicted": 0.9179337204567345,
+              "score": 0.9443814635277733
+            }
+          ]
+        }
+      },
+      "late_novel": {
+        "games": 192,
+        "positions": 2426,
+        "score": 0.6510416666666666,
+        "original": {
+          "mean": 0.6049130758282089,
+          "bias": -0.04612859083845779,
+          "log_loss": 0.29466153525697814,
+          "brier": 0.09028433613650906,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 614,
+              "games": 80,
+              "predicted": 0.07400106718227327,
+              "score": 0.09101879882513131
+            },
+            {
+              "bin": 1,
+              "positions": 322,
+              "games": 66,
+              "predicted": 0.2934509785260675,
+              "score": 0.3067011878721648
+            },
+            {
+              "bin": 2,
+              "positions": 295,
+              "games": 65,
+              "predicted": 0.5070268795253249,
+              "score": 0.5791461880200752
+            },
+            {
+              "bin": 3,
+              "positions": 263,
+              "games": 83,
+              "predicted": 0.7059209305316226,
+              "score": 0.826218731118894
+            },
+            {
+              "bin": 4,
+              "positions": 932,
+              "games": 131,
+              "predicted": 0.9337809347660131,
+              "score": 0.9759991040338236
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6386807180881203,
+          "bias": -0.012360948578546428,
+          "log_loss": 0.2861816774254619,
+          "brier": 0.08787381947035451,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 515,
+              "games": 73,
+              "predicted": 0.08112348351148868,
+              "score": 0.06610544513501716
+            },
+            {
+              "bin": 1,
+              "positions": 280,
+              "games": 67,
+              "predicted": 0.29843107505406413,
+              "score": 0.2583225480688685
+            },
+            {
+              "bin": 2,
+              "positions": 297,
+              "games": 67,
+              "predicted": 0.4996376471671212,
+              "score": 0.46776274133196666
+            },
+            {
+              "bin": 3,
+              "positions": 330,
+              "games": 77,
+              "predicted": 0.7093327230702231,
+              "score": 0.7496312701855191
+            },
+            {
+              "bin": 4,
+              "positions": 1004,
+              "games": 132,
+              "predicted": 0.9389829073123428,
+              "score": 0.9724377495139893
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6312775879881628,
+          "bias": -0.019764078678503907,
+          "log_loss": 0.2797674591921557,
+          "brier": 0.08647017028838788,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 559,
+              "games": 78,
+              "predicted": 0.0732006615802695,
+              "score": 0.07269640778726237
+            },
+            {
+              "bin": 1,
+              "positions": 344,
+              "games": 67,
+              "predicted": 0.2951537939332205,
+              "score": 0.27917533445591713
+            },
+            {
+              "bin": 2,
+              "positions": 268,
+              "games": 67,
+              "predicted": 0.5062544725871913,
+              "score": 0.5418196977528832
+            },
+            {
+              "bin": 3,
+              "positions": 257,
+              "games": 74,
+              "predicted": 0.7121853094120789,
+              "score": 0.751360178642311
+            },
+            {
+              "bin": 4,
+              "positions": 998,
+              "games": 135,
+              "predicted": 0.944102721040714,
+              "score": 0.973209089301609
+            }
+          ]
+        }
+      },
+      "dev2": {
+        "games": 96,
+        "positions": 1488,
+        "score": 0.59375,
+        "original": {
+          "mean": 0.5429861792880182,
+          "bias": -0.050763820711981746,
+          "log_loss": 0.332804245377142,
+          "brier": 0.10295876347741577,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 448,
+              "games": 48,
+              "predicted": 0.08160575306099802,
+              "score": 0.11324061976720048
+            },
+            {
+              "bin": 1,
+              "positions": 264,
+              "games": 41,
+              "predicted": 0.2938374408563578,
+              "score": 0.2722563007134108
+            },
+            {
+              "bin": 2,
+              "positions": 204,
+              "games": 39,
+              "predicted": 0.5030475693165779,
+              "score": 0.5183791059628248
+            },
+            {
+              "bin": 3,
+              "positions": 144,
+              "games": 47,
+              "predicted": 0.7015557387733969,
+              "score": 0.8570783171497254
+            },
+            {
+              "bin": 4,
+              "positions": 428,
+              "games": 58,
+              "predicted": 0.9234161776378551,
+              "score": 0.9838294170204804
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.5820913075556762,
+          "bias": -0.011658692444323819,
+          "log_loss": 0.3237767612871392,
+          "brier": 0.10081674344749347,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 371,
+              "games": 43,
+              "predicted": 0.08654836957735951,
+              "score": 0.08188745314672359
+            },
+            {
+              "bin": 1,
+              "positions": 223,
+              "games": 44,
+              "predicted": 0.29704880698932296,
+              "score": 0.2510959595922531
+            },
+            {
+              "bin": 2,
+              "positions": 229,
+              "games": 40,
+              "predicted": 0.49634368103203197,
+              "score": 0.3969077108409099
+            },
+            {
+              "bin": 3,
+              "positions": 199,
+              "games": 43,
+              "predicted": 0.707222759083356,
+              "score": 0.7599936759194721
+            },
+            {
+              "bin": 4,
+              "positions": 466,
+              "games": 59,
+              "predicted": 0.9289526386343624,
+              "score": 0.9821853325664945
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.5732751718125929,
+          "bias": -0.02047482818740705,
+          "log_loss": 0.3153531453065088,
+          "brier": 0.09844551574291109,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 407,
+              "games": 46,
+              "predicted": 0.0791732028027835,
+              "score": 0.08550173341478505
+            },
+            {
+              "bin": 1,
+              "positions": 284,
+              "games": 44,
+              "predicted": 0.2973329141916747,
+              "score": 0.2726176528944896
+            },
+            {
+              "bin": 2,
+              "positions": 189,
+              "games": 41,
+              "predicted": 0.5086383068544132,
+              "score": 0.47225956664755625
+            },
+            {
+              "bin": 3,
+              "positions": 144,
+              "games": 40,
+              "predicted": 0.7149689748161774,
+              "score": 0.7617233492280446
+            },
+            {
+              "bin": 4,
+              "positions": 464,
+              "games": 60,
+              "predicted": 0.9338243956642706,
+              "score": 0.9834546648460372
+            }
+          ]
+        }
+      },
+      "transfer": {
+        "games": 96,
+        "positions": 938,
+        "score": 0.7083333333333334,
+        "original": {
+          "mean": 0.6668399723683995,
+          "bias": -0.04149336096493385,
+          "log_loss": 0.25651882513681434,
+          "brier": 0.07760990879560237,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 166,
+              "games": 32,
+              "predicted": 0.06406374802106532,
+              "score": 0.061980738533601226
+            },
+            {
+              "bin": 1,
+              "positions": 58,
+              "games": 25,
+              "predicted": 0.2925641140028307,
+              "score": 0.38574627463403977
+            },
+            {
+              "bin": 2,
+              "positions": 91,
+              "games": 26,
+              "predicted": 0.5124981583100898,
+              "score": 0.6626967607150829
+            },
+            {
+              "bin": 3,
+              "positions": 119,
+              "games": 36,
+              "predicted": 0.7110696641018344,
+              "score": 0.7898199208580686
+            },
+            {
+              "bin": 4,
+              "positions": 504,
+              "games": 73,
+              "predicted": 0.9406276488561379,
+              "score": 0.9708265839648113
+            }
+          ]
+        },
+        "scalar": {
+          "mean": 0.6952701286205644,
+          "bias": -0.013063204712769028,
+          "log_loss": 0.24858659356378462,
+          "brier": 0.07493089549321554,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 144,
+              "games": 30,
+              "predicted": 0.07472476043399504,
+              "score": 0.047490363150344155
+            },
+            {
+              "bin": 1,
+              "positions": 57,
+              "games": 23,
+              "predicted": 0.3017593662038354,
+              "score": 0.2757230733962481
+            },
+            {
+              "bin": 2,
+              "positions": 68,
+              "games": 27,
+              "predicted": 0.5058588307177689,
+              "score": 0.6015838348386441
+            },
+            {
+              "bin": 3,
+              "positions": 131,
+              "games": 34,
+              "predicted": 0.7118471027069234,
+              "score": 0.73728270778026
+            },
+            {
+              "bin": 4,
+              "positions": 538,
+              "games": 73,
+              "predicted": 0.9458747100537558,
+              "score": 0.9657401802104989
+            }
+          ]
+        },
+        "capacity": {
+          "mean": 0.6892800041637326,
+          "bias": -0.019053329169600754,
+          "log_loss": 0.24418177307780253,
+          "brier": 0.07449482483386466,
+          "bins": [
+            {
+              "bin": 0,
+              "positions": 152,
+              "games": 32,
+              "predicted": 0.06582933122050996,
+              "score": 0.05689203205370609
+            },
+            {
+              "bin": 1,
+              "positions": 60,
+              "games": 23,
+              "predicted": 0.2898023484626682,
+              "score": 0.29527957429907203
+            },
+            {
+              "bin": 2,
+              "positions": 79,
+              "games": 26,
+              "predicted": 0.5026422478020072,
+              "score": 0.6472241854281733
+            },
+            {
+              "bin": 3,
+              "positions": 113,
+              "games": 34,
+              "predicted": 0.7089109433139179,
+              "score": 0.7391702026540254
+            },
+            {
+              "bin": 4,
+              "positions": 534,
+              "games": 75,
+              "predicted": 0.951238931400284,
+              "score": 0.966095617051794
+            }
+          ]
+        }
+      },
+      "switch_cost": {
+        "verified": 428,
+        "unknown": 0,
+        "known_exposure": 240,
+        "next_request": 428,
+        "matched": 240,
+        "mean_exposure": 0.23530374121333678,
+        "mean_net_loss": 0.16848308273685267
+      }
+    },
+    "latency_ms": {
+      "search-7d": [
+        2.2348,
+        22.152559999999994,
+        33.200409
+      ],
+      "search-8e": [
+        2.3422,
+        23.75860999999999,
+        33.844424
+      ]
+    },
+    "decisions": {
+      "search-7d": {
+        "requests": 6232,
+        "nodes": 16010,
+        "direct": 3722,
+        "broad": 1324,
+        "light": 898,
+        "deep": 288
+      },
+      "search-8e": {
+        "requests": 6203,
+        "nodes": 17257,
+        "direct": 3591,
+        "light": 831,
+        "broad": 1458,
+        "deep": 323
+      },
+      "shadow": {
+        "requests": 6232,
+        "nodes": 16010,
+        "changed": 63,
+        "broad": 30,
+        "move_to_move": 46,
+        "light": 16,
+        "deep": 17,
+        "move_to_switch": 7,
+        "switch_to_switch": 5,
+        "switch_to_move": 5
+      }
+    },
+    "warnings": 0,
+    "excluded_terminals": 0
+  },
+  "sources": {
+    "diagnostics/endgame_budget.py": "a8a8f3118f8fd277bfa835ef7c807dc73988a424c231cd2a12180534a42361a5",
+    "diagnostics/endgame_data.py": "c5533517d008069a98e5ed0199606a50349986916d9243f16607028d4194efe3",
+    "diagnostics/endgame_model.py": "31b2926d5b5c2f94cdf3b69b24e97eca9a235075f86cee321510cbe1abe7ad94",
+    "diagnostics/endgame_policy.py": "ddf60a00417cce2130c1005273128df142665b58ac4c86cd241f2aba43809e56",
+    "diagnostics/endgame_results.py": "bec64d9b22696166fbc0a4b9286fa7033fcd7039de5a2482da3f4453c65a9361",
+    "diagnostics/endgame_run.py": "68ddeb6ae10a0ee96b825ee244828815866ef78f49da98197fb9b62d6b48d631"
+  },
+  "spec": "0b6b71c04b433c69ffe2ca85cd7578d41e3d4f4f251816497d032ca4fd242a08",
+  "ledger_sha256": "5ef50e0e53803c15ebd35f15b8c8ae423186b0c22941f83c4ce95620b9c91eb5"
+}

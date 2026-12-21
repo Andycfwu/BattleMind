@@ -1,0 +1,3074 @@
+[
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 0,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 1,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 2,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 3,
+    "result": "b",
+    "turns": 33
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 4,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 5,
+    "result": "b",
+    "turns": 33
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 6,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 7,
+    "result": "draw",
+    "turns": 44
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 8,
+    "result": "b",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 9,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 10,
+    "result": "b",
+    "turns": 31
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 11,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 12,
+    "result": "b",
+    "turns": 27
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 13,
+    "result": "b",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 14,
+    "result": "a",
+    "turns": 38
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 15,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 16,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 17,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 18,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 19,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 20,
+    "result": "a",
+    "turns": 35
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 21,
+    "result": "a",
+    "turns": 14
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 22,
+    "result": "a",
+    "turns": 37
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 23,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 0,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 1,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 2,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 3,
+    "result": "b",
+    "turns": 28
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 4,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 5,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 6,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 7,
+    "result": "b",
+    "turns": 46
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 8,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 9,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 10,
+    "result": "b",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 11,
+    "result": "a",
+    "turns": 37
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 12,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 13,
+    "result": "a",
+    "turns": 35
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 14,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 15,
+    "result": "a",
+    "turns": 49
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 16,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 17,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 18,
+    "result": "b",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 19,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 20,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 21,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 22,
+    "result": "b",
+    "turns": 32
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "tempo",
+    "match": 23,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 0,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 1,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 2,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 3,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 4,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 5,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 6,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 7,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 8,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 9,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 10,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 11,
+    "result": "b",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 12,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 13,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 14,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 15,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 16,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 17,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 18,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 19,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 20,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 21,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 22,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 23,
+    "result": "b",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 0,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 1,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 2,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 3,
+    "result": "a",
+    "turns": 39
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 4,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 5,
+    "result": "b",
+    "turns": 32
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 6,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 7,
+    "result": "a",
+    "turns": 31
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 8,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 9,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 10,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 11,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 12,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 13,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 14,
+    "result": "a",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 15,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 16,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 17,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 18,
+    "result": "b",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 19,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 20,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 21,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 22,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "tempo",
+    "match": 23,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 0,
+    "result": "a",
+    "turns": 44
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 1,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 2,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 3,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 4,
+    "result": "a",
+    "turns": 28
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 5,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 6,
+    "result": "draw",
+    "turns": 54
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 7,
+    "result": "a",
+    "turns": 67
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 8,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 9,
+    "result": "b",
+    "turns": 41
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 10,
+    "result": "a",
+    "turns": 30
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 11,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 12,
+    "result": "b",
+    "turns": 33
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 13,
+    "result": "a",
+    "turns": 46
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 14,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 15,
+    "result": "b",
+    "turns": 29
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 16,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 17,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 18,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 19,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 20,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 21,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 22,
+    "result": "b",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 23,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 0,
+    "result": "a",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 1,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 2,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 3,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 4,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 5,
+    "result": "a",
+    "turns": 45
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 6,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 7,
+    "result": "a",
+    "turns": 40
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 8,
+    "result": "a",
+    "turns": 79
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 9,
+    "result": "b",
+    "turns": 46
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 10,
+    "result": "b",
+    "turns": 99
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 11,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 12,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 13,
+    "result": "a",
+    "turns": 45
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 14,
+    "result": "b",
+    "turns": 53
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 15,
+    "result": "a",
+    "turns": 56
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 16,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 17,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 18,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 19,
+    "result": "b",
+    "turns": 13
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 20,
+    "result": "a",
+    "turns": 34
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 21,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 22,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "pivot",
+    "match": 23,
+    "result": "b",
+    "turns": 27
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 0,
+    "result": "a",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 1,
+    "result": "a",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 2,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 3,
+    "result": "a",
+    "turns": 31
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 4,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 5,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 6,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 7,
+    "result": "b",
+    "turns": 39
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 8,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 9,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 10,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 11,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 12,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 13,
+    "result": "b",
+    "turns": 34
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 14,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 15,
+    "result": "b",
+    "turns": 35
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 16,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 17,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 18,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 19,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 20,
+    "result": "a",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 21,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 22,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 23,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 0,
+    "result": "b",
+    "turns": 42
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 1,
+    "result": "a",
+    "turns": 39
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 2,
+    "result": "b",
+    "turns": 30
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 3,
+    "result": "a",
+    "turns": 34
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 4,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 5,
+    "result": "b",
+    "turns": 33
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 6,
+    "result": "a",
+    "turns": 29
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 7,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 8,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 9,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 10,
+    "result": "b",
+    "turns": 15
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 11,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 12,
+    "result": "b",
+    "turns": 130
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 13,
+    "result": "b",
+    "turns": 51
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 14,
+    "result": "a",
+    "turns": 30
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 15,
+    "result": "b",
+    "turns": 108
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 16,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 17,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 18,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 19,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 20,
+    "result": "a",
+    "turns": 29
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 21,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 22,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "pivot",
+    "match": 23,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 0,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 1,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 2,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 3,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 4,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 5,
+    "result": "b",
+    "turns": 14
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 6,
+    "result": "a",
+    "turns": 12
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 7,
+    "result": "b",
+    "turns": 10
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 8,
+    "result": "a",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 9,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 10,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 11,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 12,
+    "result": "a",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 13,
+    "result": "b",
+    "turns": 42
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 14,
+    "result": "a",
+    "turns": 29
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 15,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 16,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 17,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 18,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 19,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 20,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 21,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 22,
+    "result": "b",
+    "turns": 10
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 23,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 0,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 1,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 2,
+    "result": "a",
+    "turns": 29
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 3,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 4,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 5,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 6,
+    "result": "a",
+    "turns": 13
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 7,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 8,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 9,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 10,
+    "result": "a",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 11,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 12,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 13,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 14,
+    "result": "a",
+    "turns": 32
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 15,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 16,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 17,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 18,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 19,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 20,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 21,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 22,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "finisher",
+    "match": 23,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 0,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 1,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 2,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 3,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 4,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 5,
+    "result": "a",
+    "turns": 13
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 6,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 7,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 8,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 9,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 10,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 11,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 12,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 13,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 14,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 15,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 16,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 17,
+    "result": "b",
+    "turns": 34
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 18,
+    "result": "a",
+    "turns": 28
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 19,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 20,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 21,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 22,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 23,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 0,
+    "result": "a",
+    "turns": 45
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 1,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 2,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 3,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 4,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 5,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 6,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 7,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 8,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 9,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 10,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 11,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 12,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 13,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 14,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 15,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 16,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 17,
+    "result": "b",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 18,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 19,
+    "result": "b",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 20,
+    "result": "b",
+    "turns": 33
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 21,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 22,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "finisher",
+    "match": 23,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 0,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 1,
+    "result": "b",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 2,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 3,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 4,
+    "result": "a",
+    "turns": 198
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 5,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 6,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 7,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 8,
+    "result": "a",
+    "turns": 53
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 9,
+    "result": "b",
+    "turns": 27
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 10,
+    "result": "a",
+    "turns": 32
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 11,
+    "result": "a",
+    "turns": 25
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 12,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 13,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 14,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 15,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 16,
+    "result": "b",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 17,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 18,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 19,
+    "result": "b",
+    "turns": 21
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 20,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 21,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 22,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 23,
+    "result": "b",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 0,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 1,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 2,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 3,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 4,
+    "result": "a",
+    "turns": 12
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 5,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 6,
+    "result": "a",
+    "turns": 14
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 7,
+    "result": "a",
+    "turns": 11
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 8,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 9,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 10,
+    "result": "a",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 11,
+    "result": "b",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 12,
+    "result": "a",
+    "turns": 96
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 13,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 14,
+    "result": "a",
+    "turns": 90
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 15,
+    "result": "b",
+    "turns": 42
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 16,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 17,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 18,
+    "result": "a",
+    "turns": 15
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 19,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 20,
+    "result": "b",
+    "turns": 10
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 21,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 22,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "dev1",
+    "opponent": "relay",
+    "match": 23,
+    "result": "a",
+    "turns": 30
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 0,
+    "result": "b",
+    "turns": 37
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 1,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 2,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 3,
+    "result": "a",
+    "turns": 21
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 4,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 5,
+    "result": "b",
+    "turns": 14
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 6,
+    "result": "a",
+    "turns": 31
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 7,
+    "result": "a",
+    "turns": 16
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 8,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 9,
+    "result": "b",
+    "turns": 28
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 10,
+    "result": "b",
+    "turns": 22
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 11,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 12,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 13,
+    "result": "a",
+    "turns": 34
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 14,
+    "result": "a",
+    "turns": 57
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 15,
+    "result": "b",
+    "turns": 51
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 16,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 17,
+    "result": "a",
+    "turns": 18
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 18,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 19,
+    "result": "b",
+    "turns": 44
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 20,
+    "result": "a",
+    "turns": 31
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 21,
+    "result": "a",
+    "turns": 39
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 22,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "neural-tactical",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 23,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 0,
+    "result": "b",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 1,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 2,
+    "result": "a",
+    "turns": 91
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 3,
+    "result": "a",
+    "turns": 24
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 4,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 5,
+    "result": "a",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 6,
+    "result": "a",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 7,
+    "result": "a",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 8,
+    "result": "a",
+    "turns": 14
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 9,
+    "result": "a",
+    "turns": 33
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 10,
+    "result": "b",
+    "turns": 15
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 11,
+    "result": "b",
+    "turns": 25
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 12,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 13,
+    "result": "b",
+    "turns": 113
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 14,
+    "result": "b",
+    "turns": 93
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 15,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 16,
+    "result": "a",
+    "turns": 19
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 17,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 18,
+    "result": "b",
+    "turns": 23
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 19,
+    "result": "b",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 20,
+    "result": "b",
+    "turns": 20
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 21,
+    "result": "a",
+    "turns": 17
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 22,
+    "result": "b",
+    "turns": 26
+  },
+  {
+    "agent": "search-7d",
+    "pack": "transfer",
+    "opponent": "relay",
+    "match": 23,
+    "result": "b",
+    "turns": 23
+  }
+]

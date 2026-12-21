@@ -1,0 +1,19 @@
+{
+  "development": "71154d1653df211cdda23eb90563f7a2d06feb52c22cba452e05ba12f3a44263",
+  "transfer": "812d04d30c7bea4a99acdabd5002eeb144fe6b4974c6b653ae96b56ca6d312e0",
+  "source": {
+    "loss_patterns.py": "133ef6c478562ab51a0e2bf49b833fe52cff550a9dae122311985bff6860de02",
+    "loss_review.py": "3ed85988f09c4b3049b35c4ad2bfb673b315378c9baf4d334633a2bd42dccf74"
+  },
+  "review": "a3c800f81a5dddef3ce82bd6a1a9d1251e043a68b53376a1aad0168ef5e16633",
+  "inventory": "b387ea4db7d055f0bbc01f82a9cdcc838110016706c070e61fe102ba96d0c18f",
+  "publisher": "a4f2847adbd3150301db89e4148d2640eb0993b04b8f5304b50f8a7febc310ce",
+  "exports": {
+    "8B-games.json": "e8bf0ab64c90deb5872a6d9e79176e88cdc8eff0d50b9081b2d43db49337ea4a",
+    "8B.json": "e8de54ffc27020d758dcdb652c973480f1d3328d186188b1194aea64aec363cd",
+    "8C-games.json": "5604a29519e9b056ff34109b4734b90214c70f021eab7a5251cac85b66f270f9",
+    "8C.json": "dc18ea5ec3d6b0837ac248aff64c0d1b88f1f938e21c817cdeee4877671218df",
+    "metrics.json": "9f3ed38e9caf0b7b3294ffb0eed06d18b87d32a0923a5be2f7f11e60b3ec5869",
+    "schedule.json": "729f3716e6de5dbb0982b5202ff1734b92a63a4d3ec41b4ffd0b5cc114f9c497"
+  }
+}

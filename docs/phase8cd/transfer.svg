@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 386" width="960" height="386" role="img" aria-labelledby="title desc">
+<title id="title">7D search versus tactical play</title>
+<desc id="desc">All five 95 percent paired bootstrap intervals cross zero. Both agents won 28 of 48 games against new opponents on new teams.</desc>
+<rect width="960" height="386" rx="14" fill="#111e31"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f5f7fb">
+<text x="32" y="40" font-size="24" font-weight="bold">Did search travel well?</text>
+<text x="32" y="68" font-size="16" fill="#c6d4e5">7D minus tactical score in percentage points   ·   384 games   ·   95% paired intervals</text>
+<rect x="18" y="224" width="924" height="44" rx="6" fill="#193847"/>
+<g font-size="14" fill="#a7bdd2"><text x="32" y="102">Teams / opponents</text><text x="799" y="102">Difference</text><text x="892" y="102">Pairs*</text></g>
+<line x1="312" x2="312" y1="112" y2="318" stroke="#344c65"/><text x="312" y="102" text-anchor="middle" fill="#c6d4e5" font-size="14">-30</text>
+<line x1="426" x2="426" y1="112" y2="318" stroke="#344c65"/><text x="426" y="102" text-anchor="middle" fill="#c6d4e5" font-size="14">-15</text>
+<line x1="540" x2="540" y1="112" y2="318" stroke="#ccdae8"/><text x="540" y="102" text-anchor="middle" fill="#c6d4e5" font-size="14">0</text>
+<line x1="654" x2="654" y1="112" y2="318" stroke="#344c65"/><text x="654" y="102" text-anchor="middle" fill="#c6d4e5" font-size="14">+15</text>
+<line x1="768" x2="768" y1="112" y2="318" stroke="#344c65"/><text x="768" y="102" text-anchor="middle" fill="#c6d4e5" font-size="14">+30</text>
+<g transform="translate(0 126)" font-size="17"><text x="32" y="6">Familiar / familiar</text><path d="M413,0 H698" stroke="#8cbafa" stroke-width="4" stroke-linecap="round"/><circle cx="588" r="7" fill="#8cbafa" stroke="#111e31" stroke-width="2"/><text x="840" y="6" text-anchor="middle" fill="#8cbafa" font-weight="bold">+6.3</text><text x="910" y="6" text-anchor="middle">48</text></g>
+<g transform="translate(0 166)" font-size="17"><text x="32" y="6">Familiar / new</text><path d="M398,0 H667" stroke="#8cbafa" stroke-width="4" stroke-linecap="round"/><circle cx="540" r="7" fill="#8cbafa" stroke="#111e31" stroke-width="2"/><text x="840" y="6" text-anchor="middle" fill="#8cbafa" font-weight="bold">0.0</text><text x="910" y="6" text-anchor="middle">48</text></g>
+<g transform="translate(0 206)" font-size="17"><text x="32" y="6">New / familiar</text><path d="M318,0 H603" stroke="#8cbafa" stroke-width="4" stroke-linecap="round"/><circle cx="477" r="7" fill="#8cbafa" stroke="#111e31" stroke-width="2"/><text x="840" y="6" text-anchor="middle" fill="#8cbafa" font-weight="bold">−8.3</text><text x="910" y="6" text-anchor="middle">48</text></g>
+<g transform="translate(0 246)" font-size="17"><text x="32" y="6">New / new  (primary)</text><path d="M429,0 H651" stroke="#60e1ca" stroke-width="4" stroke-linecap="round"/><circle cx="540" r="7" fill="#60e1ca" stroke="#111e31" stroke-width="2"/><text x="840" y="6" text-anchor="middle" fill="#60e1ca" font-weight="bold">0.0</text><text x="910" y="6" text-anchor="middle">48</text></g>
+<g transform="translate(0 301)" font-size="17"><text x="32" y="6">Overall</text><path d="M477,0 H595" stroke="#8cbafa" stroke-width="4" stroke-linecap="round"/><circle cx="536" r="7" fill="#8cbafa" stroke="#111e31" stroke-width="2"/><text x="840" y="6" text-anchor="middle" fill="#8cbafa" font-weight="bold">−0.5</text><text x="910" y="6" text-anchor="middle">192</text></g>
+<text x="32" y="350" font-size="14" fill="#bdd0e5">*Matched schedule slots, one game per policy. Resampling keeps team pairs together within each pack.</text>
+<text x="32" y="371" font-size="14" fill="#bdd0e5">Six overlapping team pairs per pack limit precision. The games used unmatched simulator randomness.</text>
+</g></svg>

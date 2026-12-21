@@ -1,5 +1,17 @@
 # BattleMind project rules
 
+- Phase 8E is complete. See `docs/PHASE-8E-STATUS.md` and `docs/PHASE-8E-PLAN.md`.
+  Preserve `runs/endgame-8e-1`, the 384 consumed slots, pinned diagnostics and
+  `docs/phase8e`. No rerun, default promotion or additional training.
+  `python -B -m diagnostics.endgame_results` reproduces paired estimates
+  from the public blocks. Forecast improvement alone is insufficient for play.
+
+- Phase 8C/D is complete. Read `docs/PHASE-8CD-STATUS.md`. Preserve
+  `runs/transfer-8cd-1` (384 games), `runs/loss-review-8d-1`, roster fixtures,
+  frozen diagnostic sources and `docs/phase8cd`. No reruns, training or promotion.
+  `python -B -m diagnostics.transfer_results` needs only the public schedule
+  and NumPy. Both new rivals and all four new rosters have now been evaluated.
+
 - Phase 8A/B is the live development comparison in `docs/PHASE-8AB-STATUS.md`.
   Preserve `runs/live-8ab-1` (zero-dispatch launcher failure), `runs/live-8ab-2`
   (288 verified games) and the `diagnostics/live_*.py` source pins. Never rerun

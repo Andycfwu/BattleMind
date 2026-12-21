@@ -4,6 +4,26 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
+## Phase 8E | Does a better endgame forecast win more battles?
+
+An 18-coefficient adjustment trained on 1,032 retained games reduced endgame
+log loss **5.1%** versus the frozen ensemble in fresh local play. Its edge
+over simple recalibration remains uncertain. It changed **63 of 6,232**
+replayed choices. Across 384 live games, its score was 1.56 points lower
+than 7D, with a paired 95% interval from −8.59 to +4.69 points.
+Tactical remains the default.
+
+[Experiment and results](docs/PHASE-8E-STATUS.md) · [How it works](docs/PHASE-8E-METHOD.md) · [Reproduce the comparison](diagnostics/endgame_results.py)
+
+## Phase 8C/D | How well did search transfer?
+
+On **new teams against new opponents**, learned search and tactical play
+each won **28 of 48**. Across 384 local games, tactical won 112 and search
+won 111. Tactical remains the faster default. Reviewing all 80 search
+losses uncovered two different reasons for frequent Thunder Wave choices.
+
+[Transfer results and loss walkthrough](docs/PHASE-8CD-STATUS.md) · [Recompute the comparisons](diagnostics/transfer_results.py) · [Per-game evidence](docs/phase8cd/8C-games.json)
+
 ## Phase 8A/B | Did learned search help win battles?
 
 7D won **55 of 96** fresh local games. The tactical default won 53 and

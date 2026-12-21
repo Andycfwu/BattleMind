@@ -1,0 +1,456 @@
+{
+  "groups": {
+    "dev1_familiar": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 24,
+          "losses": 23,
+          "draws": 1,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5104166666666666,
+          "win_rate": 0.5,
+          "bounds": [
+            0.5104166666666666,
+            0.5104166666666666
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 27,
+          "losses": 20,
+          "draws": 1,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5729166666666666,
+          "win_rate": 0.5625,
+          "bounds": [
+            0.5729166666666666,
+            0.5729166666666666
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": 0.0625,
+      "interval": [
+        -0.16666666666666666,
+        0.20833333333333334
+      ],
+      "bounds": [
+        0.0625,
+        0.0625
+      ]
+    },
+    "dev1_new": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 32,
+          "losses": 16,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.6666666666666666,
+          "win_rate": 0.6666666666666666,
+          "bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 32,
+          "losses": 16,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.6666666666666666,
+          "win_rate": 0.6666666666666666,
+          "bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": 0.0,
+      "interval": [
+        -0.1875,
+        0.16666666666666666
+      ],
+      "bounds": [
+        0.0,
+        0.0
+      ]
+    },
+    "transfer_familiar": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 28,
+          "losses": 20,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5833333333333334,
+          "win_rate": 0.5833333333333334,
+          "bounds": [
+            0.5833333333333334,
+            0.5833333333333334
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 24,
+          "losses": 24,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5,
+          "win_rate": 0.5,
+          "bounds": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": -0.08333333333333333,
+      "interval": [
+        -0.2916666666666667,
+        0.08333333333333333
+      ],
+      "bounds": [
+        -0.08333333333333337,
+        -0.08333333333333337
+      ]
+    },
+    "transfer_new": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 28,
+          "losses": 20,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5833333333333334,
+          "win_rate": 0.5833333333333334,
+          "bounds": [
+            0.5833333333333334,
+            0.5833333333333334
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 28,
+          "losses": 20,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5833333333333334,
+          "win_rate": 0.5833333333333334,
+          "bounds": [
+            0.5833333333333334,
+            0.5833333333333334
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": 0.0,
+      "interval": [
+        -0.14583333333333334,
+        0.14583333333333334
+      ],
+      "bounds": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "shifts": {
+    "opponents": {
+      "change": -0.0625,
+      "interval": [
+        -0.3541666666666667,
+        0.29166666666666663
+      ]
+    },
+    "teams": {
+      "change": -0.14583333333333331,
+      "interval": [
+        -0.41666666666666663,
+        0.14583333333333334
+      ]
+    },
+    "both": {
+      "change": -0.0625,
+      "interval": [
+        -0.2916666666666667,
+        0.20833333333333334
+      ]
+    }
+  },
+  "overall": {
+    "arms": {
+      "neural-tactical": {
+        "requested": 192,
+        "scored": 192,
+        "wins": 112,
+        "losses": 79,
+        "draws": 1,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5859375,
+        "win_rate": 0.5833333333333334,
+        "bounds": [
+          0.5859375,
+          0.5859375
+        ]
+      },
+      "search-7d": {
+        "requested": 192,
+        "scored": 192,
+        "wins": 111,
+        "losses": 80,
+        "draws": 1,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5807291666666666,
+        "win_rate": 0.578125,
+        "bounds": [
+          0.5807291666666666,
+          0.5807291666666666
+        ]
+      }
+    },
+    "matched": 192,
+    "delta": -0.005208333333333333,
+    "interval": [
+      -0.08333333333333333,
+      0.07291666666666667
+    ],
+    "bounds": [
+      -0.00520833333333337,
+      -0.00520833333333337
+    ]
+  },
+  "opponents": {
+    "tempo": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 23,
+          "losses": 24,
+          "draws": 1,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.4895833333333333,
+          "win_rate": 0.4791666666666667,
+          "bounds": [
+            0.4895833333333333,
+            0.4895833333333333
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 24,
+          "losses": 24,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5,
+          "win_rate": 0.5,
+          "bounds": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": 0.010416666666666666,
+      "interval": [
+        -0.25,
+        0.22916666666666666
+      ],
+      "bounds": [
+        0.010416666666666685,
+        0.010416666666666685
+      ]
+    },
+    "pivot": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 29,
+          "losses": 19,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.6041666666666666,
+          "win_rate": 0.6041666666666666,
+          "bounds": [
+            0.6041666666666666,
+            0.6041666666666666
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 27,
+          "losses": 20,
+          "draws": 1,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5729166666666666,
+          "win_rate": 0.5625,
+          "bounds": [
+            0.5729166666666666,
+            0.5729166666666666
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": -0.03125,
+      "interval": [
+        -0.14583333333333334,
+        0.08333333333333333
+      ],
+      "bounds": [
+        -0.03125,
+        -0.03125
+      ]
+    },
+    "finisher": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 34,
+          "losses": 14,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.7083333333333334,
+          "win_rate": 0.7083333333333334,
+          "bounds": [
+            0.7083333333333334,
+            0.7083333333333334
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 37,
+          "losses": 11,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.7708333333333334,
+          "win_rate": 0.7708333333333334,
+          "bounds": [
+            0.7708333333333334,
+            0.7708333333333334
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": 0.0625,
+      "interval": [
+        -0.0625,
+        0.1875
+      ],
+      "bounds": [
+        0.0625,
+        0.0625
+      ]
+    },
+    "relay": {
+      "arms": {
+        "neural-tactical": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 26,
+          "losses": 22,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.5416666666666666,
+          "win_rate": 0.5416666666666666,
+          "bounds": [
+            0.5416666666666666,
+            0.5416666666666666
+          ]
+        },
+        "search-7d": {
+          "requested": 48,
+          "scored": 48,
+          "wins": 23,
+          "losses": 25,
+          "draws": 0,
+          "caps": 0,
+          "quarantined": 0,
+          "score": 0.4791666666666667,
+          "win_rate": 0.4791666666666667,
+          "bounds": [
+            0.4791666666666667,
+            0.4791666666666667
+          ]
+        }
+      },
+      "matched": 48,
+      "delta": -0.0625,
+      "interval": [
+        -0.2916666666666667,
+        0.16666666666666666
+      ],
+      "bounds": [
+        -0.062499999999999944,
+        -0.062499999999999944
+      ]
+    }
+  },
+  "promising": false,
+  "decisions": {
+    "neural-tactical": {
+      "requests": 5632
+    },
+    "search-7d": {
+      "requests": 5935,
+      "direct": 3420,
+      "nodes": 16481,
+      "vs_tactical": 448,
+      "vs_half": 112,
+      "q_calls": 2200,
+      "light": 879,
+      "broad": 1321,
+      "deep": 315
+    }
+  },
+  "latency_ms": {
+    "neural-tactical": [
+      1.7451500000000002,
+      2.5388450000000002,
+      2.995393999999999
+    ],
+    "search-7d": [
+      2.2966,
+      24.175790000000003,
+      33.14819599999999
+    ]
+  },
+  "known_warnings": 84,
+  "excluded_terminals": 0
+}

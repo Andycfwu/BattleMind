@@ -2,7 +2,7 @@
 
 **60% ML / 40% systems engineering** is a planning split for each phase. For every ten sessions, aim for six on models, experiments and error analysis, and four on data integrity, performance and tooling. The percentages describe priorities. Actual hours were not tracked.
 
-BattleMind now has 60 distinct local Gen 1 OU rosters across the project. Twelve were reserved for Phase 5 and a different twelve for Phase 6. Each evaluation has its own teams and opponents. Compare players within a single schedule. The older cross-encounter **V6** acceptance and terminal-v2 lifecycle smoke remain incomplete and separate from these phases.
+BattleMind now has 64 distinct local Gen 1 OU rosters across the project. Twelve were reserved for Phase 5 and a different twelve for Phase 6. Four new rosters debuted in Phase 8C. Each evaluation has its own teams and opponents. Compare players within a single schedule. The older cross-encounter **V6** acceptance and terminal-v2 lifecycle smoke remain incomplete and separate from these phases.
 
 [Inspect a search decision](PHASE-6-WALKTHROUGH.md) · [Reproduce the results](PHASE-6-REPRODUCIBILITY.md) · [Original research plan](DEVELOPMENT_ROADMAP.md)
 
@@ -40,11 +40,12 @@ BattleMind now has 60 distinct local Gen 1 OU rosters across the project. Twelve
 |---|---|---|---|
 | 8A | Preserve 7D one-turn scoring and protected routes | Opt-in live adapter, paired traces and frozen replay | 4,606 parity checks passed |
 | 8B | Measure gains against two controls | Balanced schedule, replay audits and portable statistics | 288/288 scored. Superiority inconclusive |
-| 8C proposed | Test transfer to unfamiliar team and opponent styles | Verify new partitions and predeclare a bounded comparison | Review support and cost before collecting |
-| 8D proposed | Diagnose strategic mistakes, especially status selection | Link decisions to public evidence, preserve uncertainty | Start with archived evidence |
-| 8E–G conditional | Test a targeted improvement only if justified | Profile inference and demonstrate the evidence | Keep final evidence separate |
+| [8C](PHASE-8CD-STATUS.md) | Cross familiar and unfamiliar teams and bots | 384 scored games with balanced roles and team assignments | Both won 28/48 on new teams against new bots |
+| [8D](PHASE-8CD-STATUS.md#8d--why-thunder-wave) | Trace extra status choices and losses | Observer replay, event windows and 48 hypothetical replies per candidate | No evidence for a blanket Thunder Wave penalty |
+| [8E](PHASE-8E-STATUS.md) | Calibrate forecasts against a scalar control with held-out packs | Frozen 384-game panel with same-position interventions | Endgame log loss down 5.1% vs original. No demonstrated battle gain |
+| 8F–G conditional | Identify when search changes useful decisions | Profile inference and demonstrate the evidence | Keep final evidence separate |
 
-The decision to hold 7E applies to the ranker. The bigger open question is whether a learned search correction helps win games. For a separately authorized test, freeze the existing 7D method as a research candidate. Implement its opt-in live adapter and require exact archived parity before games. Compare it to tactical play and the same sampled planner with a half-strength correction on fresh team and opponent blocks. Prespecify compute, minimum useful gain, incomplete-game rules and paired schedule analysis. Keep live defaults fixed. The 7F results have already been inspected and cannot serve as the final test.
+Keep tactical as the default. Impaired leads showed no consistent overconfidence in 8E. The next question is where the cost of search buys meaningful changes in action ranking. Use archived decisions to profile those tradeoffs first. Any subsequently tuned policy needs new games to support a strength claim.
 
 ## What earns a change of default
 
