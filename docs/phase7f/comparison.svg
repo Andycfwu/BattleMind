@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="493" viewBox="0 0 880 493" role="img">
+<title>7E ranker minus each control in reference regret, paired 95% intervals</title>
+<rect width="880" height="493" rx="18" fill="#102032"/>
+<g font-family="Segoe UI, sans-serif" fill="#f6f9ff">
+<text x="28" y="38" font-size="24" fill="#f6f9ff" text-anchor="start">Does ranking reduce the cost of a wrong choice?</text>
+<text x="28" y="66" font-size="16" fill="#c1d1e2" text-anchor="start">Difference in reference regret  ·  7E minus control  ·  95% team-pair intervals</text>
+<line x1="465" x2="465" y1="110" y2="435" stroke="#8497ad" stroke-width="1"/>
+<text x="230" y="100" font-size="14" fill="#60e1c2" text-anchor="start">← Favors ranking</text>
+<text x="465" y="100" font-size="14" fill="#e0e9fa" text-anchor="middle">0</text>
+<text x="700" y="100" font-size="14" fill="#ffb59f" text-anchor="end">Favors control →</text>
+<text x="831" y="100" font-size="14" fill="#c1d1e2" text-anchor="end">Difference</text>
+<text x="28" y="134" font-size="17" fill="#f6f9ff" text-anchor="start">Main  ·  960 games</text>
+<text x="38" y="172" font-size="15" fill="#f6f9ff" text-anchor="start">Original search</text>
+<line x1="311.78" x2="427.63" y1="167" y2="167" stroke="#60e1c2" stroke-width="3"/>
+<line x1="311.78" x2="311.78" y1="161" y2="173" stroke="#60e1c2" stroke-width="2"/>
+<line x1="427.63" x2="427.63" y1="161" y2="173" stroke="#60e1c2" stroke-width="2"/>
+<circle cx="370.73" cy="167" r="6" fill="#60e1c2" stroke="#102032"/>
+<text x="831" y="172" font-size="16" fill="#60e1c2" text-anchor="end">-0.00438</text>
+<text x="38" y="213" font-size="15" fill="#f6f9ff" text-anchor="start">Half adjustment</text>
+<line x1="370.2" x2="457.89" y1="208" y2="208" stroke="#60e1c2" stroke-width="3"/>
+<line x1="370.2" x2="370.2" y1="202" y2="214" stroke="#60e1c2" stroke-width="2"/>
+<line x1="457.89" x2="457.89" y1="202" y2="214" stroke="#60e1c2" stroke-width="2"/>
+<circle cx="416.16" cy="208" r="6" fill="#60e1c2" stroke="#102032"/>
+<text x="831" y="213" font-size="16" fill="#60e1c2" text-anchor="end">-0.00227</text>
+<text x="38" y="254" font-size="15" fill="#f6f9ff" text-anchor="start">7D action value</text>
+<line x1="439.36" x2="520.22" y1="249" y2="249" stroke="#c1d1e2" stroke-width="3"/>
+<line x1="439.36" x2="439.36" y1="243" y2="255" stroke="#c1d1e2" stroke-width="2"/>
+<line x1="520.22" x2="520.22" y1="243" y2="255" stroke="#c1d1e2" stroke-width="2"/>
+<circle cx="479.74" cy="249" r="6" fill="#c1d1e2" stroke="#102032"/>
+<text x="831" y="254" font-size="16" fill="#c1d1e2" text-anchor="end">+0.00068</text>
+<text x="28" y="300" font-size="17" fill="#f6f9ff" text-anchor="start">Close calls  ·  535 games</text>
+<text x="38" y="338" font-size="15" fill="#f6f9ff" text-anchor="start">Original search</text>
+<line x1="333.37" x2="497.34" y1="333" y2="333" stroke="#c1d1e2" stroke-width="3"/>
+<line x1="333.37" x2="333.37" y1="327" y2="339" stroke="#c1d1e2" stroke-width="2"/>
+<line x1="497.34" x2="497.34" y1="327" y2="339" stroke="#c1d1e2" stroke-width="2"/>
+<circle cx="419.49" cy="333" r="6" fill="#c1d1e2" stroke="#102032"/>
+<text x="831" y="338" font-size="16" fill="#c1d1e2" text-anchor="end">-0.00211</text>
+<text x="38" y="379" font-size="15" fill="#f6f9ff" text-anchor="start">Half adjustment</text>
+<line x1="230.0" x2="466.31" y1="374" y2="374" stroke="#c1d1e2" stroke-width="3"/>
+<line x1="230.0" x2="230.0" y1="368" y2="380" stroke="#c1d1e2" stroke-width="2"/>
+<line x1="466.31" x2="466.31" y1="368" y2="380" stroke="#c1d1e2" stroke-width="2"/>
+<circle cx="354.43" cy="374" r="6" fill="#c1d1e2" stroke="#102032"/>
+<text x="831" y="379" font-size="16" fill="#c1d1e2" text-anchor="end">-0.00513</text>
+<text x="38" y="420" font-size="15" fill="#f6f9ff" text-anchor="start">7D action value</text>
+<line x1="432.83" x2="480.16" y1="415" y2="415" stroke="#c1d1e2" stroke-width="3"/>
+<line x1="432.83" x2="432.83" y1="409" y2="421" stroke="#c1d1e2" stroke-width="2"/>
+<line x1="480.16" x2="480.16" y1="409" y2="421" stroke="#c1d1e2" stroke-width="2"/>
+<circle cx="459.93" cy="415" r="6" fill="#c1d1e2" stroke="#102032"/>
+<text x="831" y="420" font-size="16" fill="#c1d1e2" text-anchor="end">-0.00024</text>
+<text x="28" y="468" font-size="14" fill="#c1d1e2" text-anchor="start">Intervals crossing zero leave the direction uncertain. Scores come from simulated alternatives.</text>
+</g></svg>

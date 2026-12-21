@@ -19,7 +19,7 @@ BattleMind now has 60 distinct local Gen 1 OU rosters across the project. Twelve
 
 ## Phase 7 | Can the player recognize when its opponent will switch?
 
-**[7A and 7B complete](PHASE-7-STATUS.md). [7C offline comparison complete](PHASE-7C-STATUS.md). [7D offline result](PHASE-7D-STATUS.md). Live evaluation remains on hold.** Phase 6 forecast 9.47% switches against two reserved bots and observed 3.40%. All 1,398 switch examples came from one opponent. Phase 7 measures a different mixture of familiar opponents. Its five-reference panel had a 6.11% switch rate. Keep the earlier result as historical evidence of a transfer problem.
+**[7A and 7B complete](PHASE-7-STATUS.md). [7C offline comparison complete](PHASE-7C-STATUS.md). [7D offline result](PHASE-7D-STATUS.md). [7E ranking comparison](PHASE-7E-STATUS.md). Live evaluation remains on hold.** Phase 6 forecast 9.47% switches against two reserved bots and observed 3.40%. All 1,398 switch examples came from one opponent. Phase 7 measures a different mixture of familiar opponents. Its five-reference panel had a 6.11% switch rate. Keep the earlier result as historical evidence of a transfer problem.
 
 | Step | ML · six sessions | Systems · four sessions | Evidence and decision |
 |---|---|---|---|
@@ -27,8 +27,24 @@ BattleMind now has 60 distinct local Gen 1 OU rosters across the project. Twelve
 | 7B. Estimate switch probability | 2. Fit a binary network and compare with state-only, frequency, calibrated base and Phase 6 | 1. Reproduce joint forecasts and compare legal choices on frozen snapshots | Brier fell 9.16% versus the blend, but only 0.625% of replay choices changed. The [predeclared criteria](PHASE-7-PLAN.md) held back 7C. |
 | [7C. Probability-weighted search](PHASE-7C-STATUS.md) | 2. Compare branch weighting against 48 independent samples per candidate | 2. Enforce identical per-request transitions, audit legal replay and publish paired block statistics | Weighting increased utility MSE 68.7%. Keep the original sampler. A playing comparison remains on hold. |
 | [7D. Action-value network](PHASE-7D-STATUS.md) | Distill simulated action values and compare a 50/50 blend with a simpler half-strength search adjustment | Replay identical planner outputs, freeze JSON weights and audit game and snapshot separation | Utility MSE fell 31.7%. Decision improvement remains inconclusive. Keep the original sampler. |
+| [7E. Learning to rank](PHASE-7E-STATUS.md) | Learn pairwise preferences over the 7D targets | Compare four methods with identical simulations, audit frozen outputs and report paired uncertainty | Regret fell versus original search. The difference from half search and 7D is inconclusive. |
+| [7F. Independent validation](PHASE-7F-STATUS.md) | Test four frozen methods on 960 separate games and 535 close decisions | Freeze both samples, audit 5,624 choices and resample shared matchups | 7E beat original and half on regret. Its advantage over 7D remains unproven. |
 
-[Post-hoc diagnosis](phase7/attribution.json) found that 53% of the Brier gain came from bypassed requests. On 1,205 searched requests in the replay sample, 190 reply histograms and 151 action score vectors changed, producing 18 changed choices. 7C found that covering every rare switch sacrifices accuracy elsewhere. 7D preserved all move samples. Before investing in a larger network, test whether learning to rank close alternatives improves decisions over simple shrinkage. Keep the original Phase 6 turn cap as a [separate tactical regression](../tests/test_phase7_switching.py).
+[Post-hoc diagnosis](phase7/attribution.json) found that 53% of the Brier gain came from bypassed requests. On 1,205 searched requests in the replay sample, 190 reply histograms and 151 action score vectors changed, producing 18 changed choices. 7C found that covering every rare switch sacrifices accuracy elsewhere. 7D preserved all move samples. 7E changed only 13 one-turn choices versus 7D. The close-decision subset contained just 34 positions. 7F increased that to 535. The two models still picked the same action on 507 of them. Keep the original Phase 6 turn cap as a [separate tactical regression](../tests/test_phase7_switching.py).
+
+## Phase 8 | Live transfer
+
+[8A and 8B complete](PHASE-8AB-STATUS.md). 7D reproduced the archived decisions and influenced 54 of its 96 fresh games. It had the highest observed score. The paired intervals against half search and tactical play both include zero. Keep tactical as default. Phase 7E remains offline.
+
+| Phase | ML objective | Systems objective | Decision |
+|---|---|---|---|
+| 8A | Preserve 7D one-turn scoring and protected routes | Opt-in live adapter, paired traces and frozen replay | 4,606 parity checks passed |
+| 8B | Measure gains against two controls | Balanced schedule, replay audits and portable statistics | 288/288 scored. Superiority inconclusive |
+| 8C proposed | Test transfer to unfamiliar team and opponent styles | Verify new partitions and predeclare a bounded comparison | Review support and cost before collecting |
+| 8D proposed | Diagnose strategic mistakes, especially status selection | Link decisions to public evidence, preserve uncertainty | Start with archived evidence |
+| 8E–G conditional | Test a targeted improvement only if justified | Profile inference and demonstrate the evidence | Keep final evidence separate |
+
+The decision to hold 7E applies to the ranker. The bigger open question is whether a learned search correction helps win games. For a separately authorized test, freeze the existing 7D method as a research candidate. Implement its opt-in live adapter and require exact archived parity before games. Compare it to tactical play and the same sampled planner with a half-strength correction on fresh team and opponent blocks. Prespecify compute, minimum useful gain, incomplete-game rules and paired schedule analysis. Keep live defaults fixed. The 7F results have already been inspected and cannot serve as the final test.
 
 ## What earns a change of default
 

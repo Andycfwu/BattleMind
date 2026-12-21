@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="530" viewBox="0 0 870 530" role="img">
+<title>Phase 8 live scores and paired differences in percentage points</title>
+<rect width="870" height="530" rx="18" fill="#102032"/>
+<g font-family="Segoe UI, sans-serif" fill="#f6f9ff">
+<text x="30" y="42" font-size="25" fill="#f6f9ff" text-anchor="start">Does learned search win more battles?</text>
+<text x="30" y="71" font-size="16" fill="#bcd0e5" text-anchor="start">Development panel  ·  288 scheduled games  ·  A win scores 1 and a draw scores ½</text>
+<text x="460" y="108" font-size="15" fill="#bcd0e5" text-anchor="middle">Overall</text>
+<text x="640" y="108" font-size="15" fill="#bcd0e5" text-anchor="middle">Tempo</text>
+<text x="790" y="108" font-size="15" fill="#bcd0e5" text-anchor="middle">Pivot</text>
+<text x="30" y="139" font-size="17" fill="#b3cce9" text-anchor="start">Tactical</text>
+<rect x="170" y="125" width="228" height="14" rx="5" fill="#283f57"/>
+<rect x="170" y="125" width="127.06" height="14" rx="5" fill="#b3cce9"/>
+<text x="460" y="139" font-size="16" fill="#b3cce9" text-anchor="middle">55.7%</text>
+<text x="640" y="139" font-size="16" fill="#b3cce9" text-anchor="middle">47.9%</text>
+<text x="790" y="139" font-size="16" fill="#b3cce9" text-anchor="middle">63.5%</text>
+<text x="30" y="176" font-size="17" fill="#b3cce9" text-anchor="start">Half search</text>
+<rect x="170" y="162" width="228" height="14" rx="5" fill="#283f57"/>
+<rect x="170" y="162" width="111.62" height="14" rx="5" fill="#b3cce9"/>
+<text x="460" y="176" font-size="16" fill="#b3cce9" text-anchor="middle">49.0%</text>
+<text x="640" y="176" font-size="16" fill="#b3cce9" text-anchor="middle">47.9%</text>
+<text x="790" y="176" font-size="16" fill="#b3cce9" text-anchor="middle">50.0%</text>
+<text x="30" y="213" font-size="17" fill="#65e3c4" text-anchor="start">Learned 7D</text>
+<rect x="170" y="199" width="228" height="14" rx="5" fill="#283f57"/>
+<rect x="170" y="199" width="131.81" height="14" rx="5" fill="#65e3c4"/>
+<text x="460" y="213" font-size="16" fill="#65e3c4" text-anchor="middle">57.8%</text>
+<text x="640" y="213" font-size="16" fill="#65e3c4" text-anchor="middle">60.4%</text>
+<text x="790" y="213" font-size="16" fill="#65e3c4" text-anchor="middle">55.2%</text>
+<line x1="30" y1="244" x2="840" y2="244" stroke="#405369" stroke-width="1"/>
+<text x="30" y="278" font-size="19" fill="#f6f9ff" text-anchor="start">Score difference in percentage points</text>
+<text x="30" y="304" font-size="15" fill="#bcd0e5" text-anchor="start">Paired 95% team-pair intervals  ·  Crossing zero leaves the direction uncertain</text>
+<line x1="424" y1="340" x2="424" y2="475" stroke="#889db4" stroke-width="1"/>
+<text x="424" y="336" font-size="14" fill="#bcd0e5" text-anchor="middle">0</text>
+<text x="30" y="369" font-size="16" fill="#f6f9ff" text-anchor="start">Learned 7D − Half search</text>
+<line x1="403.25" y1="364" x2="590.0" y2="364" stroke="#b3cce9" stroke-width="3"/>
+<line x1="403.25" y1="358" x2="403.25" y2="370" stroke="#b3cce9" stroke-width="2"/>
+<line x1="590.0" y1="358" x2="590.0" y2="370" stroke="#b3cce9" stroke-width="2"/>
+<circle cx="494.55" cy="364" r="6" fill="#b3cce9" stroke="#102032"/>
+<text x="836" y="369" font-size="16" fill="#b3cce9" text-anchor="end">+8.9   [-2.6, +20.8]</text>
+<text x="30" y="415" font-size="16" fill="#f6f9ff" text-anchor="start">Learned 7D − Tactical</text>
+<line x1="340.9" y1="410" x2="540.2" y2="410" stroke="#b3cce9" stroke-width="3"/>
+<line x1="340.9" y1="404" x2="340.9" y2="416" stroke="#b3cce9" stroke-width="2"/>
+<line x1="540.2" y1="404" x2="540.2" y2="416" stroke="#b3cce9" stroke-width="2"/>
+<circle cx="440.6" cy="410" r="6" fill="#b3cce9" stroke="#102032"/>
+<text x="836" y="415" font-size="16" fill="#b3cce9" text-anchor="end">+2.1   [-10.4, +14.6]</text>
+<text x="30" y="461" font-size="16" fill="#f6f9ff" text-anchor="start">Half search − Tactical</text>
+<line x1="278.75" y1="456" x2="457.2" y2="456" stroke="#b3cce9" stroke-width="3"/>
+<line x1="278.75" y1="450" x2="278.75" y2="462" stroke="#b3cce9" stroke-width="2"/>
+<line x1="457.2" y1="450" x2="457.2" y2="462" stroke="#b3cce9" stroke-width="2"/>
+<circle cx="370.05" cy="456" r="6" fill="#b3cce9" stroke="#102032"/>
+<text x="836" y="461" font-size="16" fill="#b3cce9" text-anchor="end">-6.8   [-18.2, +4.2]</text>
+<text x="30" y="504" font-size="14" fill="#bcd0e5" text-anchor="start">Familiar Gen 1 OU teams and opponents. Engine randomness differs between games.</text>
+</g></svg>

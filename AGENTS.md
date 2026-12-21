@@ -1,5 +1,25 @@
 # BattleMind project rules
 
+- Phase 8A/B is the live development comparison in `docs/PHASE-8AB-STATUS.md`.
+  Preserve `runs/live-8ab-1` (zero-dispatch launcher failure), `runs/live-8ab-2`
+  (288 verified games) and the `diagnostics/live_*.py` source pins. Never rerun
+  the consumed allocation. The portable report uses `python -B -m diagnostics.live_results`.
+  No promotion. The research registration is scoped to a dedicated process.
+  A new campaign, training or live default change needs a separate request.
+
+- Phase 7F is complete. Read `docs/PHASE-7F-STATUS.md` and `docs/PHASE-7F-PLAN.md`.
+  Preserve `runs/validation-7f-1`, its source pins and the distinction between
+  main and enriched close-decision results. `python -B -m diagnostics.decision_results`
+  uses portable blocks. The 7E ranker did not clear the 7D comparison. No live
+  promotion. Phase 8 needs a separate request and fresh battle schedule.
+
+- Phase 7E is the offline pairwise ranking experiment. See
+  `docs/PHASE-7E-STATUS.md` and `docs/PHASE-7E-PLAN.md`. Preserve the
+  consumed `runs/ranking-7e-1` and `diagnostics/ranking_*.py` source freeze.
+  `python -B -m diagnostics.ranking_results` reads the portable aggregates.
+  The ranker beat the original sampler on reference regret but did not
+  clear the half-strength and 7D controls. No promotion or new games.
+
 - Phase 7D is an offline action-value comparison. See `docs/PHASE-7D-STATUS.md`
   and `docs/PHASE-7D-PLAN.md`. Preserve `runs/qvalue-7d-1` and the pinned
   `diagnostics/qvalue_*.py` files. Recompute portable estimates with

@@ -4,6 +4,43 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
+## Phase 8A/B | Did learned search help win battles?
+
+7D won **55 of 96** fresh local games. The tactical default won 53 and
+half-strength search won 47 on the same schedule. Both paired intervals for
+7D include zero. The network changed 82 decisions across 54 games versus
+the half-strength rule on 7D's own positions. Tactical play remains the default.
+
+![Live Gen 1 OU scores and paired uncertainty](docs/phase8/scores.svg)
+
+[Results and a real decision](docs/PHASE-8AB-STATUS.md) · [Method and commands](docs/PHASE-8AB-METHOD.md) ·
+[Recompute from 288 public slots](diagnostics/live_results.py) with `python -B -m diagnostics.live_results`.
+
+## Phase 7F | Which search model earns a live test?
+
+Across 960 archived battles, the ranker cut average reference regret 37% against
+original search and 23% against the half-strength correction. It disagreed
+with the 7D action-value model just 18 times. The evidence leaves their order
+uncertain, including on 535 close decisions. The live tactical player stays
+unchanged. These are offline decision scores.
+
+![7F paired comparisons](docs/phase7f/comparison.svg)
+
+[Results and next decision](docs/PHASE-7F-STATUS.md) · [Frozen protocol](docs/PHASE-7F-PLAN.md) ·
+[Recompute from aggregates](diagnostics/decision_results.py) with `python -B -m diagnostics.decision_results`.
+
+## Phase 7E | Does learning the order of actions improve choices?
+
+With **3,520 simulated transitions per method**, a pairwise ranker agreed
+with a larger search on 456/484 one-turn decisions. Original search matched
+446 and the Phase 7D model matched 455. The ranker reduced reference regret
+versus original search. Its advantage over a simpler half-strength adjustment
+and 7D remains uncertain. The live player is unchanged.
+
+[See two decisions](docs/PHASE-7E-STATUS.md) ·
+[Study design](docs/PHASE-7E-PLAN.md) ·
+[Recompute estimates](diagnostics/ranking_results.py)
+
 ## Phase 7D | Can a small network improve search decisions?
 
 A 10,753-parameter network learned to estimate the value of each candidate

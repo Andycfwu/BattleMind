@@ -14,3 +14,15 @@ diagnostics/weighted_*.py text eol=lf
 docs/phase7d/* text eol=lf
 docs/PHASE-7D-PLAN.md text eol=lf
 diagnostics/qvalue_*.py text eol=lf
+# Phase 7E frozen ranking experiment and aggregate evidence.
+docs/phase7e/* text eol=lf
+docs/PHASE-7E-PLAN.md text eol=lf
+diagnostics/ranking_*.py text eol=lf
+# Phase 7F independent decision benchmark
+docs/phase7f/* text eol=lf
+docs/PHASE-7F-PLAN.md text eol=lf
+diagnostics/decision_*.py text eol=lf
+# Phase 8 live evaluation code and portable evidence
+docs/phase8/* text eol=lf
+docs/PHASE-8AB-PLAN.md text eol=lf
+diagnostics/live_*.py text eol=lf

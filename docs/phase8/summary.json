@@ -1,0 +1,400 @@
+{
+  "overall": {
+    "neural-tactical": {
+      "requested": 96,
+      "scored": 96,
+      "wins": 53,
+      "losses": 42,
+      "draws": 1,
+      "caps": 0,
+      "quarantined": 0,
+      "score": 0.5572916666666666,
+      "win_rate": 0.5520833333333334,
+      "bounds": [
+        0.5572916666666666,
+        0.5572916666666666
+      ]
+    },
+    "search-half": {
+      "requested": 96,
+      "scored": 96,
+      "wins": 47,
+      "losses": 49,
+      "draws": 0,
+      "caps": 0,
+      "quarantined": 0,
+      "score": 0.4895833333333333,
+      "win_rate": 0.4895833333333333,
+      "bounds": [
+        0.4895833333333333,
+        0.4895833333333333
+      ]
+    },
+    "search-7d": {
+      "requested": 96,
+      "scored": 96,
+      "wins": 55,
+      "losses": 40,
+      "draws": 1,
+      "caps": 0,
+      "quarantined": 0,
+      "score": 0.578125,
+      "win_rate": 0.5729166666666666,
+      "bounds": [
+        0.578125,
+        0.578125
+      ]
+    }
+  },
+  "breakdown": {
+    "neural-tactical": {
+      "dev1": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 30,
+        "losses": 18,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.625,
+        "win_rate": 0.625,
+        "bounds": [
+          0.625,
+          0.625
+        ]
+      },
+      "dev2": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 23,
+        "losses": 24,
+        "draws": 1,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.4895833333333333,
+        "win_rate": 0.4791666666666667,
+        "bounds": [
+          0.4895833333333333,
+          0.4895833333333333
+        ]
+      },
+      "tempo": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 23,
+        "losses": 25,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.4791666666666667,
+        "win_rate": 0.4791666666666667,
+        "bounds": [
+          0.4791666666666667,
+          0.4791666666666667
+        ]
+      },
+      "pivot": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 30,
+        "losses": 17,
+        "draws": 1,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.6354166666666666,
+        "win_rate": 0.625,
+        "bounds": [
+          0.6354166666666666,
+          0.6354166666666666
+        ]
+      }
+    },
+    "search-half": {
+      "dev1": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 24,
+        "losses": 24,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5,
+        "win_rate": 0.5,
+        "bounds": [
+          0.5,
+          0.5
+        ]
+      },
+      "dev2": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 23,
+        "losses": 25,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.4791666666666667,
+        "win_rate": 0.4791666666666667,
+        "bounds": [
+          0.4791666666666667,
+          0.4791666666666667
+        ]
+      },
+      "tempo": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 23,
+        "losses": 25,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.4791666666666667,
+        "win_rate": 0.4791666666666667,
+        "bounds": [
+          0.4791666666666667,
+          0.4791666666666667
+        ]
+      },
+      "pivot": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 24,
+        "losses": 24,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5,
+        "win_rate": 0.5,
+        "bounds": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "search-7d": {
+      "dev1": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 27,
+        "losses": 20,
+        "draws": 1,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5729166666666666,
+        "win_rate": 0.5625,
+        "bounds": [
+          0.5729166666666666,
+          0.5729166666666666
+        ]
+      },
+      "dev2": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 28,
+        "losses": 20,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5833333333333334,
+        "win_rate": 0.5833333333333334,
+        "bounds": [
+          0.5833333333333334,
+          0.5833333333333334
+        ]
+      },
+      "tempo": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 29,
+        "losses": 19,
+        "draws": 0,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.6041666666666666,
+        "win_rate": 0.6041666666666666,
+        "bounds": [
+          0.6041666666666666,
+          0.6041666666666666
+        ]
+      },
+      "pivot": {
+        "requested": 48,
+        "scored": 48,
+        "wins": 26,
+        "losses": 21,
+        "draws": 1,
+        "caps": 0,
+        "quarantined": 0,
+        "score": 0.5520833333333334,
+        "win_rate": 0.5416666666666666,
+        "bounds": [
+          0.5520833333333334,
+          0.5520833333333334
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "search-7d minus search-half": {
+      "matched": 96,
+      "difference": 0.08854166666666667,
+      "interval": [
+        -0.026041666666666668,
+        0.20833333333333334
+      ],
+      "missing_bounds": [
+        0.08854166666666669,
+        0.08854166666666669
+      ],
+      "clears": false
+    },
+    "search-7d minus neural-tactical": {
+      "matched": 96,
+      "difference": 0.020833333333333332,
+      "interval": [
+        -0.10429687499999989,
+        0.14583333333333334
+      ],
+      "missing_bounds": [
+        0.02083333333333337,
+        0.02083333333333337
+      ],
+      "clears": false
+    },
+    "search-half minus neural-tactical": {
+      "matched": 96,
+      "difference": -0.06770833333333333,
+      "interval": [
+        -0.18229166666666666,
+        0.041666666666666664
+      ],
+      "missing_bounds": [
+        -0.06770833333333331,
+        -0.06770833333333331
+      ],
+      "clears": false
+    }
+  },
+  "decisions": {
+    "neural-tactical": {
+      "requests": 3647
+    },
+    "search-half": {
+      "requests": 3769,
+      "direct": 2209,
+      "nodes": 9542,
+      "vs_tactical": 144,
+      "vs_half": 0,
+      "q_calls": 0,
+      "deep": 143,
+      "light": 594,
+      "broad": 823
+    },
+    "search-7d": {
+      "requests": 3583,
+      "direct": 2090,
+      "nodes": 9053,
+      "vs_tactical": 221,
+      "vs_half": 82,
+      "q_calls": 1342,
+      "light": 629,
+      "broad": 713,
+      "deep": 151
+    }
+  },
+  "latency_ms": {
+    "neural-tactical": [
+      1.7524,
+      2.4652699999999994,
+      2.9407279999999996
+    ],
+    "search-half": [
+      2.2688,
+      17.90328,
+      30.103348000000025
+    ],
+    "search-7d": [
+      2.2301,
+      19.461299999999994,
+      30.106515999999974
+    ]
+  },
+  "known_warnings": 0,
+  "confirm": false,
+  "excluded_terminals": 0,
+  "audit": {
+    "attempts_and_roles": {
+      "warnings": 0,
+      "invalid": 0,
+      "opponent_decisions": 11093,
+      "p1": 144,
+      "attempts": 22092,
+      "unknown": 0,
+      "p2": 144
+    },
+    "changes": {
+      "move to move": 68,
+      "move to switch": 4,
+      "switch to move": 10
+    },
+    "games_with_changes": 54,
+    "completed_mean_turns": {
+      "neural-tactical": 33.90625,
+      "search-half": 35.041666666666664,
+      "search-7d": 33.239583333333336
+    },
+    "ledger": "71154d1653df211cdda23eb90563f7a2d06feb52c22cba452e05ba12f3a44263",
+    "inventory": "a869cdf9b722ac09a636328fafc91dcc4a868c0e8089d91597e8654d7d1a7b3c"
+  },
+  "ledger": {
+    "version": "8ab-2",
+    "startup": "7295e1be0eb37989243b6b9a80f2293c7c8bb75cfb5832d6f5a97f47eea7ad7d",
+    "state": "ok",
+    "planned": 288,
+    "reserved": 288,
+    "requested": 288,
+    "never_started": 0,
+    "limit": 1497,
+    "shutdown": 30,
+    "report": 90,
+    "code": {
+      "docs/PHASE-8AB-PLAN.md": "630310d9e54ff300910cb095aa72ada865d25c79774ac7cf6735239a02d9bf19",
+      "diagnostics/live_budget.py": "4a0c3017441433368eaebefaecccf4cda3ab13633076db37d2eb24a928e17ad9",
+      "diagnostics/live_compare.py": "3e46cc640206de969cf2c8a1b3779789900bc0f7de36c7a58710a09220cab678",
+      "diagnostics/live_parity.py": "2a48a6a481dc2035641aa6dee9defd23ad8540f7640ad0afb802ffa5a3bc58e6",
+      "diagnostics/live_results.py": "06db01e4b5cdbcf6167305836c9e5b5657a3cde85d8bfb5525b2babcc4d19bc5",
+      "diagnostics/live_search.py": "ca0f91a77a3fe1afa5d6c3e2d5f0bb510c2ef23cd057792339330d2bd694ba0e"
+    },
+    "inventory": "a869cdf9b722ac09a636328fafc91dcc4a868c0e8089d91597e8654d7d1a7b3c",
+    "completed": 288,
+    "draws": 2,
+    "pre_dispatch_failures": 0,
+    "quarantined": 0,
+    "scored": 288,
+    "scored_draws": 2,
+    "unaudited_completed": 0,
+    "caps": 0,
+    "timeouts": 0,
+    "crashes": 0,
+    "cancellations": 0,
+    "missing": 0,
+    "excluded": 0,
+    "unknown_labels": 0,
+    "seconds": 347.5726072000107,
+    "sampled_cpu": 342.703125,
+    "peak_tree_rss": 1388371968,
+    "bytes_before_close": 513172065,
+    "overrun": 0
+  },
+  "parity": {
+    "routes": {
+      "light": 401,
+      "broad": 1005,
+      "direct": 830,
+      "deep": 67
+    },
+    "actions": 4606,
+    "seconds": 48.25203839997994,
+    "manifest": "ecc24e833297f20151989dfacc4e7b92da68f3b93f574839ab41393b836905e4"
+  }
+}
