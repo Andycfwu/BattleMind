@@ -19,15 +19,16 @@ BattleMind now has 60 distinct local Gen 1 OU rosters across the project. Twelve
 
 ## Phase 7 | Can the player recognize when its opponent will switch?
 
-**[7A and 7B complete](PHASE-7-STATUS.md). [7C offline comparison complete](PHASE-7C-STATUS.md). Live evaluation remains on hold.** Phase 6 forecast 9.47% switches against two reserved bots and observed 3.40%. All 1,398 switch examples came from one opponent. Phase 7 measures a different mixture of familiar opponents. Its five-reference panel had a 6.11% switch rate. Keep the earlier result as historical evidence of a transfer problem.
+**[7A and 7B complete](PHASE-7-STATUS.md). [7C offline comparison complete](PHASE-7C-STATUS.md). [7D offline result](PHASE-7D-STATUS.md). Live evaluation remains on hold.** Phase 6 forecast 9.47% switches against two reserved bots and observed 3.40%. All 1,398 switch examples came from one opponent. Phase 7 measures a different mixture of familiar opponents. Its five-reference panel had a 6.11% switch rate. Keep the earlier result as historical evidence of a transfer problem.
 
 | Step | ML · six sessions | Systems · four sessions | Evidence and decision |
 |---|---|---|---|
 | 7A. Isolate the error | 2. Compare timing, exposed attacks and public bench opportunities | 1. Verify 360 fresh games, preserve exclusions and check five fixed references | Four styles supplied 475 switches. The model still overpredicts Tempo and underpredicts Moderate. |
 | 7B. Estimate switch probability | 2. Fit a binary network and compare with state-only, frequency, calibrated base and Phase 6 | 1. Reproduce joint forecasts and compare legal choices on frozen snapshots | Brier fell 9.16% versus the blend, but only 0.625% of replay choices changed. The [predeclared criteria](PHASE-7-PLAN.md) held back 7C. |
 | [7C. Probability-weighted search](PHASE-7C-STATUS.md) | 2. Compare branch weighting against 48 independent samples per candidate | 2. Enforce identical per-request transitions, audit legal replay and publish paired block statistics | Weighting increased utility MSE 68.7%. Keep the original sampler. A playing comparison remains on hold. |
+| [7D. Action-value network](PHASE-7D-STATUS.md) | Distill simulated action values and compare a 50/50 blend with a simpler half-strength search adjustment | Replay identical planner outputs, freeze JSON weights and audit game and snapshot separation | Utility MSE fell 31.7%. Decision improvement remains inconclusive. Keep the original sampler. |
 
-[Post-hoc diagnosis](phase7/attribution.json) found that 53% of the Brier gain came from bypassed requests. On 1,205 searched requests in the replay sample, 190 reply histograms and 151 action score vectors changed, producing 18 changed choices. 7C found that covering every rare switch sacrifices accuracy elsewhere. The next useful question is how to price the cost of giving up a move sample. Keep the original Phase 6 turn cap as a [separate tactical regression](../tests/test_phase7_switching.py).
+[Post-hoc diagnosis](phase7/attribution.json) found that 53% of the Brier gain came from bypassed requests. On 1,205 searched requests in the replay sample, 190 reply histograms and 151 action score vectors changed, producing 18 changed choices. 7C found that covering every rare switch sacrifices accuracy elsewhere. 7D preserved all move samples. Before investing in a larger network, test whether learning to rank close alternatives improves decisions over simple shrinkage. Keep the original Phase 6 turn cap as a [separate tactical regression](../tests/test_phase7_switching.py).
 
 ## What earns a change of default
 

@@ -4,6 +4,19 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
+## Phase 7D | Can a small network improve search decisions?
+
+A 10,753-parameter network learned to estimate the value of each candidate
+action from player-visible information. Blending its estimates with search
+reduced utility MSE **31.7%** on 508 one-turn decisions at **3,550 simulated
+transitions per planner** across the full replay. The larger reference favored
+each planner 18 times among 37 disagreements. Better decision-making remains
+unproven. The default player is unchanged.
+
+[Walk through one decision](docs/PHASE-7D-STATUS.md) ·
+[Study design](docs/PHASE-7D-PLAN.md) ·
+[Recompute the paired comparison](diagnostics/qvalue_results.py)
+
 ## Phase 7C | Should search always simulate a switch?
 
 **Keep the original sampler.** At the same 3,622 simulated transitions per

@@ -1,5 +1,12 @@
 # BattleMind project rules
 
+- Phase 7D is an offline action-value comparison. See `docs/PHASE-7D-STATUS.md`
+  and `docs/PHASE-7D-PLAN.md`. Preserve `runs/qvalue-7d-1` and the pinned
+  `diagnostics/qvalue_*.py` files. Recompute portable estimates with
+  `python -B -m diagnostics.qvalue_results`. The hybrid reduced utility error
+  but did not pass the decision criteria. Keep tactical play as default.
+  No more training or battles without a request.
+
 - ML/systems Phase 7A–B is separate from historical V7. The single-use CPU
   fit and 360-game panel in `runs/switch-7-1` are consumed. Read
   `docs/PHASE-7-STATUS.md` and `docs/PHASE-7-PLAN.md` before extending it.

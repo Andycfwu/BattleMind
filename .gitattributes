@@ -10,3 +10,7 @@ diagnostics/phase7_*.py text eol=lf
 docs/phase7c/* text eol=lf
 docs/PHASE-7C-PLAN.md text eol=lf
 diagnostics/weighted_*.py text eol=lf
+# Phase 7D offline distillation. Keep the source and aggregate file digests portable.
+docs/phase7d/* text eol=lf
+docs/PHASE-7D-PLAN.md text eol=lf
+diagnostics/qvalue_*.py text eol=lf
