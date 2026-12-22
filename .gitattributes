@@ -58,3 +58,7 @@ diagnostics/strategy/*.py text eol=lf
 docs/PHASE-9B-PLAN.md text eol=lf
 docs/phase9b.json text eol=lf
 diagnostics/reports/strategy.py text eol=lf
+# 9B.1 preserves an independent startup and study freeze.
+diagnostics/readiness9b/*.py text eol=lf
+docs/PHASE-9B1-*.md text eol=lf
+docs/phase9b1.json text eol=lf

@@ -1,5 +1,7 @@
 # BattleMind ML and systems roadmap
 
+**9B.1** · [Startup readiness](PHASE-9B1-STATUS.md). All 48 local starts, 96 WebSocket checks and teardowns passed without battles. The [fresh study](PHASE-9B1-EXPERIMENT.md) passed preparation only. The learning question is still open.
+
 **9B** · [Strategy experiment stopped](PHASE-9B-STATUS.md). A server readiness timeout blocked the 33rd cell after 768 audited games. The partial sample yielded 709 usable interventions. No model was fit and the learning gate remains unevaluated. Keep 9C reserved.
 
 **9A.2** · [Detached simulation throughput](PHASE-9A2-STATUS.md). The new qualification passed all seven gates. The paired simulation benchmark took 28.31% less time with identical outputs. All 192 fresh games audited at 20.86 s per block. A separate 9B study can now test whether learning when to override search improves play. No training ran.

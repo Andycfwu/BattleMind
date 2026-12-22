@@ -1,5 +1,11 @@
 # BattleMind project rules
 
+- Phase 9B.1 startup qualification passed, 48 starts and zero games.
+  Preserve `runs/readiness-9b1-1`, the source pins and [status](docs/PHASE-9B1-STATUS.md).
+  Do not rerun the probe. `python -B -m diagnostics.readiness9b.study prepare`
+  is read-only. The separate [6,144-game study](docs/PHASE-9B1-EXPERIMENT.md)
+  needs a new request. No 9C or prefix reuse.
+
 - Phase 9B stopped during startup of cell032. Preserve the closed
   `runs/strategy-9b-1` ledger, source pins, [plan](docs/PHASE-9B-PLAN.md)
   and [failure report](docs/PHASE-9B-STATUS.md). 768 games dispatched and
