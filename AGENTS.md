@@ -1,5 +1,12 @@
 # BattleMind project rules
 
+- Phase 9A.2 passed the throughput qualification. See `docs/PHASE-9A2-STATUS.md`.
+  Preserve `diagnostics/sim_speed`, the frozen plan, public aggregates and
+  `runs/sim-{capture,profile,parity,speed}-9a2-1`. All 192 starts consumed.
+  Read-only report via `python -B -m diagnostics.reports.sim_speed`.
+  No retries, pilot fitting or reopening prior holds. 9B needs a fresh
+  authorization and ledger. 9C requires a successful 9B learning gate.
+
 - Phase 9A.1 completed and held on projected 9B time. Preserve the held
   `runs/counterplay-9-1`, `runs/throughput-profile-1` and the single-use
   `runs/throughput-9a1-1` (192 games). See `docs/PHASE-9A1-STATUS.md`.

@@ -48,3 +48,8 @@ diagnostics/throughput/*.py -text whitespace=cr-at-eol
 docs/PHASE-9A1-PLAN.md -text whitespace=cr-at-eol
 diagnostics/reports/throughput.py text eol=lf
 docs/phase9a1.json text eol=lf
+# Preserve the 9A.2 worker and screening source digests.
+diagnostics/sim_speed/* -text whitespace=cr-at-eol
+docs/PHASE-9A2-PLAN.md -text whitespace=cr-at-eol
+diagnostics/reports/sim_speed.py text eol=lf
+docs/phase9a2.json text eol=lf

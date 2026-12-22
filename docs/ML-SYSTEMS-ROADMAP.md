@@ -1,5 +1,7 @@
 # BattleMind ML and systems roadmap
 
+**9A.2** · [Detached simulation throughput](PHASE-9A2-STATUS.md). The new qualification passed all seven gates. The paired simulation benchmark took 28.31% less time with identical outputs. All 192 fresh games audited at 20.86 s per block. A separate 9B study can now test whether learning when to override search improves play. No training ran.
+
 **9A.1** · [Throughput qualification](PHASE-9A1-STATUS.md). All 192 fresh games passed replay. Mean audited time was 41.28 s per 24 games against 39.94 s required. The new qualification is consumed. 9B and 9C remain on hold.
 
 **After 9A** · [Strategy learning review](STRATEGY-LEARNING.md) · [Pilot results](PHASE-8F-9C-STATUS.md) · [Timing investigation](PHASE-9A-REPRODUCIBILITY.md). The 192-game pilot completed. Its cost gate held 9B and 9C. No learned override or promotion.

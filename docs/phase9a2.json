@@ -1,0 +1,486 @@
+{
+  "version": "sim-speed-1",
+  "cells": [
+    {
+      "pack": "dev2",
+      "foe": "tempo",
+      "games": 24,
+      "turns": 631,
+      "match_seconds": 9.396172799984924,
+      "run_seconds": 11.083195600018371,
+      "policy_seconds": 4.9370743,
+      "python_cpu": 6.390625,
+      "server_cpu": 3.578125,
+      "run_and_close": 12.519366699969396,
+      "audit": 6.979726899997331,
+      "seconds": 19.563417299999855,
+      "verified": 1462,
+      "a": 733,
+      "b": 729,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 1924,
+      "hits": 22,
+      "take": 10,
+      "switches": 1
+    },
+    {
+      "pack": "dev2",
+      "foe": "pivot",
+      "games": 24,
+      "turns": 1353,
+      "match_seconds": 18.764943399932235,
+      "run_seconds": 20.568833000026643,
+      "policy_seconds": 9.3916442,
+      "python_cpu": 13.828125,
+      "server_cpu": 4.796875,
+      "run_and_close": 21.643513399991207,
+      "audit": 14.198269599990454,
+      "seconds": 35.973344400001224,
+      "verified": 2911,
+      "a": 1450,
+      "b": 1461,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 4038,
+      "hits": 23,
+      "take": 12,
+      "switches": 6
+    },
+    {
+      "pack": "dev2",
+      "foe": "finisher",
+      "games": 24,
+      "turns": 542,
+      "match_seconds": 8.182631199946627,
+      "run_seconds": 9.828089899965562,
+      "policy_seconds": 4.0927793,
+      "python_cpu": 5.234375,
+      "server_cpu": 3.75,
+      "run_and_close": 10.82436189998407,
+      "audit": 5.792040799977258,
+      "seconds": 16.673641600005794,
+      "verified": 1296,
+      "a": 642,
+      "b": 654,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 1621,
+      "hits": 20,
+      "take": 8,
+      "switches": 4
+    },
+    {
+      "pack": "dev2",
+      "foe": "relay",
+      "games": 24,
+      "turns": 816,
+      "match_seconds": 11.671734099974856,
+      "run_seconds": 13.383472600020468,
+      "policy_seconds": 5.9476846,
+      "python_cpu": 8.453125,
+      "server_cpu": 3.71875,
+      "run_and_close": 14.39859279996017,
+      "audit": 8.491276199987624,
+      "seconds": 22.964564299967606,
+      "verified": 1837,
+      "a": 921,
+      "b": 916,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 2373,
+      "hits": 22,
+      "take": 7,
+      "switches": 4
+    },
+    {
+      "pack": "transfer",
+      "foe": "tempo",
+      "games": 24,
+      "turns": 573,
+      "match_seconds": 8.276094699918758,
+      "run_seconds": 9.905149400001392,
+      "policy_seconds": 4.2667633,
+      "python_cpu": 5.90625,
+      "server_cpu": 3.453125,
+      "run_and_close": 10.942892500024755,
+      "audit": 6.207231500011403,
+      "seconds": 17.204853100003675,
+      "verified": 1337,
+      "a": 658,
+      "b": 679,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 1857,
+      "hits": 22,
+      "take": 14,
+      "switches": 0
+    },
+    {
+      "pack": "transfer",
+      "foe": "pivot",
+      "games": 24,
+      "turns": 628,
+      "match_seconds": 9.345344899978954,
+      "run_seconds": 11.035192599985749,
+      "policy_seconds": 4.8294442,
+      "python_cpu": 6.5625,
+      "server_cpu": 3.765625,
+      "run_and_close": 12.07363079994684,
+      "audit": 6.715643000032287,
+      "seconds": 18.84593919996405,
+      "verified": 1451,
+      "a": 720,
+      "b": 731,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 2118,
+      "hits": 21,
+      "take": 11,
+      "switches": 0
+    },
+    {
+      "pack": "transfer",
+      "foe": "finisher",
+      "games": 24,
+      "turns": 503,
+      "match_seconds": 7.496749100275338,
+      "run_seconds": 9.224747299973387,
+      "policy_seconds": 3.6838795,
+      "python_cpu": 5.375,
+      "server_cpu": 3.21875,
+      "run_and_close": 10.246571899973787,
+      "audit": 5.285367000033148,
+      "seconds": 15.582998499972746,
+      "verified": 1206,
+      "a": 591,
+      "b": 615,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 1634,
+      "hits": 21,
+      "take": 11,
+      "switches": 1
+    },
+    {
+      "pack": "transfer",
+      "foe": "relay",
+      "games": 24,
+      "turns": 742,
+      "match_seconds": 9.974216700124089,
+      "run_seconds": 11.831605100014713,
+      "policy_seconds": 4.7782479,
+      "python_cpu": 7.328125,
+      "server_cpu": 3.625,
+      "run_and_close": 12.912849699961953,
+      "audit": 7.126633500040043,
+      "seconds": 20.109853599977214,
+      "verified": 1685,
+      "a": 831,
+      "b": 854,
+      "terminals": 24,
+      "roles": [
+        12,
+        12
+      ],
+      "warnings": 0,
+      "invalid": 0,
+      "nodes": 2080,
+      "hits": 21,
+      "take": 11,
+      "switches": 2
+    }
+  ],
+  "simulation": [
+    {
+      "name": "cell000.jsonl",
+      "nodes": 1809,
+      "root": 308,
+      "expand": 50,
+      "fresh": {
+        "setup": 0.4300737999728881,
+        "calls": 2.0578254999709316,
+        "total": 2.5190815999521874
+      },
+      "warm": {
+        "setup": 0.42340209998656064,
+        "calls": 2.0840313999797218,
+        "total": 2.507611899985932
+      }
+    },
+    {
+      "name": "cell001.jsonl",
+      "nodes": 2898,
+      "root": 441,
+      "expand": 67,
+      "warm": {
+        "setup": 2.3600005079060793e-05,
+        "calls": 2.7305345000349917,
+        "total": 2.731716200010851
+      },
+      "fresh": {
+        "setup": 0.42309180001029745,
+        "calls": 2.9390701999654993,
+        "total": 3.408408400020562
+      }
+    },
+    {
+      "name": "cell002.jsonl",
+      "nodes": 1529,
+      "root": 243,
+      "expand": 52,
+      "fresh": {
+        "setup": 0.4200401999987662,
+        "calls": 1.8080746000050567,
+        "total": 2.2608759000431746
+      },
+      "warm": {
+        "setup": 3.029999788850546e-05,
+        "calls": 1.290618600032758,
+        "total": 1.2908661999972537
+      }
+    },
+    {
+      "name": "cell003.jsonl",
+      "nodes": 2571,
+      "root": 411,
+      "expand": 54,
+      "warm": {
+        "setup": 1.950003206729889e-05,
+        "calls": 2.1459065999952145,
+        "total": 2.1461532000103034
+      },
+      "fresh": {
+        "setup": 0.4267972999950871,
+        "calls": 2.6161744000273757,
+        "total": 3.0750810999888927
+      }
+    },
+    {
+      "name": "cell004.jsonl",
+      "nodes": 1712,
+      "root": 266,
+      "expand": 61,
+      "fresh": {
+        "setup": 0.45918270002584904,
+        "calls": 1.9479660000069998,
+        "total": 2.4324981000390835
+      },
+      "warm": {
+        "setup": 8.539995178580284e-05,
+        "calls": 1.4951680999947712,
+        "total": 1.4954448999487795
+      }
+    },
+    {
+      "name": "cell005.jsonl",
+      "nodes": 2518,
+      "root": 363,
+      "expand": 110,
+      "warm": {
+        "setup": 2.069998299703002e-05,
+        "calls": 2.0373998999712057,
+        "total": 2.0376466999878176
+      },
+      "fresh": {
+        "setup": 0.4253638999653049,
+        "calls": 2.649881199991796,
+        "total": 3.1026495999540202
+      }
+    },
+    {
+      "name": "cell006.jsonl",
+      "nodes": 1738,
+      "root": 250,
+      "expand": 63,
+      "fresh": {
+        "setup": 0.43048590002581477,
+        "calls": 1.8443225999944843,
+        "total": 2.302417900005821
+      },
+      "warm": {
+        "setup": 3.7699996028095484e-05,
+        "calls": 1.4552661000052467,
+        "total": 1.4555925999884494
+      }
+    },
+    {
+      "name": "cell007.jsonl",
+      "nodes": 2944,
+      "root": 408,
+      "expand": 103,
+      "warm": {
+        "setup": 1.9599974621087313e-05,
+        "calls": 2.3309492000262253,
+        "total": 2.3609612999716774
+      },
+      "fresh": {
+        "setup": 0.4426728999824263,
+        "calls": 2.763764599978458,
+        "total": 3.25227850000374
+      }
+    }
+  ],
+  "stage": {
+    "nodes": 17719,
+    "ms": {
+      "build": 5689.886300000092,
+      "step": 5427.349600000023,
+      "decode": 53.74320000002285,
+      "encode": 86.65350000003951,
+      "evaluate": 11300.70999999997
+    }
+  },
+  "parity": {
+    "blocks": [
+      {
+        "audit": 6.323111700010486,
+        "policy": 4.748469699930865,
+        "count": 720,
+        "other": 730,
+        "hits": 23
+      },
+      {
+        "audit": 8.555496799992397,
+        "policy": 6.223441899637692,
+        "count": 969,
+        "other": 992,
+        "hits": 22
+      },
+      {
+        "audit": 4.883918100036681,
+        "policy": 3.414245800464414,
+        "count": 643,
+        "other": 663,
+        "hits": 19
+      },
+      {
+        "audit": 8.782869799993932,
+        "policy": 5.676311800023541,
+        "count": 1113,
+        "other": 1110,
+        "hits": 23
+      },
+      {
+        "audit": 5.1433474000077695,
+        "policy": 3.816269301227294,
+        "count": 622,
+        "other": 645,
+        "hits": 20
+      },
+      {
+        "audit": 7.554164599976502,
+        "policy": 5.360792199964635,
+        "count": 806,
+        "other": 836,
+        "hits": 21
+      },
+      {
+        "audit": 5.109105399984401,
+        "policy": 3.8203540993854403,
+        "count": 564,
+        "other": 592,
+        "hits": 21
+      },
+      {
+        "audit": 8.96717700001318,
+        "policy": 6.023428800574038,
+        "count": 1034,
+        "other": 1035,
+        "hits": 20
+      }
+    ],
+    "counts": [
+      6471,
+      6603,
+      169
+    ],
+    "p95": 16.871499974513426,
+    "projected": 39.70238339997013,
+    "passed": true,
+    "source": "b1cbc3a5c578644a2704f7f430900f5cbd6555d26e99e559a5b35ab641a952a2",
+    "profile": "ec889a41567aee05e080f3fdf7e9dc025b17145e32efd90989843e8fdf848dae",
+    "seconds": 58.86683529999573
+  },
+  "workers": {
+    "play": {
+      "blocks": 8,
+      "exit": 0,
+      "messages": 3340
+    },
+    "audit": {
+      "blocks": 8,
+      "exit": 0,
+      "messages": 3340
+    }
+  },
+  "gates": {
+    "count": true,
+    "frequency": true,
+    "balance": true,
+    "follow_up": true,
+    "diversity": true,
+    "latency": true,
+    "time": true
+  },
+  "latency_ms": [
+    1.8061500000000001,
+    17.947375,
+    28.052535
+  ],
+  "results": {
+    "a": 109,
+    "b": 79,
+    "draw": 4
+  },
+  "resources": {
+    "seconds": 184.7668405000004,
+    "cpu_sample": 189.4375,
+    "peak_rss": 1768079360,
+    "overrun": 0
+  },
+  "hashes": {
+    "plan": "effb244e34bc339610f9d39668b26abb37ec86b199392b1235fe4a885aeaa407",
+    "ledger": "2fa77142d17331ecacd4c27b1f3e220e93cd97c29c5b636f108174e5cc0e9df1",
+    "report": "54a0087d69cec488b624edfcecb03466d72c340283a66ac80432b45412d298f6",
+    "inventory": "fcfd3969544b28c5c8e4a6d94719ea77978f60c85ed064ef6e9ac0293ab05758",
+    "parity": "051870f57487005c2a15cb0ab70d60fe1ea7de90d2fc6adf7a12a4b7c32b05ea",
+    "profile": "ec889a41567aee05e080f3fdf7e9dc025b17145e32efd90989843e8fdf848dae",
+    "capture": "533622d6152a1f1207f036cab9fa70fe79de0c922867edcc21f6a270b2559470"
+  }
+}
