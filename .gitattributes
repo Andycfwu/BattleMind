@@ -53,3 +53,8 @@ diagnostics/sim_speed/* -text whitespace=cr-at-eol
 docs/PHASE-9A2-PLAN.md -text whitespace=cr-at-eol
 diagnostics/reports/sim_speed.py text eol=lf
 docs/phase9a2.json text eol=lf
+# Phase 9B standalone source freeze
+diagnostics/strategy/*.py text eol=lf
+docs/PHASE-9B-PLAN.md text eol=lf
+docs/phase9b.json text eol=lf
+diagnostics/reports/strategy.py text eol=lf

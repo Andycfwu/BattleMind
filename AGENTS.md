@@ -1,5 +1,12 @@
 # BattleMind project rules
 
+- Phase 9B stopped during startup of cell032. Preserve the closed
+  `runs/strategy-9b-1` ledger, source pins, [plan](docs/PHASE-9B-PLAN.md)
+  and [failure report](docs/PHASE-9B-STATUS.md). 768 games dispatched and
+  audited, 5,376 never started. No model, selection or held-out test.
+  `python -B -m diagnostics.reports.strategy` reads the aggregate only.
+  No resume, retries, fitting on the prefix or 9C dispatch.
+
 - Phase 9A.2 passed the throughput qualification. See `docs/PHASE-9A2-STATUS.md`.
   Preserve `diagnostics/sim_speed`, the frozen plan, public aggregates and
   `runs/sim-{capture,profile,parity,speed}-9a2-1`. All 192 starts consumed.
