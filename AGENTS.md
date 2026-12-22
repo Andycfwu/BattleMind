@@ -1,5 +1,11 @@
 # BattleMind project rules
 
+- Phase 9A.1 completed and held on projected 9B time. Preserve the held
+  `runs/counterplay-9-1`, `runs/throughput-profile-1` and the single-use
+  `runs/throughput-9a1-1` (192 games). See `docs/PHASE-9A1-STATUS.md`.
+  Recompute with `python -B -m diagnostics.reports.throughput`. Preserve
+  frozen sources. No repeat qualification, training, 9B or 9C dispatch.
+
 - Phase 8F passed. The 192-game Phase 9A pilot finished and **held on cost**.
   See `docs/PHASE-8F-9C-STATUS.md`, `docs/PHASE-8F-9C-PLAN.md` and
   `docs/PHASE-9A-REPRODUCIBILITY.md`. Preserve `runs/counterplay-9-1`,

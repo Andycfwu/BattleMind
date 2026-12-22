@@ -43,3 +43,8 @@ diagnostics/counterplay/** text eol=lf
 docs/counterplay/** text eol=lf
 docs/counterplay/*.json -text whitespace=cr-at-eol
 diagnostics/reports/counterplay*.py text eol=lf
+# Preserve the exact bytes hashed by the 9A.1 qualification.
+diagnostics/throughput/*.py -text whitespace=cr-at-eol
+docs/PHASE-9A1-PLAN.md -text whitespace=cr-at-eol
+diagnostics/reports/throughput.py text eol=lf
+docs/phase9a1.json text eol=lf

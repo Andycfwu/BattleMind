@@ -1,5 +1,7 @@
 # BattleMind ML and systems roadmap
 
+**9A.1** · [Throughput qualification](PHASE-9A1-STATUS.md). All 192 fresh games passed replay. Mean audited time was 41.28 s per 24 games against 39.94 s required. The new qualification is consumed. 9B and 9C remain on hold.
+
 **After 9A** · [Strategy learning review](STRATEGY-LEARNING.md) · [Pilot results](PHASE-8F-9C-STATUS.md) · [Timing investigation](PHASE-9A-REPRODUCIBILITY.md). The 192-game pilot completed. Its cost gate held 9B and 9C. No learned override or promotion.
 
 **60% ML / 40% systems engineering** is a planning split for each phase. For every ten sessions, aim for six on models, experiments and error analysis, and four on data integrity, performance and tooling. The percentages describe priorities. Actual hours were not tracked.
