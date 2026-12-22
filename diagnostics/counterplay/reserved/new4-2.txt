@@ -1,0 +1,41 @@
+Exeggutor
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Sleep Powder
+- Stun Spore
+- Psychic
+- Explosion
+
+Kangaskhan
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Earthquake
+- Hyper Beam
+- Blizzard
+
+Snorlax
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Blizzard
+- Earthquake
+- Self-Destruct
+
+Golem
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Earthquake
+- Rock Slide
+- Body Slam
+- Explosion
+
+Slowbro
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Amnesia
+- Psychic
+- Surf
+- Rest
+
+Raichu
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Thunder Wave
+- Thunderbolt
+- Surf
+- Body Slam

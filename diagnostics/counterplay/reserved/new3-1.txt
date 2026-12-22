@@ -1,0 +1,41 @@
+Jynx
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Lovely Kiss
+- Blizzard
+- Psychic
+- Rest
+
+Dodrio
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Drill Peck
+- Body Slam
+- Hyper Beam
+- Agility
+
+Snorlax
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Earthquake
+- Surf
+- Self-Destruct
+
+Sandslash
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Swords Dance
+- Earthquake
+- Rock Slide
+- Hyper Beam
+
+Slowbro
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Amnesia
+- Psychic
+- Surf
+- Rest
+
+Cloyster
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Surf
+- Blizzard
+- Explosion
+- Rest

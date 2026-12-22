@@ -1,0 +1,41 @@
+Starmie
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Thunderbolt
+- Thunder Wave
+- Blizzard
+- Recover
+
+Kangaskhan
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Body Slam
+- Earthquake
+- Hyper Beam
+- Blizzard
+
+Chansey
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Ice Beam
+- Thunderbolt
+- Soft-Boiled
+- Thunder Wave
+
+Rhydon
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Earthquake
+- Rock Slide
+- Body Slam
+- Blizzard
+
+Slowbro
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Amnesia
+- Surf
+- Thunder Wave
+- Rest
+
+Victreebel
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Razor Leaf
+- Stun Spore
+- Sleep Powder
+- Hyper Beam

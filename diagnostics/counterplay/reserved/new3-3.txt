@@ -1,0 +1,41 @@
+Alakazam
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Psychic
+- Recover
+- Reflect
+- Thunder Wave
+
+Dodrio
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Drill Peck
+- Body Slam
+- Hyper Beam
+- Agility
+
+Chansey
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Thunder Wave
+- Ice Beam
+- Seismic Toss
+- Soft-Boiled
+
+Rhydon
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Earthquake
+- Rock Slide
+- Body Slam
+- Blizzard
+
+Slowbro
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Amnesia
+- Surf
+- Thunder Wave
+- Rest
+
+Sandslash
+EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+- Swords Dance
+- Earthquake
+- Rock Slide
+- Hyper Beam

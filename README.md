@@ -4,6 +4,17 @@ BattleMind is a local Gen 1 OU player and ML evaluation project. It trains
 on player-visible decisions, samples possible hidden teams and asks a
 separate copy of the official Showdown engine to play out short alternatives.
 
+## Phase 9A | Can a rejected move win more games?
+
+In 192 local games BattleMind randomized one decision whenever a rejected
+move or switch qualified. All **173 assignments** and **12,017 decisions**
+were verified. The challenger scored 6.22 points higher in the raw comparison.
+The 95% interval spans −8.93 to +22.60 points. Audited blocks took 43.21 s
+on average, over the 39.94 s budget threshold. Training and fresh competition
+remain on hold. Tactical stays the default.
+
+[Pilot walkthrough](docs/PHASE-8F-9C-STATUS.md) · [Cost investigation](docs/PHASE-9A-REPRODUCIBILITY.md) · [Reproduce with NumPy](diagnostics/reports/counterplay.py)
+
 ## Phase 8E | Does a better endgame forecast win more battles?
 
 An 18-coefficient adjustment trained on 1,032 retained games reduced endgame

@@ -37,3 +37,9 @@ diagnostics/review_endgames.py text eol=lf
 docs/phase8e/* text eol=lf
 docs/PHASE-8E-PLAN.md text eol=lf
 diagnostics/endgame_*.py text eol=lf
+# Single-decision learning study
+docs/PHASE-8F-9C-PLAN.md text eol=lf
+diagnostics/counterplay/** text eol=lf
+docs/counterplay/** text eol=lf
+docs/counterplay/*.json -text whitespace=cr-at-eol
+diagnostics/reports/counterplay*.py text eol=lf

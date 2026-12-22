@@ -1,8 +1,10 @@
 # BattleMind ML and systems roadmap
 
+**After 9A** · [Strategy learning review](STRATEGY-LEARNING.md) · [Pilot results](PHASE-8F-9C-STATUS.md) · [Timing investigation](PHASE-9A-REPRODUCIBILITY.md). The 192-game pilot completed. Its cost gate held 9B and 9C. No learned override or promotion.
+
 **60% ML / 40% systems engineering** is a planning split for each phase. For every ten sessions, aim for six on models, experiments and error analysis, and four on data integrity, performance and tooling. The percentages describe priorities. Actual hours were not tracked.
 
-BattleMind now has 64 distinct local Gen 1 OU rosters across the project. Twelve were reserved for Phase 5 and a different twelve for Phase 6. Four new rosters debuted in Phase 8C. Each evaluation has its own teams and opponents. Compare players within a single schedule. The older cross-encounter **V6** acceptance and terminal-v2 lifecycle smoke remain incomplete and separate from these phases.
+BattleMind has 64 earlier local Gen 1 OU rosters plus 16 validated lineups reserved for 9C. Twelve were reserved for Phase 5 and a different twelve for Phase 6. Four new rosters debuted in Phase 8C. Each evaluation has its own teams and opponents. Compare players within a single schedule. The older cross-encounter **V6** acceptance and terminal-v2 lifecycle smoke remain incomplete and separate from these phases.
 
 [Inspect a search decision](PHASE-6-WALKTHROUGH.md) · [Reproduce the results](PHASE-6-REPRODUCIBILITY.md) · [Original research plan](DEVELOPMENT_ROADMAP.md)
 
@@ -43,9 +45,12 @@ BattleMind now has 64 distinct local Gen 1 OU rosters across the project. Twelve
 | [8C](PHASE-8CD-STATUS.md) | Cross familiar and unfamiliar teams and bots | 384 scored games with balanced roles and team assignments | Both won 28/48 on new teams against new bots |
 | [8D](PHASE-8CD-STATUS.md#8d--why-thunder-wave) | Trace extra status choices and losses | Observer replay, event windows and 48 hypothetical replies per candidate | No evidence for a blanket Thunder Wave penalty |
 | [8E](PHASE-8E-STATUS.md) | Calibrate forecasts against a scalar control with held-out packs | Frozen 384-game panel with same-position interventions | Endgame log loss down 5.1% vs original. No demonstrated battle gain |
-| 8F–G conditional | Identify when search changes useful decisions | Profile inference and demonstrate the evidence | Keep final evidence separate |
+| [8F](PHASE-8F-9C-STATUS.md) | Measure support and simulated sensitivity | Audit 480 archived games and legal menus | 425 opportunities, passed |
+| [9A](PHASE-9A-REPRODUCIBILITY.md) | Randomize one disagreement per eligible game | Audit 192 games, 12,017 choices and costs | 173 usable assignments. Timing held advancement |
+| [9B](PHASE-8F-9C-PLAN.md) | Learn a conditional override from outcomes | Separate fit, threshold selection, test and exploration | Offline code and synthetic tests only. Zero real fits |
+| [9C](PHASE-8F-9C-PLAN.md) | Compare a frozen rule to 7D and tactical | Reserve held-out lineups and two new opponents | Offline code only. Zero games |
 
-Keep tactical as the default. Impaired leads showed no consistent overconfidence in 8E. The next question is where the cost of search buys meaningful changes in action ranking. Use archived decisions to profile those tradeoffs first. Any subsequently tuned policy needs new games to support a strength claim.
+Keep tactical as the default. The next engineering target is reducing mean time per fully audited 24-game block from 43.21 s to below 39.94 s. Require exact decisions and replay parity on retained data before a separately authorized live qualification. The hold is permanent for this campaign. Pilot outcomes cannot supply training or selection examples.
 
 ## What earns a change of default
 

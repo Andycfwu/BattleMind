@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="668" viewBox="0 0 1040 668" role="img">
+<title>BattleMind randomized pilot and runtime gate</title>
+<desc>All three score intervals cross zero. Average audited block cost exceeds the predeclared ceiling.</desc>
+<rect width="1040" height="668" rx="12" fill="#101d30"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="43" font-size="26" font-weight="600" fill="#f3f7ff" text-anchor="start">Can one different action improve the final score?</text>
+<text x="36" y="73" font-size="17" font-weight="400" fill="#b1c5dd" text-anchor="start">192 pilot games   /   173 coin flips   /   80 challengers played   /   12 team-pair groups</text>
+<text x="36" y="114" font-size="15" font-weight="600" fill="#76e3d0" text-anchor="start">CHALLENGER MINUS KEEP   ·   PERCENTAGE POINTS</text>
+<text x="1000" y="114" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="end">Estimate and descriptive 95% interval</text>
+<path d="M310 137 L310 268" stroke="#344967" stroke-width="1"/>
+<text x="310.0" y="291" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">-10</text>
+<path d="M416 137 L416 268" stroke="#f3f7ff" stroke-width="1"/>
+<text x="416.0" y="291" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">0</text>
+<path d="M522 137 L522 268" stroke="#344967" stroke-width="1"/>
+<text x="522.0" y="291" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">+10</text>
+<path d="M628 137 L628 268" stroke="#344967" stroke-width="1"/>
+<text x="628.0" y="291" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">+20</text>
+<path d="M734 137 L734 268" stroke="#344967" stroke-width="1"/>
+<text x="734.0" y="291" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">+30</text>
+<text x="36" y="162" font-size="17" font-weight="400" fill="#f3f7ff" text-anchor="start">Raw · triggered games</text>
+<path d="M321.326 156 L655.521 156" stroke="#76e3d0" stroke-width="3"/>
+<path d="M321.326 150 L321.326 162" stroke="#76e3d0" stroke-width="2"/>
+<path d="M655.521 150 L655.521 162" stroke="#76e3d0" stroke-width="2"/>
+<circle cx="481.965" cy="156" r="6.5" fill="#76e3d0"/>
+<text x="1000" y="162" font-size="16" font-weight="400" fill="#f3f7ff" text-anchor="end">+6.22   [-8.93, +22.60]</text>
+<text x="36" y="207" font-size="17" font-weight="400" fill="#f3f7ff" text-anchor="start">Frozen forecast · all games</text>
+<path d="M395.991 201 L703.585 201" stroke="#76e3d0" stroke-width="3"/>
+<path d="M395.991 195 L395.991 207" stroke="#76e3d0" stroke-width="2"/>
+<path d="M703.585 195 L703.585 207" stroke="#76e3d0" stroke-width="2"/>
+<circle cx="541.864" cy="201" r="6.5" fill="#76e3d0"/>
+<text x="1000" y="207" font-size="16" font-weight="400" fill="#f3f7ff" text-anchor="end">+11.87   [-1.89, +27.13]</text>
+<text x="36" y="252" font-size="17" font-weight="400" fill="#f3f7ff" text-anchor="start">Fixed 0.5 · all games</text>
+<path d="M322.146 246 L614.75 246" stroke="#76e3d0" stroke-width="3"/>
+<path d="M322.146 240 L322.146 252" stroke="#76e3d0" stroke-width="2"/>
+<path d="M614.75 240 L614.75 252" stroke="#76e3d0" stroke-width="2"/>
+<circle cx="460.167" cy="246" r="6.5" fill="#76e3d0"/>
+<text x="1000" y="252" font-size="16" font-weight="400" fill="#f3f7ff" text-anchor="end">+4.17   [-8.85, +18.75]</text>
+<text x="36" y="324" font-size="16" font-weight="400" fill="#b1c5dd" text-anchor="start">All three intervals include zero. A pilot win does not tell us what the other choice would have done.</text>
+<path d="M36 350 L1004 350" stroke="#334763" stroke-width="1"/>
+<text x="36" y="387" font-size="15" font-weight="600" fill="#ffc379" text-anchor="start">TIME PER AUDITED BLOCK   ·   SECONDS</text>
+<text x="36" y="428" font-size="22" font-weight="600" fill="#f3f7ff" text-anchor="start">43.21 s observed</text>
+<text x="36" y="458" font-size="19" font-weight="400" fill="#ffc379" text-anchor="start">39.94 s maximum</text>
+<text x="36" y="499" font-size="16" font-weight="400" fill="#b1c5dd" text-anchor="start">24 games per block</text>
+<text x="36" y="525" font-size="16" font-weight="400" fill="#b1c5dd" text-anchor="start">20% headroom required</text>
+<text x="36" y="551" font-size="16" font-weight="400" fill="#b1c5dd" text-anchor="start">Need 7.6% less time</text>
+<rect x="325" y="449.518" width="50" height="113.482" fill="#62a3f4"/>
+<rect x="325" y="409.894" width="50" height="39.624" fill="#a68fef"/>
+<text x="350" y="400.8935268600268" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">57.8</text>
+<text x="350" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Tempo</text>
+<rect x="408" y="474.351" width="50" height="88.649" fill="#62a3f4"/>
+<rect x="408" y="422.807" width="50" height="51.544" fill="#a68fef"/>
+<text x="433" y="413.8072914150107" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">52.9</text>
+<text x="433" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Pivot</text>
+<rect x="491" y="501.575" width="50" height="61.425" fill="#62a3f4"/>
+<rect x="491" y="471.337" width="50" height="30.238" fill="#a68fef"/>
+<text x="516" y="447.1552734375" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">34.6</text>
+<text x="516" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Finisher</text>
+<rect x="574" y="483.526" width="50" height="79.474" fill="#62a3f4"/>
+<rect x="574" y="435.152" width="50" height="48.374" fill="#a68fef"/>
+<text x="599" y="426.1523710050154" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">48.2</text>
+<text x="599" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Relay</text>
+<rect x="657" y="500.059" width="50" height="62.941" fill="#62a3f4"/>
+<rect x="657" y="467.171" width="50" height="32.888" fill="#a68fef"/>
+<text x="682" y="447.1552734375" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">36.2</text>
+<text x="682" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Tempo</text>
+<rect x="740" y="483.619" width="50" height="79.381" fill="#62a3f4"/>
+<rect x="740" y="438.920" width="50" height="44.700" fill="#a68fef"/>
+<text x="765" y="429.91959351504045" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">46.8</text>
+<text x="765" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Pivot</text>
+<rect x="823" y="502.665" width="50" height="60.335" fill="#62a3f4"/>
+<rect x="823" y="472.228" width="50" height="30.437" fill="#a68fef"/>
+<text x="848" y="447.1552734375" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">34.3</text>
+<text x="848" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Finisher</text>
+<rect x="906" y="501.564" width="50" height="61.436" fill="#62a3f4"/>
+<rect x="906" y="470.427" width="50" height="31.138" fill="#a68fef"/>
+<text x="931" y="447.1552734375" font-size="14" font-weight="400" fill="#f3f7ff" text-anchor="middle">34.9</text>
+<text x="931" y="586" font-size="14" font-weight="400" fill="#b1c5dd" text-anchor="middle">Relay</text>
+<path d="M310 563 L985 563" stroke="#334763" stroke-width="1"/>
+<path d="M310 457.155 H985" stroke="#ffc379" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="475" y="612" font-size="15" font-weight="600" fill="#f3f7ff" text-anchor="middle">Dev 2</text>
+<text x="807" y="612" font-size="15" font-weight="600" fill="#f3f7ff" text-anchor="middle">Transfer</text>
+<text x="36" y="644" font-size="17" font-weight="600" fill="#ffc379" text-anchor="start">9B and 9C held</text>
+<text x="326" y="644" font-size="15" font-weight="400" fill="#8cbdff" text-anchor="start">■  Runner and cleanup</text>
+<text x="572" y="644" font-size="15" font-weight="400" fill="#c0aefe" text-anchor="start">■  Audit and receipt</text>
+<text x="985" y="644" font-size="15" font-weight="400" fill="#ffc379" text-anchor="end">– –  Mean limit</text>
+</g>
+</svg>

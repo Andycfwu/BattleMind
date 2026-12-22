@@ -1,5 +1,14 @@
 # BattleMind project rules
 
+- Phase 8F passed. The 192-game Phase 9A pilot finished and **held on cost**.
+  See `docs/PHASE-8F-9C-STATUS.md`, `docs/PHASE-8F-9C-PLAN.md` and
+  `docs/PHASE-9A-REPRODUCIBILITY.md`. Preserve `runs/counterplay-9-1`,
+  `runs/counterplay-9-review-1`, `runs/counterplay-9-profile-1`, the frozen
+  diagnostics and `docs/counterplay`. No retry, unlock, pilot fitting,
+  further live games, training or promotion. 9B and 9C are offline-tested
+  paths only. Keep 9C rosters and rivals reserved. Read-only aggregate check
+  `python -B -m diagnostics.reports.counterplay` needs just NumPy.
+
 - Phase 8E is complete. See `docs/PHASE-8E-STATUS.md` and `docs/PHASE-8E-PLAN.md`.
   Preserve `runs/endgame-8e-1`, the 384 consumed slots, pinned diagnostics and
   `docs/phase8e`. No rerun, default promotion or additional training.
