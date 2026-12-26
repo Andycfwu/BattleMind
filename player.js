@@ -2,8 +2,6 @@
 const $ = selector => document.querySelector(selector);
 const turns = recording.turns;
 const keys = turns.flatMap((t,i)=> t.choices[0].choice !== t.choices[0].direct ? [i] : []);
-const draw = makeArena($("canvas"));
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const embedded = new URLSearchParams(location.search).has("embed");
 if (embedded) {
   document.body.classList.add("embed");
@@ -31,40 +29,13 @@ const reasons = {
 };
 const pct = n => (100*n).toFixed(2)+"%";
 const score = n => n == null ? "—" : n.toFixed(4).replace("-","−");
-const statusNames = {par:"PAR",slp:"SLP",fnt:"OUT"};
-const hud = [$(".us"),$(".them")].map(node=>({
-  name:node.querySelector("strong"), status:node.querySelector("em"),
-  count:node.querySelector(".owner span"), bar:node.querySelector("meter"), hp:node.querySelector("b")
-}));
-let turn = 6, index = -1, elapsed = 0, mode = "pick", picked = "", request = 0;
-let playing = false, continuous = false, finished = false, tick = 0, time = 0, previous = 0;
+
+let turn=6, index=-1, mode="pick", picked="", request=0;
+let playing=false, continuous=false, finished=false;
 const data = ()=>turns[turn];
 const current = ()=>data().events[index];
 const sides = ()=>current()?.sides ?? data().opening;
-const length = e=>!e?940:e.kind==="move"?1280:e.kind==="switch"?1070:e.kind==="win"?1840:930;
 const revealed = ()=> mode==="watch" || !!picked;
-function paint(force) {
-  const state = sides(), e = current();
-  const u = Math.min(1,elapsed/length(e));
-  state.forEach((side,i)=>{
-    const h = hud[i];
-    if(force) {
-      h.name.textContent=side.name;
-      h.status.textContent=statusNames[side.status]||"";
-      h.count.textContent=side.remaining+"/6";
-    }
-    let health=side.hp;
-    if(!motion.matches && e?.side===i && ["-damage","-heal"].includes(e.kind)) {
-      const last=data().events[index-1]?.sides[i] || data().opening[i];
-      health=Math.round(last.hp+(side.hp-last.hp)*Math.min(1,u*1.8));
-    }
-    if(h.hp.textContent!==health+"%") {
-      h.bar.value=health; h.hp.textContent=health+"%";
-      h.bar.dataset.level=health<=20?"low":health<=50?"mid":"high";
-    }
-  });
-  draw(state,e,u,time,motion.matches);
-}
 function updateControls() {
   $("#prev").disabled = turn===0;
   $("#next").disabled = turn===turns.length-1;
@@ -72,7 +43,8 @@ function updateControls() {
   $("#play").innerHTML='<span aria-hidden="true">'+(playing?"Ⅱ":"▶")+"</span> "+title;
   $("#play").title=title+" (Space)";
   $("#turn").textContent="Turn "+(turn+1)+" / "+turns.length;
-  $("#message").textContent=current()?.message || (revealed()?"Ready to play the recorded turn.":"Choose an action or reveal the recorded move.");
+  const messages = data().events.filter((_,i)=>i<=index && cue().events[i]===cue().events[index]);
+  $("#message").textContent=messages.map(e=>e.message).join(" ") || (revealed()?"Ready to play the recorded turn.":"Choose an action or reveal the recorded move.");
   $("#analysis").setAttribute("aria-pressed",String(mode==="watch"));
   $("#challenge").setAttribute("aria-pressed",String(mode==="pick"));
   for (const b of document.querySelectorAll("[data-turn]")){
@@ -148,39 +120,156 @@ function panel() {
   $("#panel").innerHTML=html;
   observed();
 }
+// The timebase is the encoded video. No event timers or speculative outcomes.
+const video = $("video");
+const cover = $("#opening");
+const speed = $("#speed");
+const prompts = $("#prompts");
+const cue = () => film.turns[turn];
+let generation = 0;
+let frameHandle = null;
+let desired = 0;
+let initialized = false;
+let lastSecond = -1;
+let guided = false;
+
+function paint() {
+  const state = sides();
+  $("#near").textContent = state[0].name+" · "+state[0].hp+"%";
+  $("#far").textContent = state[1].name+" · "+state[1].hp+"%";
+  const whole = Math.floor(video.currentTime || 0);
+  if (whole !== lastSecond) {
+    const stamp = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+    $("#stamp").textContent = stamp(whole)+" / "+stamp(Math.round(film.frames/film.fps));
+    lastSecond=whole;
+  }
+}
+function scheduleFrame() {
+  if (!playing || frameHandle !== null) return;
+  if (video.requestVideoFrameCallback) {
+    frameHandle=video.requestVideoFrameCallback((_,meta)=>{
+      frameHandle=null;
+      syncFrame(Math.round(meta.mediaTime*film.fps));
+      scheduleFrame();
+    });
+  } else {
+    frameHandle=requestAnimationFrame(()=>{
+      frameHandle=null;
+      syncFrame(Math.floor(video.currentTime*film.fps));
+      scheduleFrame();
+    });
+  }
+}
+function cancelFrame() {
+  if (frameHandle === null) return;
+  if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameHandle);
+  else cancelAnimationFrame(frameHandle);
+  frameHandle=null;
+}
+function syncFrame(frame) {
+  if (!playing || video.seeking || frame < desired) return;
+  if (frame >= (film.turns[turn+1]?.entry ?? film.frames) - 1 && !continuous) {
+    finishTurn();
+    return;
+  }
+  cover.hidden=true;
+  let refresh=false;
+  while (continuous && turn+1<turns.length && frame>=film.turns[turn+1].entry) {
+    if(prompts.checked && keys.includes(turn+1)) {
+      mode="pick";
+      seek(turn+1);
+      guided=true;
+      return;
+    }
+    turn++; index=-1; request=0; picked=""; mode="watch"; refresh=true;
+  }
+  const prior=index;
+  while(index+1<cue().events.length && cue().events[index+1]<=frame) {
+    index++;
+    if(index===data().replacement){request=1;refresh=true;}
+  }
+  if(refresh)panel();
+  if(refresh || prior!==index){updateControls();observed();}
+  paint();
+}
+function finishTurn() {
+  playing=false;
+  video.pause();
+  cancelFrame();
+  finished=true;
+  cover.hidden=true;
+  index=data().events.length-1;
+  if(data().choices.length===2)request=1;
+  if(turn+1<turns.length)video.currentTime=(film.turns[turn+1].entry-2)/film.fps;
+  updateControls();panel();paint();
+}
+function failure() {
+  playing=false;
+  cancelFrame();
+  updateControls();panel();
+  $("#message").textContent="The video couldn’t load. Reload to retry, or use the timeline to explore the decisions.";
+}
+function resumeVideo() {
+  if(!playing)return;
+  if(video.error){failure();return;}
+  if(!initialized){
+    video.preload="auto";
+    $("#message").textContent="Loading battle footage…";
+    return;
+  }
+  const currentGeneration=generation;
+  video.playbackRate=Number(speed.value);
+  video.play().then(scheduleFrame).catch(error=>{
+    if(currentGeneration===generation && playing && error.name!=="AbortError")failure();
+  });
+}
 function seek(n,automatic=false) {
-  turn=n;index=-1;elapsed=0;request=0;picked="";finished=false;
+  generation++;
+  video.pause();
+  cancelFrame();
+  guided=false;
+  if (automatic && prompts.checked && keys.includes(n)){
+    guided=true;
+    automatic=false;
+    mode="pick";
+  }
+  turn=n;index=-1;request=0;picked="";finished=false;
   continuous=playing=automatic;
   if(automatic)mode="watch";
-  updateControls();panel();paint(true);
+  desired=cue().start;
+  cover.src="stills/"+(turn+1)+".jpg";
+  cover.alt="Start of turn "+(turn+1)+". "+sides().map(s=>s.name+" at "+s.hp+" percent HP").join(" facing ")+".";
+  cover.hidden=false;
+  if(initialized)video.currentTime=desired/film.fps;
+  updateControls();panel();paint();resumeVideo();
 }
 function play() {
-  if(finished) {seek((turn+1)%turns.length,true);return;}
+  if(finished){seek((turn+1)%turns.length,true);return;}
   if(!revealed())mode="watch";
+  if(guided && prompts.checked)continuous=true;
   playing=!playing;
-  if(index<0 && playing)elapsed=length(null);
+  if(playing)resumeVideo();
+  else {video.pause();cancelFrame();}
   updateControls();panel();
 }
-function advance(dt) {
-  elapsed+=dt*Number($("#speed").value);
-  if(elapsed<length(current()))return false;
-  if(index===data().events.length-1){
-    if(continuous && turn<31){seek(turn+1,true);return true;}
-    playing=false;finished=true;updateControls();panel();return true;
-  }
-  index++;elapsed=0;
-  if(index===data().replacement) {request=1;panel();}
-  observed();updateControls();return true;
+function initVideo() {
+  if(initialized)return;
+  if(Math.abs(video.duration-film.frames/film.fps)>.05){failure();return;}
+  initialized=true;
+  video.currentTime=desired/film.fps;
+  resumeVideo();
 }
-function clock(now) {
-  const dt=Math.min(100,now-previous);previous=now;
-  const changed=playing && advance(dt);
-  if(!motion.matches && (playing||index<0))time+=dt;
-  if(changed||(!motion.matches && (playing||index<0) && now-tick>=32)){
-    paint(changed);tick=now;
-  }
-  requestAnimationFrame(clock);
-}
+video.addEventListener("loadedmetadata",initVideo);
+video.addEventListener("seeked",()=>{paint();scheduleFrame();});
+video.addEventListener("waiting",()=>{if(playing)$("#message").textContent="Loading battle footage…";});
+video.addEventListener("playing",()=>{if(playing)updateControls();});
+video.addEventListener("error",failure);
+video.addEventListener("ended",()=>{if(playing && turn===31)finishTurn();});
+speed.onchange=()=>video.playbackRate=Number(speed.value);
+prompts.onchange=()=>{
+  if(prompts.checked && mode==="pick" && index<0)guided=true;
+  if(playing && prompts.checked)continuous=true;
+};
 function jump(n) {
   if(n>=0 && n<turns.length)seek(n);
 }
@@ -201,7 +290,7 @@ $("#player").addEventListener("click",e=>{
   if(b.dataset.turn!==undefined)jump(+b.dataset.turn);
   else if(b.dataset.pick){
     picked=b.dataset.pick;panel();updateControls();$("#outcome").focus({preventScroll:true});
-  }else if(b.dataset.request!==undefined){request=+b.dataset.request;playing=false;updateControls();panel();}
+  }else if(b.dataset.request!==undefined){if(playing)play();request=+b.dataset.request;updateControls();panel();}
   else switch(b.id){
     case "prev":jump(turn-1);break;
     case "next":jump(turn+1);break;
@@ -230,9 +319,9 @@ addEventListener("keydown",e=>{
   if(e.code==="Space"&&!e.target.closest("button,a")){e.preventDefault();play();}
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)play();});
-motion.addEventListener("change",()=>paint(true));
+
 $("#speedup").textContent=recording.speed;
 $("#interval").textContent=recording.interval;
 $("tbody").innerHTML=recording.rows.map((r,i)=>'<tr class="'+(i===1?"winner":"")+'"><th scope="row">'+r[0]+
   '</th>'+r.slice(1).map((s,j)=>'<td>'+s+(j>=3?" ms":"")+'</td>').join("")+'</tr>').join("");
-seek(6);requestAnimationFrame(clock);
+seek(6);if(video.readyState>=1)initVideo();if(video.error)failure();
